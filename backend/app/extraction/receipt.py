@@ -106,7 +106,12 @@ class Candidate:
 
 
 def amounts_with_pos(line: str) -> list[tuple[int, str]]:
-    return [(m.start(), m.group(0).strip()) for m in AMOUNT.finditer(line)]
+    """Amounts with the position of their first digit (a label such as "Total Rp" may consume the currency prefix)."""
+    out = []
+    for m in AMOUNT.finditer(line):
+        digit = next((i for i in range(m.start(), m.end()) if line[i].isdigit()), m.start())
+        out.append((digit, m.group(0).strip()))
+    return out
 
 
 def _first_amount_after(line: str, pos: int) -> str | None:

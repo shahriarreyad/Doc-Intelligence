@@ -140,3 +140,9 @@ def test_hybrid_merge_rejects_ungrounded_llm_value():
     llm = NormalizedInvoice(customer_name="Invented Ltd", ungrounded_fields=["customer_name"])
     merge_hybrid(rules, llm)
     assert rules.customer_name is None
+
+
+def test_total_label_that_includes_currency_prefix():
+    # "Total Rp" is one label; the amount after it must still be found (CORD development regression)
+    assert Decimal(_receipt("RESTO\nNasi 39.000\nTotal Rp. 39.000 Cash Rp. 50.000\n").total.value.split()[-1].replace(".", "")) == Decimal("39000")
+    assert _receipt("KOPI\nTotal Rp 39.600\n").total.value is not None
