@@ -50,6 +50,7 @@ TOKEN=$(curl -s -X POST localhost:8001/api/v1/auth/login -H 'content-type: appli
 | GET | `/api/v1/documents/{id}/jobs` | Processing attempts |
 | GET | `/api/v1/documents/{id}/file` | Original file (authenticated download) |
 | GET | `/api/v1/documents/{id}/pages/{n}/image?dpi=110` | PNG render of a PDF page or image |
+| GET | `/api/v1/documents/{id}/pages/{n}/words` | Word boxes for a page: `{page_number, source, aligned, words:[{t, c, b:[x0,y0,x1,y1] normalised 0..1, l}]}`. Empty for pages past `EVIDENCE_WORD_PAGES`, and for spreadsheets. `aligned=false` when OCR rotated the page |
 | POST | `/api/v1/documents/{id}/reprocess?resume=false` | New processing job (`409` if one is active). `resume=true` continues from the last checkpoint |
 | PATCH | `/api/v1/documents/{id}/corrections` | Human corrections and review actions (below) |
 | DELETE | `/api/v1/documents/{id}` | Soft delete (kept in the audit trail) |

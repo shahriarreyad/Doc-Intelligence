@@ -50,3 +50,28 @@ describe("InvoiceEditor", () => {
     expect(screen.getByLabelText(/^total$/i)).toBeDisabled();
   });
 });
+
+describe("InvoiceEditor field status and evidence selection", () => {
+  it("shows measured field statuses and conflicts, and reports the selected field", async () => {
+    role = "reviewer";
+    const onSelect = vi.fn();
+    const inv = makeInvoice({
+      quality: {
+        ungrounded_fields: [], ambiguous_fields: [], human_verified_fields: [],
+        conflicts: { total: { rules: "110.00", llm: "120.00", llm_grounded: true } },
+        field_status: {
+          invoice_number: { status: "AUTO_ACCEPTED", reasons: ["grounded", "confident", "rules_pass"] },
+          total: { status: "CONFLICTED", reasons: ["methods_disagree"] },
+          supplier_name: { status: "NEEDS_REVIEW", reasons: ["low_extractor_confidence(0.4)"] },
+        },
+      },
+    });
+    renderWithClient(<InvoiceEditor documentId="d" invoice={inv} onSelectField={onSelect} />);
+    expect(screen.getByTestId("status-invoice_number")).toHaveTextContent("Accepted");
+    expect(screen.getByTestId("status-total")).toHaveTextContent("Conflict");
+    expect(screen.getByTestId("status-supplier_name")).toHaveAttribute("title", expect.stringContaining("low extraction confidence"));
+    expect(screen.getByText(/Rules read 110.00; LLM read 120.00/)).toBeInTheDocument();
+    await userEvent.click(screen.getByLabelText(/^total$/i));
+    expect(onSelect).toHaveBeenCalledWith("total");
+  });
+});

@@ -1,0 +1,925 @@
+{
+  "description": "Before = commit bc1c5f9 (tag checkpoint/pre-ui-ml-pass); after = this pass. Deterministic extraction only (LLM_PROVIDER=heuristic); no real-LLM evaluation was performed because no API key was configured.",
+  "protocol": {
+    "tuning_splits": [
+      "sroie/train (100)",
+      "cord/validation (100)"
+    ],
+    "held_out_test_splits": [
+      "sroie/test (100)",
+      "cord/test (100)",
+      "fatura2/test (100)"
+    ],
+    "note": "test splits were evaluated after the rules were frozen; synthetic and public results are reported separately"
+  },
+  "public_test": {
+    "sroie": {
+      "samples": 100,
+      "failed": {
+        "before": 0,
+        "after": 0
+      },
+      "latency_mean_s": {
+        "before": 1.612,
+        "after": 2.013
+      },
+      "ocr_cer_mean": {
+        "before": 0.319,
+        "after": 0.2795
+      },
+      "ocr_wer_mean": {
+        "before": 0.6072,
+        "after": 0.5737
+      },
+      "ocr_word_bag_f1": {
+        "before": 0.7772,
+        "after": 0.8056
+      },
+      "fields": {
+        "before": {
+          "supplier_name": {
+            "accuracy": 0.36,
+            "precision": 0.36,
+            "recall": 0.36,
+            "f1": 0.36
+          },
+          "invoice_date": {
+            "accuracy": 0.75,
+            "precision": 0.9036,
+            "recall": 0.75,
+            "f1": 0.8197
+          },
+          "total": {
+            "accuracy": 0.49,
+            "precision": 0.5833,
+            "recall": 0.49,
+            "f1": 0.5326
+          }
+        },
+        "after": {
+          "supplier_name": {
+            "accuracy": 0.55,
+            "precision": 0.55,
+            "recall": 0.55,
+            "f1": 0.55
+          },
+          "invoice_date": {
+            "accuracy": 0.81,
+            "precision": 0.931,
+            "recall": 0.81,
+            "f1": 0.8663
+          },
+          "total": {
+            "accuracy": 0.71,
+            "precision": 0.7634,
+            "recall": 0.71,
+            "f1": 0.7358
+          }
+        }
+      },
+      "supplier_fuzzy90_rate": {
+        "before": 0.42,
+        "after": 0.64
+      },
+      "document_class_after": {
+        "invoice": 2,
+        "receipt": 98
+      },
+      "auto_accept_after": {
+        "supplier_name": {
+          "labelled": 100,
+          "auto_accepted": 73,
+          "coverage": 0.73,
+          "precision": 0.6849
+        },
+        "invoice_date": {
+          "labelled": 100,
+          "auto_accepted": 56,
+          "coverage": 0.56,
+          "precision": 0.9286
+        },
+        "total": {
+          "labelled": 100,
+          "auto_accepted": 58,
+          "coverage": 0.58,
+          "precision": 0.8621
+        }
+      },
+      "error_categories": {
+        "before": {
+          "invoice_date": {
+            "ocr_miss": 21,
+            "correct": 75,
+            "wrong_selection": 2,
+            "missing": 2
+          },
+          "supplier_name": {
+            "correct": 36,
+            "wrong_selection": 34,
+            "ocr_miss": 30
+          },
+          "total": {
+            "correct": 49,
+            "wrong_selection": 29,
+            "ocr_miss": 15,
+            "missing": 7
+          },
+          "doc_class": {
+            "invoice": 43,
+            "receipt": 48,
+            "unknown": 9
+          }
+        },
+        "after": {
+          "invoice_date": {
+            "ocr_miss": 17,
+            "correct": 81,
+            "missing": 2
+          },
+          "supplier_name": {
+            "correct": 55,
+            "wrong_selection": 16,
+            "ocr_miss": 29
+          },
+          "total": {
+            "correct": 71,
+            "wrong_selection": 12,
+            "ocr_miss": 13,
+            "missing": 4
+          },
+          "doc_class": {
+            "invoice": 2,
+            "receipt": 98
+          }
+        }
+      }
+    },
+    "cord": {
+      "samples": 100,
+      "failed": {
+        "before": 0,
+        "after": 0
+      },
+      "latency_mean_s": {
+        "before": 2.053,
+        "after": 2.785
+      },
+      "ocr_cer_mean": {
+        "before": null,
+        "after": null
+      },
+      "ocr_wer_mean": {
+        "before": null,
+        "after": null
+      },
+      "ocr_word_bag_f1": {
+        "before": null,
+        "after": null
+      },
+      "fields": {
+        "before": {
+          "total": {
+            "accuracy": 0.41,
+            "precision": 0.5714,
+            "recall": 0.3789,
+            "f1": 0.4557
+          },
+          "subtotal": {
+            "accuracy": 0.55,
+            "precision": 0.6061,
+            "recall": 0.3077,
+            "f1": 0.4082
+          },
+          "tax": {
+            "accuracy": 0.62,
+            "precision": 0.5,
+            "recall": 0.1163,
+            "f1": 0.1887
+          }
+        },
+        "after": {
+          "total": {
+            "accuracy": 0.45,
+            "precision": 0.6508,
+            "recall": 0.4316,
+            "f1": 0.519
+          },
+          "subtotal": {
+            "accuracy": 0.57,
+            "precision": 0.7586,
+            "recall": 0.3385,
+            "f1": 0.4681
+          },
+          "tax": {
+            "accuracy": 0.64,
+            "precision": 0.6364,
+            "recall": 0.1628,
+            "f1": 0.2593
+          }
+        }
+      },
+      "line_items_amount_only": {
+        "before": {
+          "matched": 0,
+          "predicted": 0,
+          "truth": 251,
+          "precision": null,
+          "recall": 0.0
+        },
+        "after": {
+          "matched": 74,
+          "predicted": 123,
+          "truth": 251,
+          "precision": 0.6016,
+          "recall": 0.2948,
+          "f1": 0.3957
+        }
+      },
+      "line_items_strict": {
+        "before": {
+          "matched": 0,
+          "predicted": 0,
+          "truth": 251,
+          "f1": 0.0,
+          "note": "no rows were predicted before"
+        },
+        "after": {
+          "matched": 66,
+          "predicted": 123,
+          "truth": 251,
+          "precision": 0.5366,
+          "recall": 0.2629,
+          "f1": 0.3529,
+          "definition": "amount equal (Decimal, 0.005) and description fuzz.token_set_ratio >= 70, one-to-one"
+        }
+      },
+      "document_class_after": {
+        "receipt": 75,
+        "unknown": 25
+      },
+      "auto_accept_after": {
+        "total": {
+          "labelled": 95,
+          "auto_accepted": 7,
+          "coverage": 0.0737,
+          "precision": 1.0
+        },
+        "subtotal": {
+          "labelled": 65,
+          "auto_accepted": 3,
+          "coverage": 0.0462,
+          "precision": 1.0
+        },
+        "tax": {
+          "labelled": 43,
+          "auto_accepted": 1,
+          "coverage": 0.0233,
+          "precision": 1.0
+        }
+      },
+      "error_categories": {
+        "before": {
+          "subtotal": {
+            "wrong_selection": 5,
+            "not_labelled": 36,
+            "missing": 9,
+            "correct": 20,
+            "ocr_miss": 30
+          },
+          "tax": {
+            "ocr_miss": 22,
+            "not_labelled": 59,
+            "missing": 13,
+            "correct": 5,
+            "wrong_selection": 1
+          },
+          "total": {
+            "wrong_selection": 9,
+            "ocr_miss": 42,
+            "correct": 36,
+            "not_labelled": 5,
+            "missing": 8
+          },
+          "line_items": {
+            "truth": 251,
+            "pred": 0,
+            "matched": 0,
+            "truth_amount_in_ocr": 142,
+            "precision": null,
+            "recall": 0.0
+          },
+          "doc_class": {
+            "unknown": 95,
+            "receipt": 5
+          }
+        },
+        "after": {
+          "subtotal": {
+            "wrong_selection": 3,
+            "not_labelled": 36,
+            "missing": 13,
+            "correct": 22,
+            "ocr_miss": 26
+          },
+          "tax": {
+            "ocr_miss": 22,
+            "not_labelled": 59,
+            "missing": 11,
+            "correct": 7,
+            "wrong_selection": 1
+          },
+          "total": {
+            "wrong_selection": 8,
+            "ocr_miss": 38,
+            "correct": 41,
+            "not_labelled": 5,
+            "missing": 8
+          },
+          "line_items": {
+            "truth": 251,
+            "pred": 123,
+            "matched": 66,
+            "truth_amount_in_ocr": 145,
+            "precision": 0.5366,
+            "recall": 0.2629
+          },
+          "doc_class": {
+            "receipt": 75,
+            "unknown": 25
+          }
+        }
+      }
+    },
+    "fatura2": {
+      "samples": 100,
+      "failed": {
+        "before": 0,
+        "after": 0
+      },
+      "latency_mean_s": {
+        "before": 1.189,
+        "after": 1.177
+      },
+      "ocr_cer_mean": {
+        "before": null,
+        "after": null
+      },
+      "ocr_wer_mean": {
+        "before": null,
+        "after": null
+      },
+      "ocr_word_bag_f1": {
+        "before": 0.7723,
+        "after": 0.7723
+      },
+      "fields": {
+        "before": {},
+        "after": {}
+      },
+      "document_class_after": {
+        "invoice": 100
+      },
+      "auto_accept_after": null
+    }
+  },
+  "development": {
+    "sroie/train": {
+      "before": {
+        "invoice_date": {
+          "correct": 74,
+          "ocr_miss": 22,
+          "wrong_selection": 3,
+          "not_labelled": 1
+        },
+        "supplier_name": {
+          "correct": 31,
+          "wrong_selection": 31,
+          "ocr_miss": 38
+        },
+        "total": {
+          "wrong_selection": 25,
+          "correct": 43,
+          "ocr_miss": 23,
+          "missing": 8,
+          "not_labelled": 1
+        },
+        "doc_class": {
+          "receipt": 39,
+          "invoice": 49,
+          "unknown": 12
+        }
+      },
+      "after": {
+        "invoice_date": {
+          "correct": 79,
+          "ocr_miss": 18,
+          "wrong_selection": 2,
+          "not_labelled": 1
+        },
+        "supplier_name": {
+          "correct": 42,
+          "wrong_selection": 23,
+          "ocr_miss": 35
+        },
+        "total": {
+          "wrong_selection": 14,
+          "correct": 59,
+          "ocr_miss": 19,
+          "missing": 7,
+          "not_labelled": 1
+        },
+        "doc_class": {
+          "receipt": 98,
+          "unknown": 1,
+          "invoice": 1
+        }
+      },
+      "note": "used for tuning; not an unbiased estimate"
+    },
+    "cord/validation": {
+      "before": {
+        "subtotal": {
+          "not_labelled": 33,
+          "missing": 12,
+          "ocr_miss": 31,
+          "correct": 19,
+          "wrong_selection": 5
+        },
+        "tax": {
+          "not_labelled": 53,
+          "ocr_miss": 30,
+          "missing": 13,
+          "correct": 4
+        },
+        "total": {
+          "ocr_miss": 46,
+          "missing": 13,
+          "wrong_selection": 10,
+          "correct": 29,
+          "not_labelled": 2
+        },
+        "line_items": {
+          "truth": 221,
+          "pred": 0,
+          "matched": 0,
+          "truth_amount_in_ocr": 129,
+          "precision": null,
+          "recall": 0.0
+        },
+        "doc_class": {
+          "unknown": 96,
+          "receipt": 4
+        }
+      },
+      "after": {
+        "subtotal": {
+          "not_labelled": 33,
+          "missing": 14,
+          "ocr_miss": 27,
+          "correct": 21,
+          "wrong_selection": 5
+        },
+        "tax": {
+          "not_labelled": 53,
+          "ocr_miss": 27,
+          "missing": 13,
+          "correct": 6,
+          "wrong_selection": 1
+        },
+        "total": {
+          "ocr_miss": 40,
+          "correct": 44,
+          "missing": 8,
+          "wrong_selection": 6,
+          "not_labelled": 2
+        },
+        "line_items": {
+          "truth": 221,
+          "pred": 115,
+          "matched": 68,
+          "truth_amount_in_ocr": 135,
+          "precision": 0.5913,
+          "recall": 0.3077
+        },
+        "doc_class": {
+          "receipt": 73,
+          "unknown": 27
+        }
+      },
+      "note": "used for tuning; not an unbiased estimate"
+    }
+  },
+  "synthetic": {
+    "documents": 730,
+    "failed": {
+      "before": 0,
+      "after": 0
+    },
+    "document_core_accuracy": {
+      "before": 0.9274,
+      "after": 0.9274
+    },
+    "fields": {
+      "before": {
+        "invoice_number": {
+          "accuracy": 0.9466,
+          "precision": 0.9611,
+          "recall": 0.9466,
+          "f1": 0.9538
+        },
+        "invoice_date": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "supplier_name": {
+          "accuracy": 0.9822,
+          "precision": 0.9822,
+          "recall": 0.9822,
+          "f1": 0.9822
+        },
+        "customer_name": {
+          "accuracy": 0.9753,
+          "precision": 0.9794,
+          "recall": 0.9753,
+          "f1": 0.9774
+        },
+        "currency": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "subtotal": {
+          "accuracy": 0.9904,
+          "precision": 0.9931,
+          "recall": 0.9904,
+          "f1": 0.9918
+        },
+        "discount": {
+          "accuracy": 0.9548,
+          "precision": 1.0,
+          "recall": 0.8382,
+          "f1": 0.912
+        },
+        "shipping": {
+          "accuracy": 0.937,
+          "precision": 0.9762,
+          "recall": 0.8167,
+          "f1": 0.8894
+        },
+        "tax_rate": {
+          "accuracy": 0.8205,
+          "precision": 1.0,
+          "recall": 0.8205,
+          "f1": 0.9014
+        },
+        "tax": {
+          "accuracy": 0.9959,
+          "precision": 0.9973,
+          "recall": 0.9959,
+          "f1": 0.9966
+        },
+        "total": {
+          "accuracy": 0.9973,
+          "precision": 1.0,
+          "recall": 0.9973,
+          "f1": 0.9986
+        }
+      },
+      "after": {
+        "invoice_number": {
+          "accuracy": 0.9466,
+          "precision": 0.9611,
+          "recall": 0.9466,
+          "f1": 0.9538
+        },
+        "invoice_date": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "supplier_name": {
+          "accuracy": 0.9822,
+          "precision": 0.9822,
+          "recall": 0.9822,
+          "f1": 0.9822
+        },
+        "customer_name": {
+          "accuracy": 0.9753,
+          "precision": 0.9794,
+          "recall": 0.9753,
+          "f1": 0.9774
+        },
+        "currency": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "subtotal": {
+          "accuracy": 0.9904,
+          "precision": 0.9931,
+          "recall": 0.9904,
+          "f1": 0.9918
+        },
+        "discount": {
+          "accuracy": 0.9548,
+          "precision": 1.0,
+          "recall": 0.8382,
+          "f1": 0.912
+        },
+        "shipping": {
+          "accuracy": 0.937,
+          "precision": 0.9762,
+          "recall": 0.8167,
+          "f1": 0.8894
+        },
+        "tax_rate": {
+          "accuracy": 0.8205,
+          "precision": 1.0,
+          "recall": 0.8205,
+          "f1": 0.9014
+        },
+        "tax": {
+          "accuracy": 0.9959,
+          "precision": 0.9973,
+          "recall": 0.9959,
+          "f1": 0.9966
+        },
+        "total": {
+          "accuracy": 0.9973,
+          "precision": 1.0,
+          "recall": 0.9973,
+          "f1": 0.9986
+        }
+      }
+    },
+    "line_items": {
+      "before": {
+        "precision": 0.9966,
+        "recall": 0.9807,
+        "f1": 0.9886
+      },
+      "after": {
+        "precision": 0.9966,
+        "recall": 0.98,
+        "f1": 0.9882
+      }
+    },
+    "per_format_core_accuracy": {
+      "digital_pdf": {
+        "before": 1.0,
+        "after": 1.0
+      },
+      "scanned_pdf": {
+        "before": 0.875,
+        "after": 0.875
+      },
+      "jpg": {
+        "before": 0.7667,
+        "after": 0.7667
+      },
+      "png": {
+        "before": 0.9167,
+        "after": 0.9167
+      },
+      "xlsx": {
+        "before": 1.0,
+        "after": 1.0
+      },
+      "xlsx_multisheet": {
+        "before": 1.0,
+        "after": 1.0
+      },
+      "xls": {
+        "before": 1.0,
+        "after": 1.0
+      },
+      "csv": {
+        "before": 1.0,
+        "after": 1.0
+      }
+    },
+    "per_format_line_items": {
+      "digital_pdf": {
+        "before": {
+          "matched": 493,
+          "predicted": 493,
+          "truth": 493,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "count_exact_rate": 1.0
+        },
+        "after": {
+          "matched": 493,
+          "predicted": 493,
+          "truth": 493,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "count_exact_rate": 1.0
+        }
+      },
+      "scanned_pdf": {
+        "before": {
+          "matched": 451,
+          "predicted": 453,
+          "truth": 493,
+          "precision": 0.9956,
+          "recall": 0.9148,
+          "f1": 0.9535,
+          "count_exact_rate": 0.825
+        },
+        "after": {
+          "matched": 449,
+          "predicted": 451,
+          "truth": 493,
+          "precision": 0.9956,
+          "recall": 0.9108,
+          "f1": 0.9513,
+          "count_exact_rate": 0.825
+        }
+      },
+      "jpg": {
+        "before": {
+          "matched": 480,
+          "predicted": 485,
+          "truth": 493,
+          "precision": 0.9897,
+          "recall": 0.9736,
+          "f1": 0.9816,
+          "count_exact_rate": 0.9417
+        },
+        "after": {
+          "matched": 480,
+          "predicted": 485,
+          "truth": 493,
+          "precision": 0.9897,
+          "recall": 0.9736,
+          "f1": 0.9816,
+          "count_exact_rate": 0.9417
+        }
+      },
+      "png": {
+        "before": {
+          "matched": 490,
+          "predicted": 493,
+          "truth": 493,
+          "precision": 0.9939,
+          "recall": 0.9939,
+          "f1": 0.9939,
+          "count_exact_rate": 1.0
+        },
+        "after": {
+          "matched": 490,
+          "predicted": 493,
+          "truth": 493,
+          "precision": 0.9939,
+          "recall": 0.9939,
+          "f1": 0.9939,
+          "count_exact_rate": 1.0
+        }
+      },
+      "xlsx": {
+        "before": {
+          "matched": 245,
+          "predicted": 245,
+          "truth": 245,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "count_exact_rate": 1.0
+        },
+        "after": {
+          "matched": 245,
+          "predicted": 245,
+          "truth": 245,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "count_exact_rate": 1.0
+        }
+      },
+      "xlsx_multisheet": {
+        "before": {
+          "matched": 248,
+          "predicted": 248,
+          "truth": 248,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "count_exact_rate": 1.0
+        },
+        "after": {
+          "matched": 248,
+          "predicted": 248,
+          "truth": 248,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "count_exact_rate": 1.0
+        }
+      },
+      "xls": {
+        "before": {
+          "matched": 44,
+          "predicted": 44,
+          "truth": 44,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "count_exact_rate": 1.0
+        },
+        "after": {
+          "matched": 44,
+          "predicted": 44,
+          "truth": 44,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "count_exact_rate": 1.0
+        }
+      },
+      "csv": {
+        "before": {
+          "matched": 493,
+          "predicted": 493,
+          "truth": 493,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "count_exact_rate": 1.0
+        },
+        "after": {
+          "matched": 493,
+          "predicted": 493,
+          "truth": 493,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "count_exact_rate": 1.0
+        }
+      }
+    },
+    "issue_detection": {
+      "before": {
+        "expected_findings": 18,
+        "detected": 18,
+        "recall": 1.0,
+        "false_alarms_on_clean": 0,
+        "clean_documents_checked": 120,
+        "clean_documents_flagged": 0,
+        "clean_flagged_examples": []
+      },
+      "after": {
+        "expected_findings": 18,
+        "detected": 18,
+        "recall": 1.0,
+        "false_alarms_on_clean": 0,
+        "clean_documents_checked": 120,
+        "clean_documents_flagged": 0,
+        "clean_flagged_examples": []
+      }
+    }
+  },
+  "large_document": {
+    "status": {
+      "before": "COMPLETED",
+      "after": "COMPLETED"
+    },
+    "pages_processed": {
+      "before": 1000,
+      "after": 1000
+    },
+    "wall_time_s": {
+      "before": 11.89,
+      "after": 12.61
+    },
+    "peak_rss_mb": {
+      "before": 411.2,
+      "after": 334.9
+    },
+    "extraction": {
+      "before": {
+        "method": "heuristic-rules",
+        "invoice_number": "INV872246",
+        "total": "185.79",
+        "invoice_number_correct": true,
+        "total_correct": true,
+        "validation_status": "PASS"
+      },
+      "after": {
+        "method": "heuristic-rules",
+        "invoice_number": "INV872246",
+        "total": "185.79",
+        "invoice_number_correct": true,
+        "total_correct": true,
+        "validation_status": "PASS"
+      }
+    }
+  }
+}

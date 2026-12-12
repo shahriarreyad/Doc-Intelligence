@@ -119,6 +119,18 @@ flowchart TD
 - **Grounding.** Each extracted value must be found in the source text (several number and date spellings are tried). Values that are not found are listed in `quality.ungrounded_fields` and raise `UNGROUNDED_VALUE`, which forces review.
 - **No invention.** Missing values stay `null`. A currency is set only from an ISO code or an unambiguous symbol: `$` and `¥` are never mapped to a currency. A tax rate is set only when a percentage is printed. Ambiguous dates such as 03/04/2024 are flagged as ambiguous.
 
+### Classification, receipt rules and extraction modes
+
+- **Classifier** (`processors/classifier.py`). Weighted, named text features vote for invoice, receipt or statement (for example `bill_to` or `due_date` against `cashier`, `cash_change` or `rounding`). Ledgers are detected separately. A class needs a score of at least 1.5, otherwise it is `unknown`. The label, the scores and the features that fired are stored in `documents.metadata.classification`.
+- **Routing.** Receipts go to `receipt-rules` (`extraction/receipt.py`); invoices, statements and unknowns go to `heuristic-rules`; spreadsheets go to `spreadsheet-rules`. Receipt rules score candidate lines for total, merchant, date, subtotal, tax, discount and line items. They never take "the largest number". Ambiguity lowers confidence and adds a warning that names the alternatives.
+- **Modes** (`EXTRACTION_MODE`):
+  - `auto` (default): LLM if one is configured, otherwise rules.
+  - `deterministic`: never calls an LLM.
+  - `llm`: LLM first, rules on failure.
+  - `hybrid`: rules and the LLM both run. The rules' value is kept, and disagreements are stored in `quality.conflicts`. An LLM value fills a gap only if it is grounded in the source text, with confidence capped at 0.6.
+- **Field status** (`services/field_status.py`). Each core field is `AUTO_ACCEPTED`, `NEEDS_REVIEW`, `MISSING` or `CONFLICTED`. The status is based on grounding, date ambiguity, the rule score (0.5) or arithmetic corroboration, page OCR confidence, validation issues on the field, and method conflicts. It is stored in `quality.field_status` and recomputed after corrections. LLM self-reported confidence alone never yields `AUTO_ACCEPTED`.
+- **Word boxes.** OCR (Tesseract `image_to_data`) and digital PDF text (PyMuPDF words) give `{t, c, b:[x0,y0,x1,y1] in 0..1, l}` per word. These are stored in `extracted_texts.metadata.words` for the first `EVIDENCE_WORD_PAGES` (50) pages and served by `GET /documents/{id}/pages/{n}/words`. The inspector uses them to outline a selected field's evidence on the page image.
+
 ## Validation
 
 All arithmetic is in `Decimal`, outside the LLM, with tolerance `max(MONEY_TOLERANCE, |expected| × MONEY_RELATIVE_TOLERANCE)`.

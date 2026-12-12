@@ -222,3 +222,35 @@ def test_item_description_word_is_not_shipping_and_qty_price_not_merged():
     assert inv.shipping is None
     first = inv.line_items[0]
     assert str(first.quantity) == "1" and str(first.unit_price) == "196.97"
+
+
+# --------------------------------------------------------------------------- extraction modes (mock provider; not a real LLM)
+def _mode(monkeypatch, mode: str) -> InvoiceExtractor:
+    monkeypatch.setattr(get_settings(), "extraction_mode", mode)
+    return InvoiceExtractor()
+
+
+def test_hybrid_mode_keeps_rules_and_marks_disagreement(monkeypatch):
+    mock = MockProvider([llm_json(total=field("1,200.00"))])  # LLM disagrees on the total (and the value is in the text)
+    set_provider_override(mock)
+    out = _mode(monkeypatch, "hybrid").extract(doc())
+    inv = out.invoices[0]
+    assert out.method.startswith("hybrid:heuristic-rules+llm:mock") and len(mock.calls) == 1
+    assert str(inv.total) == "1320.00"  # deterministic value kept
+    assert inv.conflicts["total"] == {"rules": "1320.00", "llm": "1200.00", "llm_grounded": True}
+    assert inv.field_confidence["total"] <= 0.4
+    assert inv.field_evidence["invoice_number"].get("agreement") == "rules+llm"
+
+
+def test_deterministic_mode_never_calls_the_llm(monkeypatch):
+    mock = MockProvider([llm_json()])
+    set_provider_override(mock)
+    out = _mode(monkeypatch, "deterministic").extract(doc())
+    assert out.method == "heuristic-rules" and mock.calls == []
+
+
+def test_llm_mode_without_provider_falls_back_with_warning(monkeypatch):
+    set_provider_override(None)
+    out = _mode(monkeypatch, "llm").extract(doc())
+    assert out.method == "heuristic-rules"
+    assert any("no LLM provider is configured" in w for w in out.warnings)

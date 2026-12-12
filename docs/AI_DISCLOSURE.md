@@ -21,6 +21,8 @@ What this means for a reviewer:
 | Search embeddings | Optional | `EMBEDDING_PROVIDER=openai` uses OpenAI embeddings. The default `hashing` is a local, non-AI, lexical vector, and the API says so |
 | Test provider | Test-only | `MockProvider` returns canned JSON in unit tests. It is never the default and is never used for evaluation |
 
+`EXTRACTION_MODE=hybrid` runs both rules and the LLM. The rules' value is kept, and any disagreement is shown to the reviewer as `CONFLICTED`. `EXTRACTION_MODE=deterministic` guarantees that no LLM is called. Neither mode has been evaluated against a real model in this repository: only the mock provider was used in tests, and every reported metric is from deterministic rules.
+
 Every extracted record stores `extraction_method` (`llm:openai`, `heuristic-rules`, `spreadsheet-rules`, `heuristic-rules(fallback)`), the model name, the prompt version and token usage. The UI shows the method on every document, and the Settings page shows whether a real LLM is configured.
 
 ## Safeguards around AI output

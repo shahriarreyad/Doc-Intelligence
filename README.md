@@ -117,17 +117,17 @@ python scripts/evaluate.py                                                 # wri
 Sources, licenses and revisions are listed in [docs/DATASET_SOURCES.md](docs/DATASET_SOURCES.md). Results are in [docs/EVALUATION_REPORT.md](docs/EVALUATION_REPORT.md), with raw numbers in `reports/evaluation_results.json`. Synthetic and public results are reported separately. The pipeline never reads ground truth; only the scorer does, after extraction.
 
 <!-- EVAL-SUMMARY:START -->
-Latest run (rule-based extractor, **no LLM**, Tesseract 5.4, 12-thread Windows laptop; full details in the report):
+Latest run (rule-based extractor, **no LLM**, Tesseract 5.4, 12-thread Windows laptop; full details in the report). Rules were tuned on SROIE train and CORD validation; the numbers below are on the held-out test splits.
 
 | Set | Result |
 |---|---|
-| Synthetic, 730 docs in 8 formats | 0 processing failures. Core-field document accuracy: digital PDF / XLSX / XLS / CSV 100%, PNG 91.7%, scanned PDF 87.5%, JPG 76.7%. Line-item F1 98.9% |
+| Synthetic, 730 docs in 8 formats | 0 processing failures. Core-field document accuracy: digital PDF / XLSX / XLS / CSV 100%, PNG 91.7%, scanned PDF 87.5%, JPG 76.7%. Line-item F1 98.8% |
 | Problematic docs | 18/18 expected findings detected; 0 false alarms on 120 clean invoices; 3/3 tampered ledger totals caught |
-| SROIE (100 real receipts) | Total 49%, date 75%, supplier 36% exact; OCR CER 0.32 |
-| CORD (100 real receipts) | Total 41%, subtotal 55%; line items 0% (receipt layouts not handled by the rules) |
-| 1,000-page PDF via API | Completed in 11.9 s, peak RSS 411 MB, extraction correct |
+| SROIE test (100 real receipts) | Total 71% (was 49%), date 81% (was 75%), supplier 55% exact (was 36%); OCR CER 0.28 |
+| CORD test (100 real receipts) | Total 45% (was 41%), subtotal 57%; line items strict F1 35.3% (was 0%) |
+| 1,000-page PDF via API | Completed in 12.6 s, peak RSS 335 MB, extraction correct |
 
-The public-dataset numbers show the limits of the rule-based baseline on real receipts; that is what the LLM provider is for.
+Before/after comparison: [reports/ui_ml_improvement_report.md](reports/ui_ml_improvement_report.md) and `reports/before_after_metrics.json`. Error analysis with real examples: [reports/error_analysis.md](reports/error_analysis.md). Photo-receipt accuracy is still limited mainly by OCR.
 <!-- EVAL-SUMMARY:END -->
 
 ## Configuration
@@ -136,6 +136,7 @@ All settings are environment variables, documented in [.env.example](.env.exampl
 
 | Variable | Default | Notes |
 |---|---|---|
+| `EXTRACTION_MODE` | `auto` | `deterministic` (never calls an LLM), `llm`, or `hybrid` (rules kept, LLM disagreements marked CONFLICTED) |
 | `LLM_PROVIDER` | `heuristic` | `openai` / `openai_compatible` need `OPENAI_API_KEY`. `heuristic` is rule-based, not an LLM |
 | `QUEUE_MODE` | `local` | `celery` in production |
 | `STORAGE_BACKEND` | `local` | `s3` in production (Supabase Storage, R2, S3, MinIO) |
