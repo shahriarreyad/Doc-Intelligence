@@ -301,8 +301,11 @@ def test_rate_limit(client, admin_headers, monkeypatch):
 
     monkeypatch.setattr(get_settings(), "rate_limit_per_minute", 3)
     limiter.reset()
-    codes = [client.get(f"{API}/auth/me", headers=admin_headers).status_code for _ in range(5)]
+    responses = [client.get(f"{API}/auth/me", headers=admin_headers) for _ in range(5)]
+    codes = [r.status_code for r in responses]
     assert codes[:3] == [200, 200, 200] and codes[-1] == 429
+    assert responses[-1].json()["error"]["code"] == "rate_limited"
+    assert int(responses[-1].headers["Retry-After"]) >= 1
 
 
 def test_system_info_reports_modes_without_secrets(client, admin_headers):

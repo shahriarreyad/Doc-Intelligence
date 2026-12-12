@@ -36,6 +36,7 @@ def classify_document(processed: ProcessedDocument) -> str:
         if has_invoice_col and rows > 1 and not any(s.key_values for s in processed.sheets):
             return "ledger"
     head = " ".join(p.text for p in processed.pages[:3])[:8000]
+    head = re.sub(r"\bnot\s+(?:a|an)\s+(?:real\s+|valid\s+)?(?:invoice|receipt)\b", " ", head, flags=re.I)
     inv = len(_INVOICE_HINTS.findall(head))
     rec = len(_RECEIPT_HINTS.findall(head))
     if inv == 0 and rec == 0:

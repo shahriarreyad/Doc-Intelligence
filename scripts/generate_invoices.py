@@ -15,7 +15,7 @@ All companies, people and addresses are fictional. Every document carries a
 Usage:
     python scripts/generate_invoices.py --count 120 --seed 42
     python scripts/generate_invoices.py --count 10 --skip-images      # quick
-    python scripts/generate_invoices.py --large-pages 1000            # big PDF only
+    python scripts/generate_invoices.py --large-pages 1000 --large-only   # big PDF only
 """
 from __future__ import annotations
 
@@ -622,8 +622,16 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--skip-images", action="store_true", help="skip scanned PDF / JPG / PNG generation (fast)")
     ap.add_argument("--large-pages", type=int, default=0, help="also generate a large PDF with N pages")
+    ap.add_argument("--large-only", action="store_true", help="only write the large PDF (requires --large-pages); corpus untouched")
     ap.add_argument("--clean", action="store_true", help="delete previous synthetic output first")
     args = ap.parse_args()
+    if args.large_only:
+        if not args.large_pages:
+            ap.error("--large-only requires --large-pages N")
+        path = OUT / "large" / f"large-{args.large_pages}-pages.pdf"
+        generate_large_pdf(args.large_pages, path, make_invoice(0, random.Random(args.seed)))
+        print(f"wrote {path} ({path.stat().st_size / 1e6:.1f} MB)")
+        return
     if args.count < 16:
         ap.error("--count must be at least 16 (problem cases reference the first 16 invoices)")
     if args.clean:

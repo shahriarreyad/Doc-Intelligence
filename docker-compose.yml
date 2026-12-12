@@ -44,13 +44,16 @@ services:
   api:
     build:
       context: ./backend
-    env_file: .env
+    env_file:
+      - path: .env
+        required: false
     environment:
       DATABASE_URL: postgresql+psycopg://documind:documind@db:5432/documind
       REDIS_URL: redis://redis:6379/0
       QUEUE_MODE: celery
       LOCAL_STORAGE_PATH: /data/storage
-    command: ["sh", "-c", "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+      SECRET_KEY: ${SECRET_KEY:-local-compose-dev-secret}
+      BOOTSTRAP_ADMIN_PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD:-}
     ports:
       - "8001:8000"
     volumes:
@@ -62,7 +65,9 @@ services:
   worker:
     build:
       context: ./backend
-    env_file: .env
+    env_file:
+      - path: .env
+        required: false
     environment:
       DATABASE_URL: postgresql+psycopg://documind:documind@db:5432/documind
       REDIS_URL: redis://redis:6379/0

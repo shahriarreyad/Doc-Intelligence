@@ -48,6 +48,14 @@ TOTAL_EXCLUDE = re.compile(r"\b(sub[\s\-]?total|total\s*(qty|quantity|items?|uni
 SUBTOTAL_EXCLUDE = re.compile(r"\bdiscount\b", re.I)
 HEADER_HINT = re.compile(r"\b(description|item|product|service|particulars)\b", re.I)
 QTY_HINT = re.compile(r"\b(qty|quantity|units|hrs|hours)\b", re.I)
+# street / postal lines are part of an address block, never a company name
+ADDRESS_LIKE = re.compile(
+    r"^\s*(\d+[\w/\-]*,?\s+.*\b(road|rd|street|st|avenue|ave|lane|ln|row|way|drive|dr|blvd|boulevard|court|ct|place|pl|square|sq|"
+    r"park|close|crescent|parade|highway|hwy|jalan|jln|strasse|straße|str|weg|platz|gasse|rue|via|calle)\b"
+    r"|(p\.?\s?o\.?\s*box|suite|unit|floor|level)\b)",
+    re.I,
+)
+KEY_VALUE_LINE = re.compile(r"^\s*[A-Za-z][A-Za-z .#/]{1,24}:\s*\S")
 SKIP_PARTY = re.compile(r"^(tax\s+)?(invoice|receipt|bill|statement|credit\s*note|page\s*\d+|date|original|copy|tel|phone|fax|email|www\.|http)", re.I)
 
 
@@ -177,17 +185,27 @@ class HeuristicExtractor:
                 value = _clean_name(m.group(2)) or (_clean_name(lines[i + 1][1]) if i + 1 < len(lines) else None)
                 if value:
                     return _field(value, line, page, 0.7)
-        # fallback: first plausible line of the first page (letterhead)
-        for page, line in lines[:8]:
-            if SKIP_PARTY.match(line) or CUSTOMER_LABEL.match(line) or parse_date(line).value:
+        # fallback: letterhead. Stop at the customer block; skip titles, labels, dates and address lines.
+        candidates: list[tuple[int, str, str]] = []
+        for page, line in lines[:10]:
+            if CUSTOMER_LABEL.match(line):
+                break
+            if SKIP_PARTY.match(line) or KEY_VALUE_LINE.match(line) or ADDRESS_LIKE.match(line) or parse_date(line).value:
+                continue
+            if INVOICE_NO[0].search(line):
                 continue
             if _amounts(line) and not re.search(r"[A-Za-z]{3,}", line):
                 continue
             name = _clean_name(line)
             if name and len(name) >= 3:
-                # a legal-entity suffix on the letterhead line is real evidence of a company name
-                conf = 0.55 if LEGAL_SUFFIX.search(name) else 0.35
-                return _field(name, line, page, conf)
+                candidates.append((page, line, name))
+        # a legal-entity suffix (Ltd, GmbH, Sdn Bhd ...) is real evidence of a company name: prefer that line
+        for page, line, name in candidates:
+            if LEGAL_SUFFIX.search(name):
+                return _field(name, line, page, 0.55)
+        if candidates:
+            page, line, name = candidates[0]
+            return _field(name, line, page, 0.35)
         return RawField()
 
     @staticmethod
@@ -207,11 +225,16 @@ class HeuristicExtractor:
 
     @staticmethod
     def _money(lines: list[tuple[int, str]]) -> dict[str, RawField]:
-        best: dict[str, tuple[int, int, RawField]] = {}  # key -> (priority, line_index, field)
+        candidates: dict[str, list[tuple[int, int, RawField]]] = {}  # key -> [(priority, line_index, field)]
         for idx, (page, line) in enumerate(lines):
             for key, patterns in MONEY_LABELS.items():
                 for pattern, priority in patterns:
-                    if not pattern.search(line):
+                    m = pattern.search(line)
+                    if not m:
+                        continue
+                    # labels sit at the start of a line ("Total due: 10.00"); a label inside running prose
+                    # ("... report a total of 1,000,000") is not a financial field
+                    if len(re.findall(r"[A-Za-z]{2,}", line[: m.start()])) > 2:
                         continue
                     if key == "tax" and TAX_EXCLUDE.search(line):
                         continue
@@ -219,7 +242,9 @@ class HeuristicExtractor:
                         continue
                     if key == "subtotal" and SUBTOTAL_EXCLUDE.search(line):
                         continue
-                    label_end = pattern.search(line).end()  # type: ignore[union-attr]
+                    label_end = m.end()
+                    if len(re.findall(r"[A-Za-z]{2,}", line[label_end:])) > 4:
+                        continue
                     amounts = _amounts(line[label_end:])
                     evidence = line
                     if not amounts and idx + 1 < len(lines) and not any(
@@ -232,11 +257,21 @@ class HeuristicExtractor:
                     value = amounts[-1]
                     if to_decimal(value) is None:
                         continue
-                    current = best.get(key)
-                    # higher priority wins; for equal priority the later line wins (totals sit at the bottom)
-                    if current is None or priority > current[0] or (priority == current[0] and idx >= current[1]):
-                        best[key] = (priority, idx, _field(value, evidence, page, 0.7 if priority >= 3 else 0.55))
+                    candidates.setdefault(key, []).append((priority, idx, _field(value, evidence, page, 0.7 if priority >= 3 else 0.55)))
                     break
+        best: dict[str, tuple[int, int, RawField]] = {}
+        # total: highest priority; for equal priority the later line wins (totals sit at the bottom)
+        if "total" in candidates:
+            best["total"] = max(candidates["total"], key=lambda c: (c[0], c[1]))
+        anchor = best["total"][1] if "total" in best else None
+        for key, cands in candidates.items():
+            if key == "total":
+                continue
+            if anchor is None:
+                best[key] = max(cands, key=lambda c: (c[0], c[1]))
+            else:
+                # the summary block lives next to the total: prefer the candidate closest to it
+                best[key] = max(cands, key=lambda c: (c[0], -abs(c[1] - anchor)))
         result = {k: v[2] for k, v in best.items()}
         # tax rate: only when a percentage is printed on the tax line
         if "tax" in result and result["tax"].evidence:

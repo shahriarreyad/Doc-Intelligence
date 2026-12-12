@@ -37,7 +37,7 @@ ALLOWED_LICENSES = {"cc-by-4.0", "cc-by-sa-4.0", "mit", "apache-2.0", "cc0-1.0"}
 DATASETS: dict[str, dict[str, Any]] = {
     "fatura2": {
         "repo": "tasiam/FATURA2-invoices",
-        "purpose": "Invoice layouts; invoice field extraction; field-level evaluation",
+        "purpose": "Invoice layouts; OCR quality (token level). This mirror has no field-label names, so no field accuracy is measured",
         "files": {"train": ["data/train-00000-of-00001.parquet"], "test": ["data/test-00000-of-00001.parquet"]},
     },
     "sroie": {
@@ -128,7 +128,7 @@ def download(name: str, splits: list[str], manifest: dict[str, Any], force: bool
 def _image_bytes(cell: Any) -> bytes | None:
     if isinstance(cell, dict):
         return cell.get("bytes")
-    if isinstance(cell, (bytes, bytearray)):
+    if isinstance(cell, bytes | bytearray):
         return bytes(cell)
     return None
 

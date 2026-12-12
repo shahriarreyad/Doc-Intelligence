@@ -1,0 +1,177 @@
+# DocuMind AI
+
+DocuMind AI reads invoices, receipts and spreadsheets. It extracts their financial data, checks it, and cross-checks related documents. You upload PDFs (digital or scanned), images, Excel or CSV files. Each file is OCR'd when needed, and its fields and line items are extracted into structured data. Deterministic `Decimal` rules check the arithmetic. Duplicates, conflicts and PDF-vs-spreadsheet discrepancies are detected. A reviewer corrects and approves records in a split-screen inspector, and every change is audited.
+
+![stack](https://img.shields.io/badge/FastAPI-Celery-blue) ![stack](https://img.shields.io/badge/PostgreSQL-pgvector-336791) ![stack](https://img.shields.io/badge/Next.js-15-black)
+
+> **Honesty notes.** Without an API key, extraction uses a deterministic rule-based extractor. It is labelled `heuristic-rules` on every record and is never presented as an LLM. LLM extraction (OpenAI or any OpenAI-compatible endpoint) is implemented and unit-tested with a mocked transport, but it was **not** run against a real API for the evaluation. The project is **prepared** for Render but was **not deployed** as part of this work. All evaluation numbers come from `scripts/evaluate.py` runs on the machine described in the report.
+
+## Contents
+
+- [Features](#features)
+- [Quick start (Docker)](#quick-start-docker)
+- [Local development](#local-development)
+- [Using it](#using-it)
+- [Tests](#tests)
+- [Datasets and evaluation](#datasets-and-evaluation)
+- [Configuration](#configuration)
+- [Project layout](#project-layout)
+- [Documentation](#documentation)
+- [Known limitations](#known-limitations)
+
+## Features
+
+- **Ingestion.** PDF (text layer or scanned), JPG/PNG/TIFF (multi-page, rotated, skewed), XLSX/XLS (formulas, merged cells, multiple sheets, ledgers) and CSV (encoding and delimiter detection). Uploads go through an allow-list plus a magic-byte check, size limits and sha256 duplicate detection, and each file in a batch is checked on its own.
+- **OCR.** Tesseract with OpenCV preprocessing (denoise, CLAHE, deskew, threshold), orientation detection, per-page confidence and an optional PaddleOCR fallback. A failed page is recorded as failed and never skipped silently.
+- **Large documents.** Pages are streamed in checkpointed batches; a retried job resumes from the last batch. Peak memory is tracked. Only the relevant pages reach the extractor. A 1,000-page PDF was processed end to end: see the [evaluation report](docs/EVALUATION_REPORT.md).
+- **Extraction.** A provider-independent LLM layer (strict JSON schema, retries, cost tracking, versioned prompts, prompt-injection safeguards), a rule-based extractor for documents and a spreadsheet extractor. Every value carries its evidence text, page and confidence, and values not found in the source are flagged.
+- **Validation.** Missing fields, line arithmetic, subtotal, tax and total (three compositions), sign and date sanity, ambiguous dates and currency evidence. Every issue stores expected, actual, difference and an explanation.
+- **Cross-document verification.** PDF↔PDF, PDF↔Excel and invoice↔receipt comparisons, matched on invoice number or on supplier plus date or total. Each pair is classified as duplicate, near-duplicate, conflict, reconciled or discrepancy. Comparisons run automatically after processing or on request.
+- **Review.** A queue of failing or uncertain records; an editor with evidence and confidence; corrections, approve, reject and flag actions. Every change is audited and the original extraction is kept.
+- **Search.** PostgreSQL full-text search plus pgvector semantic search, with structured filters (supplier, number, dates, amount range, currency, type, status).
+- **Dashboard.** 12 pages: dashboard, upload, library, inspector, OCR text, extraction, validation, verification, review, search, history and settings. All figures come live from the API.
+- **Operations.** JWT auth with admin, reviewer and viewer roles; rate limits; request ids; health and readiness probes; Docker; a Render Blueprint; and CI.
+
+## Quick start (Docker)
+
+Requirements: Docker Desktop (or Docker Engine with Compose v2.24+).
+
+```bash
+cp .env.example .env
+# set BOOTSTRAP_ADMIN_PASSWORD (and SECRET_KEY) in .env
+docker compose up --build
+```
+
+| Service | URL |
+|---|---|
+| Dashboard | http://localhost:3000 (sign in with `BOOTSTRAP_ADMIN_EMAIL` / `BOOTSTRAP_ADMIN_PASSWORD`) |
+| API + Swagger | http://localhost:8001/docs |
+| PostgreSQL | localhost:5433 (`documind` / `documind`) |
+| Redis | localhost:6380 |
+
+The compose file maps the API to host port 8001 and Postgres/Redis to 5433/6380, to avoid clashing with services already on the default ports. Optional MinIO for S3-mode testing: `docker compose --profile s3 up`.
+
+## Local development
+
+Requirements: Python 3.12, Node 20+ (22 recommended), Docker (for Postgres + Redis), and Tesseract 5 (`apt install tesseract-ocr tesseract-ocr-osd`, `brew install tesseract`, or `winget install UB-Mannheim.TesseractOCR` on Windows; the Windows default path is auto-detected).
+
+```bash
+# 1. infrastructure
+docker compose up -d db redis
+
+# 2. backend
+cd backend
+python -m venv .venv && source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt -r requirements-dev.txt
+cp ../.env.example ../.env                                # then edit SECRET_KEY / BOOTSTRAP_ADMIN_PASSWORD
+alembic upgrade head
+uvicorn app.main:app --reload --port 8001
+
+# 3. worker (second terminal, same venv)
+celery -A app.workers.celery_app worker --loglevel=INFO --concurrency=2
+#   on Windows add: --pool=threads
+
+# 4. frontend (third terminal)
+cd frontend
+npm install
+npm run dev                                               # http://localhost:3000
+```
+
+No Redis? Set `QUEUE_MODE=local` to process documents in an in-process thread pool (development only).
+
+## Using it
+
+1. Sign in, then open **Upload** and drop files, or try the samples in `data/synthetic/` after generating them (below).
+2. Watch the progress. Documents end as **Completed**, **Needs review** or **Failed** (with the reason).
+3. Open a document. The inspector shows the original next to the extracted fields, evidence, confidence, validation issues, comparisons and history.
+4. Fix values and **Save**, or **Approve**, **Reject** or **Flag** them. The record is validated again and the change is audited.
+5. **Verification** lists the automatic comparisons. Compare any two documents manually there.
+6. **Search** by keyword or semantically, with filters.
+
+The API is documented in [docs/API_GUIDE.md](docs/API_GUIDE.md).
+
+## Tests
+
+```bash
+cd backend
+pytest -q                                                 # SQLite, no network, no API keys
+TEST_DATABASE_URL=postgresql+psycopg://documind:documind@localhost:5433/documind_test pytest -q   # real PG + pgvector + migrations
+ruff check app tests ../scripts
+
+cd ../frontend
+npm run lint && npm run typecheck && npm test             # Vitest component tests
+npm run build
+E2E_EMAIL=admin@documind.local E2E_PASSWORD=... npx playwright test   # needs API + worker running and generated synthetic data
+```
+
+The backend suite covers normalisation, validation rules, verification, processors (PDF, OCR, image rotation, Excel, CSV, corrupted files), LLM extraction (strict schema, invalid JSON, refusals, retries, injection, ungrounded values), security and storage, the queue modes, and API scenarios: upload, duplicate, conflict, PDF↔Excel, corrections, batch isolation, storage failure, pagination, rate limits and soft delete. The Playwright test drives upload → processing → inspection → correction → comparison through the real UI and backend.
+
+## Datasets and evaluation
+
+```bash
+python scripts/generate_invoices.py --count 120 --seed 42 --clean          # synthetic corpus + ground truth
+python scripts/download_datasets.py --datasets sroie cord fatura2 --splits test --prepare 100
+python scripts/evaluate.py                                                 # writes reports/ and docs/EVALUATION_REPORT.md
+```
+
+Sources, licenses and revisions are listed in [docs/DATASET_SOURCES.md](docs/DATASET_SOURCES.md). Results are in [docs/EVALUATION_REPORT.md](docs/EVALUATION_REPORT.md), with raw numbers in `reports/evaluation_results.json`. Synthetic and public results are reported separately. The pipeline never reads ground truth; only the scorer does, after extraction.
+
+<!-- EVAL-SUMMARY:START -->
+<!-- EVAL-SUMMARY:END -->
+
+## Configuration
+
+All settings are environment variables, documented in [.env.example](.env.example). The important ones:
+
+| Variable | Default | Notes |
+|---|---|---|
+| `LLM_PROVIDER` | `heuristic` | `openai` / `openai_compatible` need `OPENAI_API_KEY`. `heuristic` is rule-based, not an LLM |
+| `QUEUE_MODE` | `local` | `celery` in production |
+| `STORAGE_BACKEND` | `local` | `s3` in production (Supabase Storage, R2, S3, MinIO) |
+| `EMBEDDING_PROVIDER` | `hashing` | `openai` for true semantic search |
+| `MONEY_TOLERANCE` | `0.02` | absolute tolerance for arithmetic checks (plus `MONEY_RELATIVE_TOLERANCE`) |
+| `PDF_PAGE_BATCH_SIZE` | `25` | pages per checkpointed batch |
+| `LLM_MAX_PAGES_FOR_EXTRACTION` | `6` | page budget sent to the extractor |
+
+## Project layout
+
+```
+backend/
+  app/
+    api/v1/          REST endpoints (auth, documents, jobs, verification, search, analytics, review)
+    processors/      PDF, image, OCR, Excel, CSV, routing/classification
+    extraction/      LLM providers, prompts, schemas, rule-based + spreadsheet extractors, normalisation
+    validation/      Decimal validation engine
+    verification/    cross-document comparison engine
+    services/        pipeline, jobs, reconciliation, corrections, search, history
+    storage/         local + S3 storage
+    workers/         Celery app and tasks
+    models/          SQLAlchemy models
+  alembic/           migrations (pgvector, FTS and HNSW indexes)
+  tests/             unit + integration tests
+frontend/            Next.js 15 dashboard (src/app, src/components, src/lib), Vitest + Playwright
+scripts/             generate_invoices.py, download_datasets.py, evaluate.py
+data/                datasets (gitignored; see data/README.md)
+reports/             evaluation outputs
+docs/                architecture, schema, API, datasets, deployment, evaluation, AI disclosure
+render.yaml          Render Blueprint
+docker-compose.yml   local stack
+```
+
+## Documentation
+
+- [Architecture](docs/architecture.md)
+- [Database schema and ER diagram](docs/database-schema.md)
+- [API guide](docs/API_GUIDE.md)
+- [Dataset sources](docs/DATASET_SOURCES.md)
+- [Evaluation report](docs/EVALUATION_REPORT.md)
+- [Render deployment](docs/RENDER_DEPLOYMENT.md)
+- [AI disclosure](docs/AI_DISCLOSURE.md)
+
+## Known limitations
+
+- The default extractor is rule-based. It works well on clean, conventional layouts and degrades on unusual receipts (see the public-dataset results). Configure an LLM provider for better generalisation; validation and grounding still apply to LLM output.
+- `hashing` embeddings are lexical, not semantic, and the API says so in search responses.
+- OCR of scanned pages costs roughly 1-2 s per page on one CPU core. Very large scanned documents need a larger worker plan or more workers.
+- The rate limiter is in-memory per API instance.
+- Handwriting and non-Latin scripts are not targeted (Tesseract `eng` by default; add language packs via `TESSERACT_LANG`).

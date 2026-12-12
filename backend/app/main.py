@@ -78,8 +78,10 @@ def create_app() -> FastAPI:
             try:
                 limiter.check(f"api:{client_key(request)}", s.rate_limit_per_minute)
             except AppError as exc:
+                retry = (exc.details or {}).get("retry_after") if isinstance(exc.details, dict) else None
                 return JSONResponse(status_code=429, content={"error": {"code": exc.code, "message": exc.message,
-                                                                        "details": exc.details}})
+                                                                        "details": exc.details}},
+                                    headers={"Retry-After": str(retry)} if retry else None)
         response = await call_next(request)
         response.headers["X-Request-ID"] = request_id
         response.headers["X-Content-Type-Options"] = "nosniff"

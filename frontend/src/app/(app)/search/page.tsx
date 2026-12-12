@@ -84,7 +84,7 @@ export default function SearchPage() {
                 <Label htmlFor="f-file_type">File type</Label>
                 <Select id="f-file_type" {...form.register("file_type")} className="w-full">
                   <option value="">Any</option>
-                  {["pdf", "image", "excel", "csv"].map((t) => <option key={t} value={t}>{t}</option>)}
+                  {["pdf", "image", "xlsx", "xls", "csv"].map((t) => <option key={t} value={t}>{t}</option>)}
                 </Select>
               </div>
               <div className="space-y-1">
