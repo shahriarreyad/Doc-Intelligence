@@ -1,0 +1,47 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+backend/storage/
+backend/*.db
+backend/*.db-*
+*.sqlite3
+
+# node
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/test-results/
+frontend/playwright-report/
+frontend/coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# datasets and generated documents (reproducible via scripts/, never committed)
+data/raw/**
+data/processed/**
+data/synthetic/**
+data/ground_truth/**
+data/evaluation/**
+!data/**/.gitkeep
+!data/README.md
+
+# uploads / runtime
+uploads/
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
