@@ -12,8 +12,9 @@ from __future__ import annotations
 
 import logging
 import os
+import re
 import shutil
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import lru_cache
 
 import cv2
@@ -26,12 +27,30 @@ log = logging.getLogger(__name__)
 
 
 @dataclass
+class OcrWord:
+    """One recognised word. Box coordinates are normalised to 0..1 of the OCR'd image."""
+
+    text: str
+    conf: float | None
+    x0: float
+    y0: float
+    x1: float
+    y1: float
+    line: int  # index of the reconstructed text line the word belongs to
+
+    def as_dict(self) -> dict:
+        return {"t": self.text, "c": self.conf, "b": [round(self.x0, 4), round(self.y0, 4), round(self.x1, 4), round(self.y1, 4)],
+                "l": self.line}
+
+
+@dataclass
 class OcrResult:
     text: str
     confidence: float | None  # mean word confidence 0-100
     engine: str
     word_count: int
     preprocessing: list[str]
+    words: list[OcrWord] = field(default_factory=list)
 
 
 class OcrUnavailableError(RuntimeError):
@@ -97,7 +116,16 @@ def preprocess(image: Image.Image, *, deskew: bool = True, binarize: bool = True
     return gray, steps
 
 
+_SPLIT_THOUSANDS = [
+    re.compile(r"(\d)\s+([.,])\s*(\d{3})(?!\d)"),  # "20 ,000" -> "20,000"
+    re.compile(r"(\d)([.,])\s+(\d{3})(?!\d)"),     # "28, 000" -> "28,000"
+]
+
+
 def normalize_ocr_text(text: str) -> str:
+    """Collapse whitespace, drop blank-line runs and re-join numbers OCR split around a separator."""
+    for pat in _SPLIT_THOUSANDS:
+        text = pat.sub(r"\1\2\3", text)
     lines = [" ".join(line.split()) for line in text.replace("\r", "").split("\n")]
     out: list[str] = []
     for line in lines:
@@ -130,7 +158,7 @@ def paddle_available() -> bool:
         return False
 
 
-def _run_tesseract(img: np.ndarray, psm: int = 6) -> tuple[str, float | None, int]:
+def _run_tesseract(img: np.ndarray, psm: int = 6) -> tuple[str, float | None, int, list[OcrWord]]:
     import pytesseract
 
     cmd = _tesseract_cmd()
@@ -140,17 +168,26 @@ def _run_tesseract(img: np.ndarray, psm: int = 6) -> tuple[str, float | None, in
     lang = get_settings().tesseract_lang
     config = f"--oem 1 --psm {psm}"
     data = pytesseract.image_to_data(img, lang=lang, config=config, output_type=pytesseract.Output.DICT)
+    h, w = img.shape[:2]
     confs = [float(c) for c, t in zip(data["conf"], data["text"], strict=False) if str(t).strip() and float(c) >= 0]
-    # rebuild text keeping line structure
-    lines: dict[tuple[int, int, int], list[str]] = {}
+    # rebuild text keeping Tesseract's line structure; keep every word's box for evidence highlighting
+    lines: dict[tuple[int, int, int], list[int]] = {}
     for i, word in enumerate(data["text"]):
         if not str(word).strip():
             continue
         key = (data["block_num"][i], data["par_num"][i], data["line_num"][i])
-        lines.setdefault(key, []).append(str(word))
-    text = "\n".join(" ".join(ws) for _, ws in sorted(lines.items()))
+        lines.setdefault(key, []).append(i)
+    text_lines: list[str] = []
+    words: list[OcrWord] = []
+    for line_no, (_, idxs) in enumerate(sorted(lines.items())):
+        idxs.sort(key=lambda i: data["left"][i])
+        text_lines.append(" ".join(str(data["text"][i]) for i in idxs))
+        for i in idxs:
+            c = float(data["conf"][i])
+            words.append(OcrWord(str(data["text"][i]), c if c >= 0 else None, data["left"][i] / w, data["top"][i] / h,
+                                 (data["left"][i] + data["width"][i]) / w, (data["top"][i] + data["height"][i]) / h, line_no))
     mean_conf = round(sum(confs) / len(confs), 2) if confs else None
-    return text, mean_conf, len(confs)
+    return "\n".join(text_lines), mean_conf, len(confs), words
 
 
 def _run_paddle(img: np.ndarray) -> tuple[str, float | None, int]:  # pragma: no cover - optional dependency
@@ -186,17 +223,26 @@ def ocr_image(image: Image.Image, engine: str | None = None) -> OcrResult:
     for name in chain:
         try:
             if name == "tesseract":
-                text, conf, words = _run_tesseract(processed)
+                text, conf, words, boxes = _run_tesseract(processed)
                 # Binarisation can hurt clean digital renders: retry on the plain grayscale image
                 if conf is not None and conf < s.ocr_min_confidence:
                     gray, gsteps = preprocess(image, binarize=False)
-                    t2, c2, w2 = _run_tesseract(gray)
+                    t2, c2, w2, b2 = _run_tesseract(gray)
                     if c2 is not None and c2 > conf:
-                        text, conf, words, steps = t2, c2, w2, gsteps
+                        text, conf, words, boxes, steps = t2, c2, w2, b2, gsteps
+                # Upside-down scans defeat OSD on sparse receipts: if confidence is still low, try 180 degrees
+                if conf is not None and conf < s.ocr_min_confidence:
+                    flipped, fsteps = preprocess(image.rotate(180, expand=True))
+                    t3, c3, w3, b3 = _run_tesseract(flipped)
+                    if c3 is not None and c3 > conf + 10:
+                        # map word boxes back onto the un-rotated input so evidence highlights line up
+                        b3 = [OcrWord(w.text, w.conf, 1 - w.x1, 1 - w.y1, 1 - w.x0, 1 - w.y0, w.line) for w in b3]
+                        text, conf, words, boxes, steps = t3, c3, w3, b3, fsteps + ["rotated 180deg (low-confidence retry)"]
             elif name == "paddle":
                 if not paddle_available():
                     raise OcrUnavailableError("paddleocr is not installed")
                 text, conf, words = _run_paddle(processed)
+                boxes = []
             else:
                 raise OcrUnavailableError(f"unknown OCR engine '{name}'")
         except OcrUnavailableError as exc:
@@ -206,7 +252,7 @@ def ocr_image(image: Image.Image, engine: str | None = None) -> OcrResult:
             log.warning("OCR engine %s failed: %s", name, exc)
             errors.append(f"{name}: {type(exc).__name__}: {exc}")
             continue
-        result = OcrResult(normalize_ocr_text(text), conf, name, words, steps)
+        result = OcrResult(normalize_ocr_text(text), conf, name, words, steps, boxes)
         if best is None or (result.confidence or 0) > (best.confidence or 0):
             best = result
         if result.text and (conf or 0) >= s.ocr_min_confidence:

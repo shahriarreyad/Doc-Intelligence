@@ -48,7 +48,7 @@ export default function HistoryPage() {
         <TabsContent value="events">
           <Card>
             <div className="flex items-center justify-between border-b p-3">
-              <p className="text-sm font-semibold text-navy-900">{history.data?.total ?? 0} event(s)</p>
+              <p className="text-sm font-semibold text-ink-900">{history.data?.total ?? 0} event(s)</p>
               <Select aria-label="Event type" value={event} onChange={(e) => { setEvent(e.target.value); setPage(1); }}>
                 <option value="">All events</option>
                 {EVENTS.map((e) => <option key={e} value={e}>{titleCase(e)}</option>)}
@@ -64,7 +64,7 @@ export default function HistoryPage() {
                     <TR key={h.id}>
                       <TD className="whitespace-nowrap text-xs text-muted-foreground">{formatDate(h.created_at, true)}</TD>
                       <TD className="font-mono text-xs">{h.event}</TD>
-                      <TD className="max-w-[220px]"><Link href={`/documents/${h.document_id}`} className="block truncate text-xs font-medium text-navy-800 hover:text-teal-700">{h.filename ?? h.document_id.slice(0, 8)}</Link></TD>
+                      <TD className="max-w-[220px]"><Link href={`/documents/${h.document_id}`} className="block truncate text-xs font-medium text-ink-800 hover:text-brand-700">{h.filename ?? h.document_id.slice(0, 8)}</Link></TD>
                       <TD>{h.status ? <StatusBadge status={h.status} /> : null}</TD>
                       <TD className="max-w-[420px] text-xs">{h.message}</TD>
                     </TR>
@@ -78,7 +78,7 @@ export default function HistoryPage() {
         <TabsContent value="jobs">
           <Card>
             <div className="flex items-center justify-between border-b p-3">
-              <p className="text-sm font-semibold text-navy-900">{jobs.data?.total ?? 0} job(s)</p>
+              <p className="text-sm font-semibold text-ink-900">{jobs.data?.total ?? 0} job(s)</p>
               <Select aria-label="Job status" value={jobStatus} onChange={(e) => { setJobStatus(e.target.value); setJobPage(1); }}>
                 <option value="">All statuses</option>
                 {["QUEUED", "RUNNING", "COMPLETED", "FAILED", "RETRYING"].map((s) => <option key={s} value={s}>{titleCase(s)}</option>)}
@@ -93,7 +93,7 @@ export default function HistoryPage() {
                   {jobs.data.items.map((j) => (
                     <TR key={j.id}>
                       <TD className="whitespace-nowrap text-xs text-muted-foreground">{formatDate(j.created_at, true)}</TD>
-                      <TD><Link href={`/documents/${j.document_id}`} className="font-mono text-xs text-navy-800 hover:text-teal-700">{j.document_id.slice(0, 8)}</Link></TD>
+                      <TD><Link href={`/documents/${j.document_id}`} className="font-mono text-xs text-ink-800 hover:text-brand-700">{j.document_id.slice(0, 8)}</Link></TD>
                       <TD><StatusBadge status={j.status} /></TD>
                       <TD className="w-48 text-xs"><p>{j.stage ?? "—"}</p><Progress value={j.progress} className="mt-1" /></TD>
                       <TD className="tabular text-right text-xs">{j.pages_done}{j.pages_total ? ` / ${j.pages_total}` : ""}</TD>

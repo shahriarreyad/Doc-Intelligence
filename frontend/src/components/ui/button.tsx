@@ -4,19 +4,19 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md text-[13px] font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-navy-700 shadow-sm",
-        secondary: "bg-secondary text-secondary-foreground hover:bg-forest-700 shadow-sm",
-        accent: "bg-accent text-accent-foreground hover:bg-teal-600 shadow-sm",
-        outline: "border border-input bg-card hover:bg-muted",
-        ghost: "hover:bg-muted",
-        destructive: "bg-destructive text-destructive-foreground hover:bg-danger-600 shadow-sm",
-        link: "text-teal-700 underline-offset-4 hover:underline px-0",
+        default: "bg-brand-600 text-white hover:bg-brand-700",
+        secondary: "border border-border bg-white text-ink-900 hover:bg-ink-50",
+        accent: "bg-brand-600 text-white hover:bg-brand-700",
+        outline: "border border-border bg-white text-ink-900 hover:bg-ink-50",
+        ghost: "text-ink-700 hover:bg-ink-50 hover:text-ink-900",
+        destructive: "bg-danger-600 text-white hover:bg-danger-700",
+        link: "px-0 text-brand-700 underline-offset-4 hover:underline",
       },
-      size: { default: "h-9 px-4", sm: "h-8 px-3 text-xs", lg: "h-10 px-6", icon: "h-9 w-9" },
+      size: { default: "h-8 px-3", sm: "h-7 px-2.5 text-xs", lg: "h-9 px-4", icon: "h-8 w-8" },
     },
     defaultVariants: { variant: "default", size: "default" },
   },

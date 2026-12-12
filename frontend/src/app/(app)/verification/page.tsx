@@ -59,7 +59,7 @@ function Verification() {
                   <option value="">Select…</option>
                   {usable.map((d) => <option key={d.id} value={d.id}>{d.filename}{d.invoice_number ? ` · ${d.invoice_number}` : ""}</option>)}
                 </Select>
-                {form.formState.errors[name] ? <p className="text-[11px] text-danger-600">{form.formState.errors[name]?.message}</p> : null}
+                {form.formState.errors[name] ? <p className="text-2xs text-danger-600">{form.formState.errors[name]?.message}</p> : null}
               </div>
             ))}
             <Button type="submit" disabled={!canEdit || compare.isPending}><GitCompareArrows /> Compare</Button>
@@ -70,7 +70,7 @@ function Verification() {
 
       <Card>
         <div className="flex flex-wrap items-center justify-between gap-2 border-b p-3">
-          <p className="text-sm font-semibold text-navy-900">{list.data?.total ?? 0} comparison(s)</p>
+          <p className="text-sm font-semibold text-ink-900">{list.data?.total ?? 0} comparison(s)</p>
           <div className="flex gap-2">
             <Select aria-label="Comparison status" value={status} onChange={(e) => setStatus(e.target.value)}>
               <option value="">All results</option>
@@ -91,7 +91,7 @@ function Verification() {
               {list.data.items.map((c) => (
                 <TR key={c.id} className="cursor-pointer" onClick={() => router.push(`/verification/${c.id}`)}>
                   <TD className="max-w-[300px] text-xs">
-                    <Link href={`/verification/${c.id}`} className="block truncate font-medium text-navy-900 hover:text-teal-700">{c.source_filename}</Link>
+                    <Link href={`/verification/${c.id}`} className="block truncate font-medium text-ink-900 hover:text-brand-700">{c.source_filename}</Link>
                     <span className="block truncate text-muted-foreground">vs {c.target_filename}</span>
                   </TD>
                   <TD className="font-mono text-xs">{c.comparison_type}</TD>

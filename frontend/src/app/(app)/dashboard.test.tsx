@@ -7,7 +7,7 @@ const overview = vi.fn();
 const documents = vi.fn();
 vi.mock("@/lib/api", async (orig) => ({
   ...(await orig<typeof import("@/lib/api")>()),
-  api: { overview: () => overview(), documents: () => documents() },
+  api: { overview: () => overview(), documents: () => documents(), validationIssues: () => Promise.resolve({ total: 0, page: 1, page_size: 6, rules: [], items: [] }) },
 }));
 
 const base = {

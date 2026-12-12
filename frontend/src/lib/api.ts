@@ -10,6 +10,7 @@ import type {
   Job,
   Overview,
   Page,
+  PageWords,
   ReviewItem,
   SearchResponse,
   SystemInfo,
@@ -142,6 +143,7 @@ export const api = {
   document: (id: string) => request<DocumentDetail>(`${v1}/documents/${id}`),
   result: (id: string) => request<DocumentResult>(`${v1}/documents/${id}/result`),
   text: (id: string) => request<ExtractedText[]>(`${v1}/documents/${id}/text`),
+  pageWords: (id: string, page: number) => request<PageWords>(`${v1}/documents/${id}/pages/${page}/words`),
   documentHistory: (id: string) => request<HistoryEvent[]>(`${v1}/documents/${id}/history`),
   reprocess: (id: string, resume = false) =>
     request<Job>(`${v1}/documents/${id}/reprocess`, { method: "POST", query: { resume } }),

@@ -21,7 +21,7 @@ function Side({ id, label }: { id: string; label: string }) {
   return (
     <Card className="overflow-hidden">
       <div className="border-b px-3 py-2 text-xs"><span className="text-muted-foreground">{label}: </span>
-        <Link href={`/documents/${id}`} className="font-semibold text-navy-900 hover:text-teal-700">{doc.data?.filename ?? "…"}</Link>
+        <Link href={`/documents/${id}`} className="font-semibold text-ink-900 hover:text-brand-700">{doc.data?.filename ?? "…"}</Link>
       </div>
       {doc.data ? <DocumentPreview doc={doc.data} texts={texts.data} page={page} onPageChange={setPage} /> : <Skeleton className="h-96" />}
     </Card>
@@ -45,8 +45,8 @@ export default function ComparisonDetailPage() {
   return (
     <div className="space-y-4">
       <div>
-        <Link href="/verification" className="mb-1 inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-teal-700"><ArrowLeft className="h-3 w-3" /> Verification</Link>
-        <h1 className="text-lg font-semibold text-navy-900">Comparison report</h1>
+        <Link href="/verification" className="mb-1 inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-brand-700"><ArrowLeft className="h-3 w-3" /> Verification</Link>
+        <h1 className="text-lg font-semibold text-ink-900">Comparison report</h1>
         <div className="mt-2"><ComparisonSummary comparison={c} /></div>
         {c.summary.notes?.length ? <ul className="mt-2 list-disc pl-5 text-xs text-muted-foreground">{c.summary.notes.map((n) => <li key={n}>{n}</li>)}</ul> : null}
       </div>

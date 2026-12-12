@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useRef, useState } from "react";
 import { useQueries, useQueryClient } from "@tanstack/react-query";
-import { FileUp, RotateCcw, Trash2, UploadCloud, X } from "lucide-react";
+import { FileUp, RotateCcw, Trash2, X } from "lucide-react";
 import { api, ApiError, uploadFiles } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { cn, formatBytes } from "@/lib/utils";
@@ -81,11 +81,30 @@ export default function UploadPage() {
     })),
   });
   const statusById = new Map(statuses.map((s, i) => [accepted[i]?.documentId, s.data]));
+  const failedUploads = entries.filter((e) => e.state === "error");
+
+  // batch summary: every number is counted from the rows below
+  const phase = (e: Entry): string => {
+    if (e.state === "invalid" || e.state === "rejected") return "Rejected";
+    if (e.state === "error") return "Upload failed";
+    if (e.state === "ready") return "Ready";
+    if (e.state === "uploading") return "Uploading";
+    const st = e.documentId ? statusById.get(e.documentId)?.status : undefined;
+    if (!st || isActive(st)) return "Processing";
+    return st === "COMPLETED" ? "Completed" : st === "NEEDS_REVIEW" ? "Needs review" : "Failed";
+  };
+  const summary = entries.reduce<Record<string, number>>((acc, e) => {
+    const k = phase(e);
+    acc[k] = (acc[k] ?? 0) + 1;
+    return acc;
+  }, {});
+  const SUMMARY_ORDER = ["Ready", "Uploading", "Processing", "Completed", "Needs review", "Failed", "Upload failed", "Rejected"];
+  const done = (summary["Completed"] ?? 0) + (summary["Needs review"] ?? 0) + (summary["Failed"] ?? 0);
 
   return (
     <div>
       <PageHeader title="Upload documents" description="PDF (digital or scanned), JPG, PNG, TIFF, XLSX, XLS and CSV. Each file is processed independently in the background." />
-      {!canEdit ? <p className="mb-4 rounded-md bg-amber-50 px-3 py-2 text-xs text-amber-600">Your role is read-only. Uploading requires reviewer access.</p> : null}
+      {!canEdit ? <p className="mb-4 rounded-md bg-warn-50 px-3 py-2 text-xs text-warn-700">Your role is read-only. Uploading requires reviewer access.</p> : null}
       <div
         role="button"
         tabIndex={0}
@@ -96,43 +115,55 @@ export default function UploadPage() {
         onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
         onDragLeave={() => setDragging(false)}
         onDrop={(e) => { e.preventDefault(); setDragging(false); addFiles(e.dataTransfer.files); }}
-        className={cn("flex cursor-pointer flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed bg-card px-6 py-14 text-center transition-colors",
-          dragging ? "border-teal-500 bg-teal-50" : "border-input hover:border-teal-400")}
+        className={cn("flex cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-dashed bg-white px-6 py-12 text-center transition-colors",
+          dragging ? "border-brand-600 bg-brand-50" : "border-ink-300 hover:border-brand-600")}
       >
-        <span className="rounded-full bg-teal-50 p-3 text-teal-600"><UploadCloud className="h-6 w-6" /></span>
-        <div>
-          <p className="text-sm font-semibold text-navy-900">Drag and drop files, or click to browse</p>
-          <p className="mt-1 text-xs text-muted-foreground">{ACCEPTED.join(" ")} · up to {MAX_MB} MB each · up to 50 files per batch</p>
-        </div>
+        <p className="text-[13px] font-medium text-ink-900">{dragging ? "Release to add files" : "Drop files here or click to browse"}</p>
+        <p className="text-xs text-ink-500">PDF, JPG, PNG, TIFF, XLSX, XLS, CSV · up to {MAX_MB} MB each · up to 50 files per batch</p>
+        <p className="text-xs text-ink-500">Files are checked here and again on the server (type, size and file signature).</p>
         <input ref={inputRef} type="file" multiple accept={ACCEPTED.join(",")} className="hidden" data-testid="file-input"
           onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.target.value = ""; }} />
       </div>
 
       {entries.length > 0 ? (
-        <Card className="mt-6">
+        <Card className="mt-4">
           <CardContent className="p-0">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-3">
-              <p className="text-sm font-semibold text-navy-900">{entries.length} file(s)</p>
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
+              <div>
+                <p className="text-[13px] font-semibold text-ink-900">Batch · {entries.length} file{entries.length === 1 ? "" : "s"}</p>
+                <p className="mt-0.5 flex flex-wrap gap-x-3 text-xs text-ink-500" data-testid="batch-summary">
+                  {SUMMARY_ORDER.filter((k) => summary[k]).map((k) => <span key={k}>{k} <span className="tabular text-ink-900">{summary[k]}</span></span>)}
+                </p>
+              </div>
               <div className="flex gap-2">
-                <Button variant="ghost" size="sm" onClick={() => setEntries([])}><Trash2 /> Clear list</Button>
-                <Button size="sm" variant="accent" disabled={!ready.length || progress !== null || !canEdit} onClick={() => send(ready)}>
+                <Button variant="ghost" size="sm" onClick={() => setEntries([])} disabled={progress !== null}><Trash2 /> Clear list</Button>
+                {failedUploads.length ? (
+                  <Button size="sm" variant="outline" disabled={progress !== null || !canEdit} onClick={() => send(failedUploads)}><RotateCcw /> Retry failed ({failedUploads.length})</Button>
+                ) : null}
+                <Button size="sm" disabled={!ready.length || progress !== null || !canEdit} onClick={() => send(ready)}>
                   <FileUp /> Upload {ready.length || ""} file(s)
                 </Button>
               </div>
             </div>
-            {progress !== null ? <div className="px-4 py-2"><Progress value={progress} /><p className="mt-1 text-[11px] text-muted-foreground">Uploading {progress}%</p></div> : null}
-            <ul className="divide-y" aria-label="Upload queue">
+            {progress !== null ? <div className="px-4 py-2"><Progress value={progress} /><p className="mt-1 text-2xs text-ink-500">Uploading {progress}%</p></div> : null}
+            {accepted.length > 0 && progress === null ? (
+              <div className="border-b border-border px-4 py-2">
+                <Progress value={(done / accepted.length) * 100} />
+                <p className="mt-1 text-2xs text-ink-500"><span className="tabular">{done} of {accepted.length}</span> accepted files finished processing</p>
+              </div>
+            ) : null}
+            <ul className="divide-y divide-border" aria-label="Upload queue">
               {entries.map((e) => {
                 const doc = e.documentId ? statusById.get(e.documentId) : undefined;
                 const job = doc?.jobs?.[doc.jobs.length - 1];
                 return (
-                  <li key={e.key} className="flex flex-wrap items-center gap-3 px-4 py-3 text-sm" data-testid="upload-row">
+                  <li key={e.key} className="flex flex-wrap items-center gap-3 px-4 py-2.5 text-[13px]" data-testid="upload-row">
                     <div className="min-w-0 flex-1">
-                      <p className="truncate font-medium text-navy-900">{e.file.name}</p>
-                      <p className="text-[11px] text-muted-foreground">
+                      <p className="truncate font-medium text-ink-900">{e.file.name}</p>
+                      <p className="text-2xs text-ink-500">
                         {formatBytes(e.file.size)}
                         {e.message ? <span className="ml-2 text-danger-600">{e.message}</span> : null}
-                        {e.duplicateOf ? <span className="ml-2 font-medium text-amber-600">Identical file already uploaded</span> : null}
+                        {e.duplicateOf ? <span className="ml-2 text-warn-700">Identical file already uploaded</span> : null}
                       </p>
                       {doc && isActive(doc.status) && job ? (
                         <div className="mt-1.5 max-w-xs"><Progress value={job.progress} /><p className="mt-0.5 text-[10px] text-muted-foreground">{job.stage ?? "queued"}</p></div>

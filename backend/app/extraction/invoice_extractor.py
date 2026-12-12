@@ -19,7 +19,7 @@ from rapidfuzz import fuzz
 
 from app.core.config import get_settings
 from app.extraction.heuristic import HEURISTIC_VERSION, HeuristicExtractor
-from app.extraction.llm_provider import LLMError, get_llm_provider
+from app.extraction.llm_provider import LLMConfigError, LLMError, get_llm_provider
 from app.extraction.normalization import (
     amount_variants,
     detect_currency,
@@ -30,6 +30,7 @@ from app.extraction.normalization import (
     to_decimal,
 )
 from app.extraction.prompts import PROMPT_VERSION, build_user_prompt
+from app.extraction.receipt import RECEIPT_VERSION, ReceiptExtractor
 from app.extraction.schemas import (
     MONEY_FIELDS,
     REQUIRED_FIELDS,
@@ -40,10 +41,11 @@ from app.extraction.schemas import (
 )
 from app.extraction.spreadsheet_extractor import SPREADSHEET_VERSION, extract_from_sheets
 from app.processors.base import ProcessedDocument
+from app.processors.classifier import Classification, classify
 
 log = logging.getLogger(__name__)
 
-EXTRACTION_VERSION = "1.3.0"
+EXTRACTION_VERSION = "1.4.0"
 _KEYWORDS = re.compile(r"\b(invoice|total|subtotal|tax|vat|gst|amount|qty|quantity|bill to|due|receipt|balance)\b", re.I)
 
 
@@ -175,11 +177,12 @@ class InvoiceExtractor:
     def __init__(self) -> None:
         self.settings = get_settings()
         self.heuristic = HeuristicExtractor()
+        self.receipt = ReceiptExtractor()
 
-    def extract(self, processed: ProcessedDocument) -> ExtractionOutcome:
+    def extract(self, processed: ProcessedDocument, classification: Classification | None = None) -> ExtractionOutcome:
         if processed.sheets:
             return self._extract_spreadsheet(processed)
-        return self._extract_text(processed)
+        return self._extract_text(processed, classification)
 
     def _extract_spreadsheet(self, processed: ProcessedDocument) -> ExtractionOutcome:
         pages = {p.sheet_name: p.page_number for p in processed.pages if p.sheet_name}
@@ -203,8 +206,26 @@ class InvoiceExtractor:
             warnings=warnings,
         )
 
-    def _extract_text(self, processed: ProcessedDocument) -> ExtractionOutcome:
+    def _rules(self, pages: list[tuple[int, str]], doc_class: str) -> tuple[RawExtraction, str, str]:
+        """Deterministic extraction chosen by document class: receipts get the receipt rules."""
+        if doc_class == "receipt":
+            return self.receipt.extract(pages), "receipt-rules", RECEIPT_VERSION
+        return self.heuristic.extract(pages), "heuristic-rules", HEURISTIC_VERSION
+
+    def _finish_rules(self, raw: RawExtraction, source: str) -> NormalizedInvoice:
+        inv = normalize_raw(raw, source)
+        # deterministic currency fallback: explicit evidence anywhere in the document
+        if inv.currency is None:
+            cur, ev = detect_currency(source)
+            if cur:
+                inv.currency = cur
+                inv.field_evidence["currency"] = {"text": ev, "page": None, "raw": ev}
+        return inv
+
+    def _extract_text(self, processed: ProcessedDocument, classification: Classification | None = None) -> ExtractionOutcome:
         s = self.settings
+        mode = s.extraction_mode
+        cls = classification or classify(processed)
         all_pages = [(p.page_number, p.text) for p in processed.pages]
         selected, truncated = select_relevant_pages(all_pages, s.llm_max_pages_for_extraction, s.llm_max_input_chars)
         source = "\n".join(t for _, t in all_pages)
@@ -213,50 +234,117 @@ class InvoiceExtractor:
             warnings.append(f"Extraction used {len(selected)} of {len(all_pages)} pages (relevance-selected)")
 
         provider = None
-        try:
-            provider = get_llm_provider()
-        except LLMError as exc:
-            warnings.append(f"LLM provider unavailable: {exc}")
-            if not s.llm_fallback_to_heuristic:
-                raise
+        if mode != "deterministic":
+            try:
+                provider = get_llm_provider()
+            except LLMError as exc:
+                warnings.append(f"LLM provider unavailable: {exc}")
+                if not s.llm_fallback_to_heuristic:
+                    raise
+            if provider is None and mode in ("llm", "hybrid"):
+                msg = f"EXTRACTION_MODE={mode} but no LLM provider is configured"
+                if not s.llm_fallback_to_heuristic:
+                    raise LLMConfigError(msg)
+                warnings.append(msg + "; deterministic rules used")
 
+        llm_result = None
+        llm_inv: NormalizedInvoice | None = None
         if provider is not None and selected:
             try:
                 prompt = build_user_prompt(format_pages(selected), [n for n, _ in selected], truncated)
-                result = provider.extract(prompt)
-                inv = normalize_raw(result.data, source)
-                return ExtractionOutcome(
-                    invoices=[inv],
-                    method=f"llm:{result.provider}",
-                    model_name=result.model,
-                    prompt_version=PROMPT_VERSION,
-                    extraction_version=EXTRACTION_VERSION,
-                    usage=result.usage,
-                    raw=[result.data.model_dump()],
-                    pages_used=[n for n, _ in selected],
-                    warnings=warnings,
-                )
+                llm_result = provider.extract(prompt)
+                llm_inv = normalize_raw(llm_result.data, source)
             except LLMError as exc:
                 log.warning("LLM extraction failed (%s): %s", type(exc).__name__, exc)
                 warnings.append(f"LLM extraction failed ({type(exc).__name__}): {exc}")
                 if not s.llm_fallback_to_heuristic:
                     raise
 
-        raw = self.heuristic.extract(selected or all_pages)
-        inv = normalize_raw(raw, source)
+        if llm_inv is not None and llm_result is not None and mode != "hybrid":
+            return ExtractionOutcome(
+                invoices=[llm_inv],
+                method=f"llm:{llm_result.provider}",
+                model_name=llm_result.model,
+                prompt_version=PROMPT_VERSION,
+                extraction_version=EXTRACTION_VERSION,
+                usage=llm_result.usage,
+                raw=[llm_result.data.model_dump()],
+                pages_used=[n for n, _ in selected],
+                warnings=warnings,
+            )
+
+        pages_used = selected or all_pages
+        raw, method, rules_version = self._rules(pages_used, cls.label)
+        inv = self._finish_rules(raw, source)
+
+        if llm_inv is not None and llm_result is not None:  # hybrid
+            merge_hybrid(inv, llm_inv)
+            return ExtractionOutcome(
+                invoices=[inv],
+                method=f"hybrid:{method}+llm:{llm_result.provider}",
+                model_name=llm_result.model,
+                prompt_version=PROMPT_VERSION,
+                extraction_version=f"{EXTRACTION_VERSION}+{rules_version}",
+                usage=llm_result.usage,
+                raw=[{"rules": raw.model_dump(), "llm": llm_result.data.model_dump()}],
+                pages_used=[n for n, _ in pages_used],
+                warnings=warnings,
+            )
+
         if provider is not None:
-            inv.warnings.append("Heuristic fallback used after LLM failure")
-        # heuristic currency fallback: explicit evidence anywhere in the document
-        if inv.currency is None:
-            cur, ev = detect_currency(source)
-            if cur:
-                inv.currency = cur
-                inv.field_evidence["currency"] = {"text": ev, "page": None, "raw": ev}
+            inv.warnings.append("Deterministic fallback used after LLM failure")
+            method += "(fallback)"
         return ExtractionOutcome(
             invoices=[inv],
-            method="heuristic-rules" if provider is None else "heuristic-rules(fallback)",
-            extraction_version=f"{EXTRACTION_VERSION}+{HEURISTIC_VERSION}",
+            method=method,
+            extraction_version=f"{EXTRACTION_VERSION}+{rules_version}",
             raw=[raw.model_dump()],
-            pages_used=[n for n, _ in (selected or all_pages)],
+            pages_used=[n for n, _ in pages_used],
             warnings=warnings,
         )
+
+
+# --------------------------------------------------------------------------- hybrid merge
+_SCALAR_FIELDS = ("invoice_number", "invoice_date", "supplier_name", "customer_name", "currency", *MONEY_FIELDS, "tax_rate")
+
+
+def _same(field: str, a: object, b: object) -> bool:
+    if field in ("supplier_name", "customer_name"):
+        return fuzz.token_set_ratio(_norm_text(str(a)), _norm_text(str(b))) >= 90
+    if field == "invoice_number":
+        return re.sub(r"[^a-z0-9]", "", str(a).lower()) == re.sub(r"[^a-z0-9]", "", str(b).lower())
+    return a == b
+
+
+def merge_hybrid(rules: NormalizedInvoice, llm: NormalizedInvoice) -> None:
+    """Merge an LLM reading into the deterministic one, in place.
+
+    * both agree -> value kept, marked corroborated (``field_evidence[f]["agreement"]``);
+    * only one has a value -> take it if it is grounded in the source text;
+    * both have different values -> the deterministic value is kept (it is
+      reproducible and grounded by construction), the LLM value is recorded in
+      ``conflicts`` and the field becomes CONFLICTED, forcing human review.
+    The LLM never overrides a value silently and its self-reported confidence is
+    not used as a probability.
+    """
+    for f in _SCALAR_FIELDS:
+        a, b = getattr(rules, f), getattr(llm, f)
+        if b is None:
+            continue
+        if a is None:
+            if f not in llm.ungrounded_fields:
+                setattr(rules, f, b)
+                rules.field_evidence[f] = {**llm.field_evidence.get(f, {}), "source": "llm"}
+                rules.field_confidence[f] = min(llm.field_confidence.get(f, 0.6), 0.6)
+                if f in rules.missing_fields:
+                    rules.missing_fields.remove(f)
+            continue
+        if _same(f, a, b):
+            rules.field_evidence.setdefault(f, {})["agreement"] = "rules+llm"
+            continue
+        rules.conflicts[f] = {"rules": str(a), "llm": str(b), "llm_grounded": f not in llm.ungrounded_fields}
+        rules.field_confidence[f] = min(rules.field_confidence.get(f, 0.5), 0.4)
+        rules.warnings.append(f"{f}: deterministic value {a} disagrees with LLM value {b}")
+    if not rules.line_items and llm.line_items:
+        rules.line_items = llm.line_items
+        rules.warnings.append("Line items taken from the LLM reading (no deterministic rows found)")

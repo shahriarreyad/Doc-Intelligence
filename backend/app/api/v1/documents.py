@@ -41,6 +41,7 @@ from app.schemas.api import (
     InvoiceOut,
     JobOut,
     Page,
+    PageWordsOut,
     UploadItem,
     UploadResponse,
 )
@@ -211,6 +212,20 @@ def get_text(document_id: uuid.UUID, page_from: int = Query(1, ge=1), page_to: i
     if page_to:
         stmt = stmt.where(ExtractedText.page_number <= page_to)
     return list(db.scalars(stmt.order_by(ExtractedText.page_number).limit(200)))
+
+
+@router.get("/{document_id}/pages/{page_number}/words", response_model=PageWordsOut)
+def get_page_words(document_id: uuid.UUID, page_number: int, db: Session = Depends(get_db),
+                   _: User = Depends(get_current_user)) -> PageWordsOut:
+    """Word-level layout (text, normalised box, confidence, line) for evidence highlighting."""
+    doc = get_document(db, document_id)
+    row = db.scalar(select(ExtractedText).where(ExtractedText.document_id == doc.id,
+                                                ExtractedText.page_number == page_number))
+    if row is None:
+        raise not_found("Page")
+    extra = row.extra or {}
+    return PageWordsOut(page_number=row.page_number, source=row.source, aligned=not extra.get("orientation"),
+                        words=list(extra.get("words") or []))
 
 
 @router.get("/{document_id}/history", response_model=list[HistoryOut])

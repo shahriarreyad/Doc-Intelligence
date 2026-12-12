@@ -38,9 +38,11 @@ from app.models import (
     ValidationError,
 )
 from app.processors.base import PageResult, ProcessedDocument, ProcessingError
-from app.processors.document_router import classify_document, process_document
+from app.processors.classifier import classify
+from app.processors.document_router import process_document
 from app.processors.pdf_processor import extract_tables, iter_pdf_pages, open_pdf
 from app.search.embeddings import chunk_pages, get_embedding_provider
+from app.services.field_status import compute_field_status
 from app.services.history import record_event
 from app.services.reconciliation import invoice_fingerprint, reconcile_document
 from app.services.views import invoice_view
@@ -68,6 +70,7 @@ class Pipeline:
         self.job = job
         self.doc = doc
         self.settings = get_settings()
+        self._low_confidence_pages: list[int] = []
         self.peak_mb = _rss_mb()
 
     # ------------------------------------------------------------------ helpers
@@ -167,7 +170,8 @@ class Pipeline:
                 missing_fields=norm.missing_fields,
                 original_extraction={"raw": raw, "normalized": norm.model_dump(mode="json")},
                 quality={"ungrounded_fields": norm.ungrounded_fields, "ambiguous_fields": norm.ambiguous_fields,
-                         "human_verified_fields": [], "warnings": norm.warnings},
+                         "human_verified_fields": [], "warnings": norm.warnings, "conflicts": norm.conflicts,
+                         "low_confidence_pages": self._low_confidence_pages},
                 llm_usage=outcome.usage,
             )
             if inv.document_class == "ledger":
@@ -196,6 +200,7 @@ class Pipeline:
             q = dict(inv.quality or {})
             q["total_composition"] = report.composition
             q["checks_run"] = report.checks_run
+            q["field_status"] = compute_field_status(invoice_view(inv), report.issues, q)
             inv.quality = q
 
     def embed(self, processed: ProcessedDocument, invoices: list[Invoice]) -> int:
@@ -244,15 +249,21 @@ class Pipeline:
         del data
         doc.page_count = processed.page_count
         doc.is_scanned = processed.is_scanned
-        doc.document_class = classify_document(processed)
+        classification = classify(processed)
+        doc.document_class = classification.label
         extra = dict(doc.extra or {})
+        extra["classification"] = classification.as_dict()
         extra.update({"warnings": processed.warnings, **{k: v for k, v in processed.metadata.items() if k != "pdf_metadata"}})
         if processed.sheets:
             extra["sheets"] = [{"name": s.name, "rows": len(s.rows), "hidden": s.hidden, "formula_cells": len(s.formulas)}
                                for s in processed.sheets]
 
         self.progress(72, "ai_extraction")
-        outcome = InvoiceExtractor().extract(processed)
+        threshold = self.settings.ocr_min_confidence
+        self._low_confidence_pages = [p.page_number for p in processed.pages
+                                      if p.source.startswith("ocr") and p.ocr_confidence is not None
+                                      and p.ocr_confidence < threshold][:200]
+        outcome = InvoiceExtractor().extract(processed, classification)
         doc.processing_mode = outcome.method + (f" ({outcome.model_name})" if outcome.model_name else "")
         doc.extraction_version = outcome.extraction_version
         extra["extraction_warnings"] = outcome.warnings

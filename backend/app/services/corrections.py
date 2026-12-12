@@ -23,6 +23,7 @@ from app.extraction.normalization import (
     to_decimal,
 )
 from app.models import Correction, Document, DocumentStatus, Invoice, LineItem, ReviewStatus, ValidationError
+from app.services.field_status import compute_field_status
 from app.services.history import record_event
 from app.services.reconciliation import invoice_fingerprint
 from app.services.views import invoice_view
@@ -74,6 +75,10 @@ def revalidate(session: Session, inv: Invoice) -> str:
         session.add(ValidationError(invoice_id=inv.id, document_id=inv.document_id, **issue.as_dict()))
     inv.validation_status = report.status
     inv.requires_review = report.requires_review
+    quality = dict(inv.quality or {})
+    quality["total_composition"] = report.composition
+    quality["field_status"] = compute_field_status(invoice_view(inv), report.issues, quality)
+    inv.quality = quality
     return report.status
 
 

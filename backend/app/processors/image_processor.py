@@ -53,7 +53,8 @@ def process_image(data: bytes) -> ProcessedDocument:
             frame = frame.convert("RGB")
             frame, rotation = auto_orient(frame)
             ocr = ocr_image(frame)
-            meta = {"preprocessing": ocr.preprocessing, "size": list(frame.size)}
+            meta = {"preprocessing": ocr.preprocessing, "size": list(frame.size),
+                    "words": [w.as_dict() for w in ocr.words[:4000]]}
             if rotation:
                 meta["orientation"] = rotation
             page = PageResult(i, ocr.text, f"ocr:{ocr.engine}", ocr_confidence=ocr.confidence, metadata=meta)

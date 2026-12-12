@@ -43,11 +43,11 @@ function ValidationCenter() {
           <Card>
             <CardHeader><CardTitle>Rules triggered</CardTitle></CardHeader>
             <CardContent className="space-y-1">
-              <button onClick={() => { setRule(""); setPage(1); }} className={cn("flex w-full justify-between rounded px-2 py-1.5 text-xs", !rule ? "bg-navy-900 text-white" : "hover:bg-muted")}>
+              <button onClick={() => { setRule(""); setPage(1); }} className={cn("flex w-full justify-between rounded px-2 py-1.5 text-xs", !rule ? "bg-brand-50 font-medium text-brand-800" : "hover:bg-muted")}>
                 <span>All rules</span>
               </button>
               {rules.map((r) => (
-                <button key={r.rule_id} onClick={() => { setRule(r.rule_id); setPage(1); }} className={cn("flex w-full items-center justify-between rounded px-2 py-1.5 text-left text-xs", rule === r.rule_id ? "bg-navy-900 text-white" : "hover:bg-muted")}>
+                <button key={r.rule_id} onClick={() => { setRule(r.rule_id); setPage(1); }} className={cn("flex w-full items-center justify-between rounded px-2 py-1.5 text-left text-xs", rule === r.rule_id ? "bg-brand-50 font-medium text-brand-800" : "hover:bg-muted")}>
                   <span className="font-mono">{r.rule_id}</span>
                   <span className="tabular font-semibold">{r.count}</span>
                 </button>
@@ -56,7 +56,7 @@ function ValidationCenter() {
           </Card>
           <Card>
             <div className="flex items-center justify-between gap-2 border-b p-3">
-              <p className="text-sm font-semibold text-navy-900">{q.data.total} issue(s){rule ? ` · ${titleCase(rule)}` : ""}</p>
+              <p className="text-sm font-semibold text-ink-900">{q.data.total} issue(s){rule ? ` · ${titleCase(rule)}` : ""}</p>
               <Select aria-label="Issue status" value={status} onChange={(e) => { setStatus(e.target.value); setPage(1); }}>
                 <option value="">All outcomes</option>
                 {["FAIL", "NEEDS_REVIEW", "WARNING", "NOT_COMPARABLE"].map((s) => <option key={s} value={s}>{titleCase(s)}</option>)}
@@ -68,8 +68,8 @@ function ValidationCenter() {
                 <TBody>
                   {q.data.items.map((i) => (
                     <TR key={i.id}>
-                      <TD><p className="font-mono text-xs font-semibold">{i.rule_id}</p><p className="max-w-[320px] text-[11px] text-muted-foreground">{i.explanation}</p></TD>
-                      <TD className="max-w-[200px]"><Link href={`/documents/${i.document_id}`} className="block truncate text-xs font-medium text-navy-800 hover:text-teal-700">{i.filename}</Link><span className="font-mono text-[11px] text-muted-foreground">{i.invoice_number ?? ""}</span></TD>
+                      <TD><p className="font-mono text-xs font-semibold">{i.rule_id}</p><p className="max-w-[320px] text-2xs text-muted-foreground">{i.explanation}</p></TD>
+                      <TD className="max-w-[200px]"><Link href={`/documents/${i.document_id}`} className="block truncate text-xs font-medium text-ink-800 hover:text-brand-700">{i.filename}</Link><span className="font-mono text-2xs text-muted-foreground">{i.invoice_number ?? ""}</span></TD>
                       <TD className="font-mono text-xs">{i.field ?? "—"}</TD>
                       <TD className="tabular text-right text-xs">{i.expected ?? "—"}</TD>
                       <TD className="tabular text-right text-xs">{i.actual ?? "—"}</TD>

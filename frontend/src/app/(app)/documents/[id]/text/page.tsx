@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
 function highlight(text: string, term: string) {
   if (!term) return text;
   const parts = text.split(new RegExp(`(${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi"));
-  return parts.map((p, i) => (p.toLowerCase() === term.toLowerCase() ? <mark key={i} className="rounded bg-teal-100 px-0.5">{p}</mark> : p));
+  return parts.map((p, i) => (p.toLowerCase() === term.toLowerCase() ? <mark key={i} className="rounded bg-brand-100 px-0.5">{p}</mark> : p));
 }
 
 export default function OcrTextPage() {
@@ -33,8 +33,8 @@ export default function OcrTextPage() {
 
   return (
     <div>
-      <Link href={`/documents/${id}`} className="mb-1 inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-teal-700"><ArrowLeft className="h-3 w-3" /> Back to inspector</Link>
-      <h1 className="mb-4 text-lg font-semibold text-navy-900">OCR text viewer · {doc.data.filename}</h1>
+      <Link href={`/documents/${id}`} className="mb-1 inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-brand-700"><ArrowLeft className="h-3 w-3" /> Back to inspector</Link>
+      <h1 className="mb-4 text-lg font-semibold text-ink-900">OCR text viewer · {doc.data.filename}</h1>
       <div className="grid gap-4 lg:grid-cols-[180px_1fr_1fr]">
         <Card className="max-h-[720px] overflow-auto p-2">
           <div className="relative mb-2">
@@ -44,9 +44,9 @@ export default function OcrTextPage() {
           <ul className="space-y-0.5 text-xs">
             {texts.data.map((t) => (
               <li key={t.page_number}>
-                <button onClick={() => setPage(t.page_number)} className={cn("flex w-full items-center justify-between rounded px-2 py-1.5 text-left", page === t.page_number ? "bg-navy-900 text-white" : "hover:bg-muted", hits.includes(t.page_number) && page !== t.page_number && "bg-teal-50")}>
+                <button onClick={() => setPage(t.page_number)} className={cn("flex w-full items-center justify-between rounded px-2 py-1.5 text-left", page === t.page_number ? "bg-brand-50 font-medium text-brand-800" : "hover:bg-muted", hits.includes(t.page_number) && page !== t.page_number && "bg-brand-50")}>
                   <span>{t.sheet_name ?? `Page ${t.page_number}`}</span>
-                  <span className={cn("text-[10px]", page === t.page_number ? "text-teal-300" : t.error ? "text-danger-600" : "text-muted-foreground")}>
+                  <span className={cn("text-[10px]", page === t.page_number ? "text-brand-300" : t.error ? "text-danger-600" : "text-muted-foreground")}>
                     {t.error ? "error" : t.ocr_confidence ? `${Math.round(t.ocr_confidence)}%` : t.source}
                   </span>
                 </button>
@@ -61,8 +61,8 @@ export default function OcrTextPage() {
             <Button variant="ghost" size="sm" onClick={() => navigator.clipboard.writeText(current?.text ?? "")}><Copy /> Copy</Button>
           </div>
           {current?.error ? <p className="mb-2 rounded bg-danger-50 px-2 py-1 text-xs text-danger-600">{current.error}</p> : null}
-          {current?.ocr_confidence && current.ocr_confidence < 60 ? <p className="mb-2 rounded bg-amber-50 px-2 py-1 text-xs text-amber-600">Low OCR confidence: verify values against the original.</p> : null}
-          <pre className="flex-1 overflow-auto whitespace-pre-wrap rounded-md bg-muted/50 p-3 font-mono text-[11px] leading-relaxed">{highlight(current?.text || "No text extracted for this page.", term)}</pre>
+          {current?.ocr_confidence && current.ocr_confidence < 60 ? <p className="mb-2 rounded bg-warn-50 px-2 py-1 text-xs text-warn-700">Low OCR confidence: verify values against the original.</p> : null}
+          <pre className="flex-1 overflow-auto whitespace-pre-wrap rounded-md bg-muted/50 p-3 font-mono text-2xs leading-relaxed">{highlight(current?.text || "No text extracted for this page.", term)}</pre>
         </Card>
       </div>
     </div>

@@ -130,6 +130,19 @@ class ExtractedTextOut(ORM):
     error: str | None
 
 
+class PageWordsOut(BaseModel):
+    """Word boxes of one page, normalised to 0..1 of the page as rendered by ``/pages/{n}/image``.
+
+    ``aligned`` is false when the OCR ran on a rotated copy of the image (auto
+    orientation), in which case boxes do not line up with the preview.
+    """
+
+    page_number: int
+    source: str
+    aligned: bool
+    words: list[dict[str, Any]]
+
+
 class LineItemOut(ORM):
     id: uuid.UUID
     position: int

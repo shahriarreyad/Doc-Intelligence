@@ -141,6 +141,8 @@ export interface Invoice {
     warnings?: string[];
     total_composition?: string | null;
     checks_run?: string[];
+    conflicts?: Record<string, { rules: string; llm: string; llm_grounded?: boolean }>;
+    field_status?: Record<string, FieldStatus>;
   };
   llm_usage: Record<string, number> | null;
   validation_status: ValidationStatus | null;
@@ -327,4 +329,27 @@ export interface SystemInfo {
   storage: { backend: string };
   limits: Record<string, number>;
   validation: Record<string, string>;
+}
+
+export type FieldStatusValue = "AUTO_ACCEPTED" | "NEEDS_REVIEW" | "MISSING" | "CONFLICTED";
+
+export interface FieldStatus {
+  status: FieldStatusValue;
+  reasons: string[];
+  alternatives?: { rules: string; llm: string };
+}
+
+/** One word on a page: text, confidence (null for digital text), box [x0, y0, x1, y1] in 0..1, line index. */
+export interface PageWord {
+  t: string;
+  c: number | null;
+  b: [number, number, number, number];
+  l: number;
+}
+
+export interface PageWords {
+  page_number: number;
+  source: string;
+  aligned: boolean;
+  words: PageWord[];
 }

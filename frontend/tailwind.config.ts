@@ -1,31 +1,43 @@
 import type { Config } from "tailwindcss";
 
+/**
+ * DocuMind design tokens.
+ * background #F7F8F6, surface #FFFFFF, text #202923, secondary text #737C75,
+ * primary green #286747, border #E5E9E5, error #C74747, warning #B7791F.
+ * One typeface (Inter), tabular numbers, no gradients or glow, hairline shadows only.
+ */
+const ink = { 50: "#F1F3F0", 100: "#E5E9E5", 200: "#D3D9D4", 300: "#B4BCB6", 400: "#959E97", 500: "#737C75", 600: "#58615A", 700: "#3B443E", 800: "#2B342E", 900: "#202923", 950: "#151B17" };
+const brand = { 50: "#EEF5F1", 100: "#D7E8DE", 200: "#B3D3C1", 300: "#82B598", 400: "#4F9470", 500: "#347A56", 600: "#286747", 700: "#1F5238", 800: "#183F2B", 900: "#112D1F" };
+const warn = { 50: "#FBF6EC", 100: "#F4E5C6", 200: "#E9CD92", 500: "#C98A2A", 600: "#B7791F", 700: "#8F5E17", 800: "#6B4611" };
+const danger = { 50: "#FBF0F0", 100: "#F3D6D6", 200: "#E8B0B0", 500: "#C74747", 600: "#C74747", 700: "#A23737", 800: "#7E2A2A" };
+
 const config: Config = {
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
     container: { center: true, padding: "1.5rem" },
     extend: {
       colors: {
-        border: "hsl(var(--border))",
-        input: "hsl(var(--input))",
-        ring: "hsl(var(--ring))",
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
-        primary: { DEFAULT: "hsl(var(--primary))", foreground: "hsl(var(--primary-foreground))" },
-        secondary: { DEFAULT: "hsl(var(--secondary))", foreground: "hsl(var(--secondary-foreground))" },
-        muted: { DEFAULT: "hsl(var(--muted))", foreground: "hsl(var(--muted-foreground))" },
-        accent: { DEFAULT: "hsl(var(--accent))", foreground: "hsl(var(--accent-foreground))" },
-        destructive: { DEFAULT: "hsl(var(--destructive))", foreground: "hsl(var(--destructive-foreground))" },
-        card: { DEFAULT: "hsl(var(--card))", foreground: "hsl(var(--card-foreground))" },
-        navy: { 50: "#eef2f8", 100: "#d5deec", 600: "#1c3560", 700: "#152a4d", 800: "#0f2140", 900: "#0b1830", 950: "#071022" },
-        forest: { 50: "#ecf6f1", 100: "#cfe9dc", 500: "#2f8a63", 600: "#1f6f50", 700: "#195a41" },
-        teal: { 50: "#edfbf8", 100: "#d0f4ec", 400: "#2dd4bf", 500: "#14b8a6", 600: "#0d9488", 700: "#0f766e" },
-        amber: { 50: "#fff8eb", 100: "#feecc7", 500: "#d98a06", 600: "#b45309" },
-        danger: { 50: "#fdf0ef", 100: "#fbdcd9", 500: "#d64545", 600: "#b42318" },
+        border: ink[100],
+        input: ink[200],
+        ring: brand[600],
+        background: "#F7F8F6",
+        foreground: ink[900],
+        surface: "#FFFFFF",
+        primary: { DEFAULT: brand[600], foreground: "#FFFFFF" },
+        secondary: { DEFAULT: ink[50], foreground: ink[900] },
+        accent: { DEFAULT: brand[50], foreground: brand[700] },
+        muted: { DEFAULT: ink[50], foreground: ink[500] },
+        destructive: { DEFAULT: danger[600], foreground: "#FFFFFF" },
+        card: { DEFAULT: "#FFFFFF", foreground: ink[900] },
+        ink,
+        brand,
+        warn,
+        danger,
       },
-      borderRadius: { lg: "var(--radius)", md: "calc(var(--radius) - 2px)", sm: "calc(var(--radius) - 4px)" },
-      fontFamily: { sans: ["var(--font-sans)", "ui-sans-serif", "system-ui"], mono: ["var(--font-mono)", "ui-monospace", "monospace"] },
-      boxShadow: { card: "0 1px 2px rgba(11,24,48,0.04), 0 1px 3px rgba(11,24,48,0.06)" },
+      borderRadius: { lg: "8px", md: "6px", sm: "4px" },
+      fontFamily: { sans: ["var(--font-inter)", "ui-sans-serif", "system-ui", "sans-serif"], mono: ["ui-monospace", "SFMono-Regular", "Consolas", "monospace"] },
+      fontSize: { "2xs": ["11px", "16px"] },
+      boxShadow: { card: "0 1px 2px rgba(32,41,35,0.04)", pop: "0 4px 16px rgba(32,41,35,0.08)" },
     },
   },
   plugins: [],

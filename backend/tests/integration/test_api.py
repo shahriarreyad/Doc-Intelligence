@@ -67,6 +67,16 @@ def test_scenario1_digital_pdf_end_to_end(client, admin_headers):
     text = client.get(f"{API}/documents/{item['document_id']}/text", headers=admin_headers).json()
     assert text[0]["source"] == "digital" and gt.invoice_number in text[0]["text"]
 
+    # word-level layout for evidence highlighting, and measurable field statuses
+    words = client.get(f"{API}/documents/{item['document_id']}/pages/1/words", headers=admin_headers).json()
+    assert words["aligned"] and any(w["t"] == gt.invoice_number for w in words["words"])
+    assert all(0 <= v <= 1 for w in words["words"] for v in w["b"])
+    assert client.get(f"{API}/documents/{item['document_id']}/pages/99/words", headers=admin_headers).status_code == 404
+    status = inv["quality"]["field_status"]
+    assert status["total"]["status"] == "AUTO_ACCEPTED" and status["invoice_number"]["status"] == "AUTO_ACCEPTED"
+    detail = client.get(f"{API}/documents/{item['document_id']}", headers=admin_headers).json()
+    assert detail["metadata"]["classification"]["label"] == "invoice"
+
     stats = client.get(f"{API}/analytics/overview", headers=admin_headers).json()
     assert stats["totals"]["documents"] == 1 and stats["success_rate"] == 1.0
 

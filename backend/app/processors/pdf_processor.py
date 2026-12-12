@@ -76,6 +76,19 @@ def extract_tables(data: bytes, max_pages: int) -> dict[int, list[list[list[str]
     return tables
 
 
+MAX_WORDS_PER_PAGE = 4000
+
+
+def digital_words(page: fitz.Page) -> list[dict]:
+    """Word boxes of a digital page, normalised to 0..1 of the page (same format as OCR words)."""
+    w, h = page.rect.width or 1, page.rect.height or 1
+    out = []
+    for x0, y0, x1, y1, text, block, line, _ in page.get_text("words", sort=True)[:MAX_WORDS_PER_PAGE]:
+        out.append({"t": text, "c": None, "b": [round(x0 / w, 4), round(y0 / h, 4), round(x1 / w, 4), round(y1 / h, 4)],
+                    "l": block * 1000 + line})
+    return out
+
+
 def iter_pdf_pages(
     data: bytes,
     *,
@@ -104,6 +117,8 @@ def iter_pdf_pages(
                             ocr_confidence=ocr.confidence,
                             metadata={"preprocessing": ocr.preprocessing, "digital_chars": len(text.strip())},
                         )
+                        if number <= s.evidence_word_pages:
+                            result.metadata["words"] = [w.as_dict() for w in ocr.words[:MAX_WORDS_PER_PAGE]]
                         if not ocr.text:
                             result.error = "OCR produced no text"
                     except OcrUnavailableError as exc:
@@ -112,6 +127,8 @@ def iter_pdf_pages(
                         image.close()
                 else:
                     result = PageResult(number, text.strip(), "digital")
+                    if number <= s.evidence_word_pages:
+                        result.metadata["words"] = digital_words(page)
                 if tables and number in tables:
                     result.tables = tables[number]
             except Exception as exc:  # isolate page failures

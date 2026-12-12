@@ -121,6 +121,8 @@ class NormalizedInvoice(BaseModel):
     missing_fields: list[str] = Field(default_factory=list)
     ungrounded_fields: list[str] = Field(default_factory=list)
     ambiguous_fields: list[str] = Field(default_factory=list)
+    # hybrid mode: fields where the deterministic and LLM readings disagree
+    conflicts: dict[str, dict[str, Any]] = Field(default_factory=dict)
     warnings: list[str] = Field(default_factory=list)
 
 

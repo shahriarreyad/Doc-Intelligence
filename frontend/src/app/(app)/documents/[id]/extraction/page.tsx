@@ -28,9 +28,9 @@ export default function ExtractionResultsPage() {
 
   return (
     <div>
-      <Link href={`/documents/${id}`} className="mb-1 inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-teal-700"><ArrowLeft className="h-3 w-3" /> Back to inspector</Link>
+      <Link href={`/documents/${id}`} className="mb-1 inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-brand-700"><ArrowLeft className="h-3 w-3" /> Back to inspector</Link>
       <div className="mb-4 flex items-center justify-between">
-        <h1 className="text-lg font-semibold text-navy-900">Extraction results · {doc.filename}</h1>
+        <h1 className="text-lg font-semibold text-ink-900">Extraction results · {doc.filename}</h1>
         <Button variant="outline" size="sm" onClick={download}><Download /> Download JSON</Button>
       </div>
       {invoices.length === 0 ? <p className="text-sm text-muted-foreground">No records extracted.</p> : invoices.map((inv) => (
@@ -46,7 +46,7 @@ export default function ExtractionResultsPage() {
             </CardHeader>
             <CardContent>
               <table className="w-full text-xs">
-                <thead className="text-left text-[10px] uppercase text-muted-foreground"><tr><th className="py-1">Field</th><th>Value</th><th>Confidence</th><th>Evidence</th></tr></thead>
+                <thead className="border-b border-border text-left text-2xs text-ink-500"><tr><th className="py-1">Field</th><th>Value</th><th>Confidence</th><th>Evidence</th></tr></thead>
                 <tbody className="divide-y">
                   {Object.keys(FIELD_LABELS).map((f) => {
                     const v = (inv as unknown as Record<string, string | null>)[f];
@@ -54,7 +54,7 @@ export default function ExtractionResultsPage() {
                     const missing = inv.missing_fields.includes(f);
                     const ungrounded = inv.quality.ungrounded_fields?.includes(f);
                     return (
-                      <tr key={f} className={ungrounded ? "bg-amber-50/60" : ""}>
+                      <tr key={f} className={ungrounded ? "bg-warn-50/60" : ""}>
                         <td className="py-1.5 font-medium">{FIELD_LABELS[f]}</td>
                         <td className="tabular">{v === null ? <span className={missing ? "font-semibold text-danger-600" : "text-muted-foreground"}>{missing ? "missing" : "null"}</span> : MONEY.has(f) ? formatMoney(v) : v}</td>
                         <td className="tabular">{inv.field_confidence[f] !== undefined ? `${Math.round(inv.field_confidence[f] * 100)}%` : "—"}</td>
@@ -66,7 +66,7 @@ export default function ExtractionResultsPage() {
               </table>
               <h4 className="mb-1 mt-4 text-xs font-semibold">Line items ({inv.line_items.length})</h4>
               <table className="w-full text-xs">
-                <thead className="text-left text-[10px] uppercase text-muted-foreground"><tr><th>#</th><th>Description</th><th className="text-right">Qty</th><th className="text-right">Unit</th><th className="text-right">Amount</th><th>Page</th></tr></thead>
+                <thead className="border-b border-border text-left text-2xs text-ink-500"><tr><th>#</th><th>Description</th><th className="text-right">Qty</th><th className="text-right">Unit</th><th className="text-right">Amount</th><th>Page</th></tr></thead>
                 <tbody className="divide-y">
                   {inv.line_items.map((li) => (
                     <tr key={li.id}><td className="py-1">{li.position}</td><td>{li.description}</td><td className="tabular text-right">{li.quantity}</td><td className="tabular text-right">{formatMoney(li.unit_price)}</td><td className="tabular text-right">{formatMoney(li.amount)}</td><td>{li.source_page ?? ""}</td></tr>
@@ -78,7 +78,7 @@ export default function ExtractionResultsPage() {
           <Card>
             <CardHeader><CardTitle>Structured JSON</CardTitle><CardDescription>Current values (after any human corrections)</CardDescription></CardHeader>
             <CardContent>
-              <pre className="max-h-[640px] overflow-auto rounded-md bg-navy-950 p-3 font-mono text-[11px] text-teal-100">{JSON.stringify({
+              <pre className="max-h-[640px] overflow-auto rounded-md bg-ink-950 p-3 font-mono text-2xs text-brand-100">{JSON.stringify({
                 invoice_number: inv.invoice_number, invoice_date: inv.invoice_date, supplier_name: inv.supplier_name, customer_name: inv.customer_name,
                 currency: inv.currency, subtotal: inv.subtotal, discount: inv.discount, shipping: inv.shipping, tax_rate: inv.tax_rate, tax: inv.tax, total: inv.total,
                 line_items: inv.line_items.map(({ description, quantity, unit_price, amount }) => ({ description, quantity, unit_price, amount })),

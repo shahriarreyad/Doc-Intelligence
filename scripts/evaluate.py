@@ -80,8 +80,10 @@ from app.extraction.normalization import invoice_number_key, parse_date, party_k
 from app.extraction.prompts import PROMPT_VERSION  # noqa: E402
 from app.extraction.schemas import NormalizedInvoice  # noqa: E402
 from app.processors.base import ProcessingError  # noqa: E402
-from app.processors.document_router import classify_document, process_document  # noqa: E402
+from app.processors.classifier import classify  # noqa: E402
+from app.processors.document_router import process_document  # noqa: E402
 from app.processors.ocr import _tesseract_cmd, paddle_available, tesseract_available  # noqa: E402
+from app.services.field_status import compute_field_status  # noqa: E402
 from app.services.views import view_from_normalized  # noqa: E402
 from app.validation.engine import ValidationEngine  # noqa: E402
 from app.verification.engine import VerificationEngine, text_similarity  # noqa: E402
@@ -113,6 +115,7 @@ class RunResult:
     invoices: list[NormalizedInvoice] = field(default_factory=list)
     rules: list[list[str]] = field(default_factory=list)
     statuses: list[str] = field(default_factory=list)
+    field_status: list[dict[str, dict]] = field(default_factory=list)
     timings: dict[str, float] = field(default_factory=dict)
 
 
@@ -142,9 +145,10 @@ def run_pipeline(path: Path) -> RunResult:
     confs = [p.ocr_confidence for p in ocr if p.ocr_confidence is not None]
     res.ocr_confidence = round(statistics.fmean(confs), 2) if confs else None
     res.text = "\n".join(p.text for p in processed.pages if p.text)
-    res.document_class = classify_document(processed)
+    classification = classify(processed)
+    res.document_class = classification.label
     try:
-        outcome = _extractor.extract(processed)
+        outcome = _extractor.extract(processed, classification)
     except Exception as exc:  # noqa: BLE001 - reported as a failure, never hidden
         res.error = f"ExtractionError: {type(exc).__name__}: {exc}"
         res.timings.update(process=t1 - t0, total=time.perf_counter() - t0)
@@ -152,10 +156,14 @@ def run_pipeline(path: Path) -> RunResult:
     t2 = time.perf_counter()
     res.method = outcome.method
     res.invoices = outcome.invoices
+    low_pages = [p.page_number for p in ocr if p.ocr_confidence is not None and p.ocr_confidence < get_settings().ocr_min_confidence]
     for inv in outcome.invoices:
-        report = _validator.validate(view_from_normalized(inv))
+        view = view_from_normalized(inv)
+        report = _validator.validate(view)
         res.rules.append(sorted({i.rule_id for i in report.issues}))
         res.statuses.append(report.status)
+        res.field_status.append(compute_field_status(view, report.issues, {
+            "conflicts": inv.conflicts, "low_confidence_pages": low_pages, "total_composition": report.composition}))
     t3 = time.perf_counter()
     res.ok = True
     res.timings.update(process=t1 - t0, extract=t2 - t1, validate=t3 - t2, total=t3 - t0)
@@ -530,6 +538,9 @@ def eval_public(limit: int) -> dict[str, Any]:
         cer, wer, lat = [], [], []
         bag = [0, 0, 0]
         lines = [0, 0, 0]
+        strict = [0, 0, 0]
+        classes: Counter[str] = Counter()
+        auto = {f: [0, 0, 0] for f in ("supplier_name", "invoice_date", "total", "subtotal", "tax")}  # accepted, accepted&correct, labelled
         failed = []
         examples = []
         for gf in files:
@@ -552,24 +563,38 @@ def eval_public(limit: int) -> dict[str, Any]:
                         wer.append(s["wer"])
                     m, nh, nr = _bag_scores(gt["ocr_text"], r.text)
                     bag = [bag[0] + m, bag[1] + nh, bag[2] + nr]
+            classes[r.document_class or "none"] += 1
             if ds == "fatura2":
                 continue  # this mirror has no usable field labels (see docs/DATASET_SOURCES.md)
             pred = r.invoices[0] if r.invoices else None
+            fstatus = r.field_status[0] if r.field_status else {}
+
+            def track(name: str, labelled: bool, correct: bool, _auto: dict = auto, _fs: dict = fstatus) -> None:
+                if not labelled:
+                    return
+                a = _auto[name]
+                a[2] += 1
+                if _fs.get(name, {}).get("status") == "AUTO_ACCEPTED":
+                    a[0] += 1
+                    a[1] += int(correct)
             f = gt.get("fields", {})
             if ds == "sroie":
                 t_sup = f.get("supplier_name")
                 p_sup = pred.supplier_name if pred else None
                 ok_sup = bool(t_sup and p_sup and re.sub(r"[^A-Z0-9]", "", t_sup.upper()) == re.sub(r"[^A-Z0-9]", "", p_sup.upper()))
                 stats["supplier_name"].add(t_sup, p_sup, ok_sup)
+                track("supplier_name", bool(t_sup), ok_sup)
                 if t_sup:
                     n_sup += 1
                     sup_fuzzy += bool(p_sup and fuzz.ratio(t_sup.upper(), p_sup.upper()) >= 90)
                 t_date = parse_date(f.get("invoice_date")).value if f.get("invoice_date") else None
                 p_date = pred.invoice_date if pred else None
                 stats["invoice_date"].add(t_date, p_date, t_date is not None and t_date == p_date)
+                track("invoice_date", t_date is not None, t_date is not None and t_date == p_date)
             for mf in ("total", "subtotal", "tax") if ds == "cord" else ("total",):
                 t, p = f.get(mf), getattr(pred, mf) if pred else None
                 stats[mf].add(t, p, money_eq(t, p))
+                track(mf, t not in (None, ""), money_eq(t, p))
             if ds == "cord" and pred:
                 m, npred, ntruth = 0, len(pred.line_items), len(gt.get("line_items", []))
                 rem = list(pred.line_items)
@@ -580,6 +605,15 @@ def eval_public(limit: int) -> dict[str, Any]:
                             rem.pop(i)
                             break
                 lines = [lines[0] + m, lines[1] + npred, lines[2] + ntruth]
+                # strict: amount equal AND description token-set similarity >= 70 (one-to-one)
+                sm, rem = 0, list(pred.line_items)
+                for g in gt.get("line_items", []):
+                    for i, p in enumerate(rem):
+                        if money_eq(g.get("amount"), p.amount) and fuzz.token_set_ratio(g.get("description") or "", p.description or "") >= 70:
+                            sm += 1
+                            rem.pop(i)
+                            break
+                strict = [strict[0] + sm, strict[1] + npred, strict[2] + ntruth]
             if len(examples) < 5:
                 examples.append({"id": gt["id"], "truth": f, "predicted": {k: (str(getattr(pred, k)) if pred and getattr(pred, k) is not None else None)
                                                                          for k in ("supplier_name", "invoice_date", "total", "subtotal", "tax")}})
@@ -597,7 +631,17 @@ def eval_public(limit: int) -> dict[str, Any]:
             res["fields"] = {k: stats[k].as_dict() for k in ("total", "subtotal", "tax")}
             lp = lines[0] / lines[1] if lines[1] else None
             lr = lines[0] / lines[2] if lines[2] else None
-            res["line_item_amounts"] = {"matched": lines[0], "predicted": lines[1], "truth": lines[2], "precision": rnd(lp), "recall": rnd(lr)}
+            res["line_item_amounts"] = {"matched": lines[0], "predicted": lines[1], "truth": lines[2], "precision": rnd(lp), "recall": rnd(lr),
+                                        "f1": rnd(2 * lp * lr / (lp + lr)) if lp and lr else None}
+            sp = strict[0] / strict[1] if strict[1] else None
+            sr = strict[0] / strict[2] if strict[2] else None
+            res["line_items_strict"] = {"matched": strict[0], "predicted": strict[1], "truth": strict[2], "precision": rnd(sp), "recall": rnd(sr),
+                                        "f1": rnd(2 * sp * sr / (sp + sr)) if sp and sr else None,
+                                        "definition": "amount equal (Decimal, 0.005) and description fuzz.token_set_ratio >= 70, one-to-one"}
+        res["document_class"] = dict(classes)
+        if ds != "fatura2":
+            res["auto_accept"] = {k: {"labelled": v[2], "auto_accepted": v[0], "coverage": rnd(v[0] / v[2]) if v[2] else None,
+                                      "precision": rnd(v[1] / v[0]) if v[0] else None} for k, v in auto.items() if v[2]}
         res["examples"] = examples
         out[ds] = res
     return out
@@ -804,9 +848,18 @@ def write_markdown(results: dict[str, Any]) -> str:
                 L.append(f"\nSupplier name within fuzzy ratio >= 90: {pct(r.get('supplier_fuzzy90_rate'))}.")
             if ds == "cord":
                 li = r["line_item_amounts"]
+                ls = r.get("line_items_strict") or {}
+                L.append(f"\nLine items (strict: amount + description similarity >= 70): {ls.get('matched')} of {ls.get('truth')} matched, "
+                         f"precision {pct(ls.get('precision'))}, recall {pct(ls.get('recall'))}, F1 {pct(ls.get('f1'))}.")
                 L.append(f"\nLine-item amounts matched: {li['matched']} of {li['truth']} (precision {pct(li['precision'])}, recall {pct(li['recall'])}). "
                          "CORD amounts use '.' as a thousands separator (e.g. `60.000`); truth and prediction are parsed by the same `to_decimal`. "
                          "CORD receipts carry no currency symbol, so currency is correctly left empty.")
+            if r.get("document_class"):
+                L.append("\nDocument classes assigned: " + ", ".join(f"{k} {v}" for k, v in sorted(r["document_class"].items())) + ".")
+            if r.get("auto_accept"):
+                L += ["", "| Field | Labelled | Auto-accepted | Coverage | Precision of auto-accepted |", "|---|---|---|---|---|"]
+                for fname, a in r["auto_accept"].items():
+                    L.append(f"| {fname} | {a['labelled']} | {a['auto_accepted']} | {pct(a['coverage'])} | {pct(a['precision'])} |")
             if ds == "fatura2":
                 L.append("\nThis FATURA2 mirror provides OCR tokens but no usable field-label names, so only OCR quality is measured; "
                          "no field accuracy is claimed.")

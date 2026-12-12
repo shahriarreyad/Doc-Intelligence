@@ -77,6 +77,8 @@ class Settings(BaseSettings):
     tesseract_lang: str = "eng"
     ocr_dpi: int = 200
     ocr_min_confidence: float = 60.0
+    # word boxes (text, box, confidence, line) are stored for the first N pages for evidence highlighting
+    evidence_word_pages: int = 50
     scanned_page_min_chars: int = 40
 
     # --- large document handling ------------------------------------------
@@ -92,6 +94,11 @@ class Settings(BaseSettings):
     # mock -> deterministic test provider (unit tests only)
     llm_provider: Literal["heuristic", "openai", "openai_compatible", "mock"] = "heuristic"
     llm_fallback_to_heuristic: bool = True
+    # auto: LLM when a provider is configured, otherwise deterministic rules (previous behaviour)
+    # deterministic: rules only (invoice / receipt / spreadsheet), never calls an LLM
+    # llm: LLM only (falls back to rules only if LLM_FALLBACK_TO_HEURISTIC)
+    # hybrid: run both; agreeing fields are corroborated, disagreeing fields are marked CONFLICTED
+    extraction_mode: Literal["auto", "deterministic", "llm", "hybrid"] = "auto"
     openai_api_key: str | None = None
     openai_base_url: str = "https://api.openai.com/v1"
     openai_model: str = "gpt-4.1-mini"

@@ -5,11 +5,11 @@ import { useFieldArray, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { AlertTriangle, Check, Flag, Info, Plus, Save, Trash2, X } from "lucide-react";
+import { Check, Flag, Plus, Save, Trash2, X } from "lucide-react";
 import { api, ApiError } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
-import type { Invoice } from "@/lib/types";
-import { cn, FIELD_LABELS } from "@/lib/utils";
+import type { FieldStatus, Invoice } from "@/lib/types";
+import { cn, FIELD_LABELS, titleCase } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input, Textarea } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -69,7 +69,34 @@ function toForm(inv: Invoice): InvoiceForm {
 }
 
 /** Editable extraction result with evidence, confidence and review actions. Every save is audited server-side. */
-export function InvoiceEditor({ documentId, invoice, onSaved }: { documentId: string; invoice: Invoice; onSaved?: () => void }) {
+const STATUS_STYLE: Record<FieldStatus["status"], string> = {
+  AUTO_ACCEPTED: "text-brand-700",
+  NEEDS_REVIEW: "text-warn-700",
+  MISSING: "text-ink-500",
+  CONFLICTED: "text-danger-700",
+};
+const STATUS_TEXT: Record<FieldStatus["status"], string> = {
+  AUTO_ACCEPTED: "Accepted", NEEDS_REVIEW: "Review", MISSING: "Missing", CONFLICTED: "Conflict",
+};
+
+function reasonText(r: string) {
+  if (r === "not_found_in_source") return "value not found in the source text";
+  if (r.startsWith("low_extractor_confidence")) return `low extraction confidence ${r.slice(25, -1)}`;
+  if (r.startsWith("low_ocr_confidence_page_")) return `low OCR confidence on page ${r.slice(24)}`;
+  if (r.startsWith("rule:")) return `validation rule ${titleCase(r.slice(5))}`;
+  return r.replace(/_/g, " ");
+}
+
+export interface InvoiceEditorProps {
+  documentId: string;
+  invoice: Invoice;
+  onSaved?: () => void;
+  /** field currently selected in the inspector (its evidence is highlighted in the preview) */
+  selectedField?: string | null;
+  onSelectField?: (field: string | null) => void;
+}
+
+export function InvoiceEditor({ documentId, invoice, onSaved, selectedField, onSelectField }: InvoiceEditorProps) {
   const { canEdit } = useAuth();
   const qc = useQueryClient();
   const [message, setMessage] = useState<{ tone: "ok" | "err"; text: string } | null>(null);
@@ -131,30 +158,53 @@ export function InvoiceEditor({ documentId, invoice, onSaved }: { documentId: st
   const verified = new Set(invoice.quality?.human_verified_fields ?? []);
   const disabled = !canEdit || mutation.isPending;
 
+  const statuses = invoice.quality?.field_status ?? {};
+  const conflicts = invoice.quality?.conflicts ?? {};
+
   return (
     <form onSubmit={onSave} className="space-y-5" aria-label="Extracted invoice fields">
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-x-4 gap-y-3 sm:grid-cols-2">
         {FIELDS.map((f) => {
           const ev = invoice.field_evidence?.[f];
           const conf = invoice.field_confidence?.[f];
           const err = form.formState.errors[f]?.message;
+          const st = statuses[f];
+          const selected = selectedField === f;
+          const flagged = ungrounded.has(f) && !verified.has(f);
           return (
-            <div key={f} className={cn("rounded-md border bg-card p-2.5", ungrounded.has(f) && !verified.has(f) && "border-amber-500/50 bg-amber-50/40")}>
+            <div
+              key={f}
+              data-testid={`field-${f}`}
+              onClick={() => onSelectField?.(f)}
+              className={cn(
+                "rounded-md border px-2.5 py-2 transition-colors",
+                selected ? "border-brand-600 bg-brand-50/40" : "border-transparent hover:border-border",
+                onSelectField && "cursor-pointer",
+              )}
+            >
               <div className="flex items-center justify-between gap-2">
-                <Label htmlFor={`f-${f}`}>{FIELD_LABELS[f]}</Label>
-                <span className="flex items-center gap-1 text-[10px] text-muted-foreground">
-                  {verified.has(f) ? <span className="font-semibold text-forest-600">human verified</span> : null}
-                  {ungrounded.has(f) && !verified.has(f) ? <span className="flex items-center gap-0.5 font-semibold text-amber-600"><AlertTriangle className="h-3 w-3" />not in source</span> : null}
-                  {ambiguous.has(f) ? <span className="font-semibold text-amber-600">ambiguous</span> : null}
-                  {conf !== undefined ? <span className="tabular">{Math.round(conf * 100)}%</span> : null}
+                <Label htmlFor={`f-${f}`} className="text-ink-500">{FIELD_LABELS[f]}</Label>
+                <span className="flex items-center gap-1.5 text-2xs text-ink-500">
+                  {verified.has(f) ? <span className="text-brand-700">human verified</span> : null}
+                  {flagged ? <span className="text-warn-700">not in source</span> : null}
+                  {ambiguous.has(f) ? <span className="text-warn-700">ambiguous</span> : null}
+                  {conf !== undefined ? <span className="tabular" title="Extractor score (rule-based, not a calibrated probability)">{Math.round(conf * 100)}</span> : null}
+                  {st ? (
+                    <span className={cn("font-medium", STATUS_STYLE[st.status])} title={st.reasons.map(reasonText).join("; ")} data-testid={`status-${f}`}>
+                      {STATUS_TEXT[st.status]}
+                    </span>
+                  ) : null}
                 </span>
               </div>
-              <Input id={`f-${f}`} {...form.register(f)} disabled={disabled} className="mt-1 h-8" placeholder="not found" aria-invalid={!!err} />
-              {err ? <p className="mt-1 text-[11px] text-danger-600">{err}</p> : null}
+              <Input id={`f-${f}`} {...form.register(f)} onFocus={() => onSelectField?.(f)} disabled={disabled}
+                className={cn("mt-1 tabular", flagged && "border-warn-500", st?.status === "CONFLICTED" && "border-danger-500")} placeholder="not found" aria-invalid={!!err} />
+              {err ? <p className="mt-1 text-2xs text-danger-600">{err}</p> : null}
+              {conflicts[f] ? (
+                <p className="mt-1 text-2xs text-danger-700">Rules read {conflicts[f].rules}; LLM read {conflicts[f].llm}{conflicts[f].llm_grounded === false ? " (not in source)" : ""}</p>
+              ) : null}
               {ev?.text ? (
-                <p className="mt-1 truncate text-[11px] text-muted-foreground" title={ev.text}>
-                  <Info className="mr-1 inline h-3 w-3" />
-                  {ev.page ? `p.${ev.page}: ` : ""}&ldquo;{ev.text}&rdquo;
+                <p className="mt-1 truncate text-2xs text-ink-500" title={ev.text}>
+                  {ev.page ? `p.${ev.page} · ` : ""}&ldquo;{ev.text}&rdquo;
                 </p>
               ) : null}
             </div>
@@ -164,22 +214,22 @@ export function InvoiceEditor({ documentId, invoice, onSaved }: { documentId: st
 
       <div>
         <div className="mb-2 flex items-center justify-between">
-          <h4 className="text-sm font-semibold text-navy-900">Line items</h4>
+          <h4 className="text-[13px] font-semibold text-ink-900">Line items <span className="tabular font-normal text-ink-500">{fields.length}</span></h4>
           {canEdit ? (
             <Button type="button" size="sm" variant="outline" onClick={() => append({ position: null, description: "", quantity: "", unit_price: "", amount: "", deleted: false })}>
               <Plus /> Add line
             </Button>
           ) : null}
         </div>
-        <div className="overflow-x-auto rounded-md border">
+        <div className="overflow-x-auto rounded-md border border-border scrollbar-thin">
           <table className="w-full text-xs">
-            <thead className="bg-muted/60 text-left text-[10px] uppercase tracking-wide text-muted-foreground">
+            <thead className="border-b border-border text-left text-2xs text-ink-500">
               <tr>
                 <th className="px-2 py-2">#</th><th className="px-2">Description</th><th className="px-2 text-right">Qty</th>
                 <th className="px-2 text-right">Unit price</th><th className="px-2 text-right">Amount</th><th className="w-8" />
               </tr>
             </thead>
-            <tbody className="divide-y">
+            <tbody className="divide-y divide-border">
               {fields.length === 0 ? (
                 <tr><td colSpan={6} className="px-2 py-4 text-center text-muted-foreground">No line items extracted</td></tr>
               ) : null}
@@ -208,23 +258,23 @@ export function InvoiceEditor({ documentId, invoice, onSaved }: { documentId: st
       </div>
 
       {canEdit ? (
-        <div className="space-y-3 rounded-md border bg-muted/30 p-3">
+        <div className="space-y-3 border-t border-border pt-4">
           <div>
             <Label htmlFor="reason">Reason / note (stored in the audit trail)</Label>
             <Textarea id="reason" {...form.register("reason")} className="mt-1" rows={2} placeholder="e.g. corrected OCR misread of total" />
           </div>
           <div className="flex flex-wrap gap-2">
             <Button type="submit" disabled={disabled}><Save /> Save corrections</Button>
-            <Button type="button" variant="secondary" disabled={disabled} onClick={() => act("approve")}><Check /> Approve</Button>
+            <Button type="button" variant="outline" disabled={disabled} onClick={() => act("approve")}><Check /> Approve</Button>
             <Button type="button" variant="outline" disabled={disabled} onClick={() => act("flag")}><Flag /> Mark for review</Button>
-            <Button type="button" variant="destructive" disabled={disabled} onClick={() => act("reject")}><X /> Reject</Button>
+            <Button type="button" variant="outline" className="text-danger-700 hover:bg-danger-50" disabled={disabled} onClick={() => act("reject")}><X /> Reject</Button>
           </div>
         </div>
       ) : (
         <p className="text-xs text-muted-foreground">Your role is read-only; ask an admin for reviewer access to edit.</p>
       )}
       {message ? (
-        <p role="status" className={cn("text-xs font-medium", message.tone === "ok" ? "text-forest-600" : "text-danger-600")}>{message.text}</p>
+        <p role="status" className={cn("rounded-md px-3 py-2 text-xs font-medium", message.tone === "ok" ? "bg-brand-50 text-brand-700" : "bg-danger-50 text-danger-700")}>{message.text}</p>
       ) : null}
     </form>
   );

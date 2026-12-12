@@ -41,7 +41,7 @@ function highlight(text: string, q?: string) {
   const words = q.split(/\s+/).filter((w) => w.length > 2).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
   if (!words.length) return text;
   const parts = text.split(new RegExp(`(${words.join("|")})`, "gi"));
-  return parts.map((p, i) => (i % 2 ? <mark key={i} className="rounded bg-teal-100 px-0.5">{p}</mark> : p));
+  return parts.map((p, i) => (i % 2 ? <mark key={i} className="rounded bg-brand-100 px-0.5">{p}</mark> : p));
 }
 
 export default function SearchPage() {
@@ -77,7 +77,7 @@ export default function SearchPage() {
                 <div key={name} className="space-y-1">
                   <Label htmlFor={`f-${name}`}>{label}</Label>
                   <Input id={`f-${name}`} type={type} {...form.register(name)} />
-                  {err[name] ? <p className="text-[11px] text-danger-600">{err[name]?.message}</p> : null}
+                  {err[name] ? <p className="text-2xs text-danger-600">{err[name]?.message}</p> : null}
                 </div>
               ))}
               <div className="space-y-1">
@@ -103,12 +103,12 @@ export default function SearchPage() {
         q.isError ? <ErrorState error={q.error} onRetry={() => q.refetch()} /> : !q.data ? <Skeleton className="h-64" /> : (
           <div className="space-y-3">
             <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-              <span className="font-semibold text-navy-900">{q.data.total} result(s)</span>
+              <span className="font-semibold text-ink-900">{q.data.total} result(s)</span>
               <span>· mode: {q.data.mode}</span>
               {q.data.model ? <span>· embeddings: {q.data.model}</span> : null}
             </div>
             {q.data.note || q.data.fallback_reason ? (
-              <p className="flex items-start gap-2 rounded-md border border-amber-200 bg-amber-50 p-2 text-xs text-amber-800">
+              <p className="flex items-start gap-2 rounded-md border border-warn-200 bg-warn-50 p-2 text-xs text-warn-800">
                 <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" /> {q.data.note ?? q.data.fallback_reason}
               </p>
             ) : null}
@@ -117,19 +117,19 @@ export default function SearchPage() {
                 <CardContent className="p-4">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
-                      <Link href={`/documents/${r.document_id}${r.page_number ? `?page=${r.page_number}` : ""}`} className="text-sm font-semibold text-navy-900 hover:text-teal-700">{r.filename}</Link>
+                      <Link href={`/documents/${r.document_id}${r.page_number ? `?page=${r.page_number}` : ""}`} className="text-sm font-semibold text-ink-900 hover:text-brand-700">{r.filename}</Link>
                       <p className="text-xs text-muted-foreground">
                         {r.invoice?.invoice_number ?? "—"} · {r.invoice?.supplier_name ?? "unknown supplier"} · {formatDate(r.invoice?.invoice_date)} · {formatMoney(r.invoice?.total, r.invoice?.currency)}
                         {r.page_number ? ` · page ${r.page_number}` : ""}
                       </p>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="tabular text-[11px] text-muted-foreground">score {r.score.toFixed(3)}</span>
+                      <span className="tabular text-2xs text-muted-foreground">score {r.score.toFixed(3)}</span>
                       <StatusBadge status={r.status} />
                     </div>
                   </div>
-                  {r.snippet ? <p className="mt-2 line-clamp-3 whitespace-pre-line rounded bg-muted/50 p-2 font-mono text-[11px] leading-relaxed">{highlight(r.snippet, params.q)}</p> : null}
-                  {r.match.length ? <p className="mt-1 text-[11px] text-muted-foreground">matched: {r.match.join(", ")}</p> : null}
+                  {r.snippet ? <p className="mt-2 line-clamp-3 whitespace-pre-line rounded bg-muted/50 p-2 font-mono text-2xs leading-relaxed">{highlight(r.snippet, params.q)}</p> : null}
+                  {r.match.length ? <p className="mt-1 text-2xs text-muted-foreground">matched: {r.match.join(", ")}</p> : null}
                 </CardContent>
               </Card>
             ))}

@@ -15,8 +15,8 @@ function Row({ label, value, ok }: { label: string; value: React.ReactNode; ok?:
   return (
     <div className="flex items-center justify-between gap-4 border-b py-2 text-xs last:border-0">
       <span className="text-muted-foreground">{label}</span>
-      <span className="flex items-center gap-1 text-right font-medium text-navy-900">
-        {ok === true ? <CheckCircle2 className="h-3.5 w-3.5 text-forest-600" /> : ok === false ? <AlertTriangle className="h-3.5 w-3.5 text-amber-600" /> : null}
+      <span className="flex items-center gap-1 text-right font-medium text-ink-900">
+        {ok === true ? <CheckCircle2 className="h-3.5 w-3.5 text-brand-600" /> : ok === false ? <AlertTriangle className="h-3.5 w-3.5 text-warn-700" /> : null}
         {value}
       </span>
     </div>
