@@ -5,7 +5,7 @@ import uuid
 
 from fastapi import APIRouter, Depends
 from fastapi.security import OAuth2PasswordRequestForm
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
@@ -21,8 +21,10 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 
 
 class LoginRequest(BaseModel):
-    email: EmailStr
-    password: str
+    # Plain string on purpose: credentials are checked against stored accounts, and strict
+    # RFC/deliverability validation would lock out accounts on reserved domains (e.g. *.local).
+    email: str = Field(min_length=3, max_length=320)
+    password: str = Field(min_length=1, max_length=256)
 
 
 def _token(user: User) -> TokenResponse:

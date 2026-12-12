@@ -309,3 +309,16 @@ def test_system_info_reports_modes_without_secrets(client, admin_headers):
     info = client.get(f"{API}/system/info", headers=admin_headers).json()
     assert info["llm"]["provider"] == "heuristic" and info["llm"]["is_real_llm"] is False
     assert "openai_api_key" not in str(info).lower()
+
+
+def test_login_accepts_reserved_domain_accounts(client, clean_db):
+    """Bootstrap admin uses admin@documind.local; login must not reject it as an invalid email."""
+    from app.core.security import hash_password
+    from app.db.session import session_scope
+    from app.models import User, UserRole
+
+    with session_scope() as db:
+        db.add(User(email="ops@documind.local", hashed_password=hash_password("pw-123456"), role=UserRole.ADMIN.value))
+    r = client.post("/api/v1/auth/login", json={"email": "OPS@documind.local", "password": "pw-123456"})
+    assert r.status_code == 200, r.text
+    assert client.post("/api/v1/auth/login", json={"email": "ops@documind.local", "password": "wrong"}).status_code == 401

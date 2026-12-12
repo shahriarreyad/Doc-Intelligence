@@ -45,3 +45,5 @@ uploads/
 Thumbs.db
 .idea/
 .vscode/
+frontend/test-results/
+frontend/playwright-report/
