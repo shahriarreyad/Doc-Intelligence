@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 60 14% 97%;      /* off-white */
+    --foreground: 218 63% 12%;     /* deep navy text */
+    --card: 0 0% 100%;
+    --card-foreground: 218 63% 12%;
+    --primary: 218 62% 15%;        /* deep navy */
+    --primary-foreground: 60 14% 97%;
+    --secondary: 156 56% 28%;      /* forest green */
+    --secondary-foreground: 0 0% 100%;
+    --accent: 173 80% 40%;         /* teal */
+    --accent-foreground: 0 0% 100%;
+    --muted: 210 20% 94%;
+    --muted-foreground: 215 16% 40%;
+    --destructive: 4 72% 40%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 20% 88%;
+    --input: 214 20% 85%;
+    --ring: 173 80% 36%;
+    --radius: 0.6rem;
+  }
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground antialiased; font-feature-settings: "tnum" 1, "cv11" 1; }
+  :focus-visible { @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background; }
+}
+
+@layer utilities {
+  .tabular { font-variant-numeric: tabular-nums; }
+}
