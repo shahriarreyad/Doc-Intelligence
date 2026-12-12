@@ -106,6 +106,23 @@ E2E_EMAIL=admin@documind.local E2E_PASSWORD=... npx playwright test   # needs AP
 
 The backend suite covers normalisation, validation rules, verification, processors (PDF, OCR, image rotation, Excel, CSV, corrupted files), LLM extraction (strict schema, invalid JSON, refusals, retries, injection, ungrounded values), security and storage, the queue modes, and API scenarios: upload, duplicate, conflict, PDF↔Excel, corrections, batch isolation, storage failure, pagination, rate limits and soft delete. The Playwright test drives upload → processing → inspection → correction → comparison through the real UI and backend.
 
+## Trained model: receipt-total ranker
+
+A gradient-boosted tree model, trained on 1,426 public receipts (SROIE + CORD), chooses a receipt's **total** from the amounts printed on it.
+
+- **Features.** 57 per candidate: labels, position, size, and arithmetic such as subtotal + tax and cash − change. The API and the training script use the same feature code.
+- **Grounded output.** The model only chooses among printed values, so its answer always appears in the document.
+- **Calibrated confidence.** An isotonic map turns the score into P(correct). A model total is auto-accepted only at ≥ 0.9, and an ambiguous choice is sent to review.
+
+| Held-out test set | Rules | Model | Difference (95% CI) |
+|---|---|---|---|
+| SROIE test (361 receipts) | 68.7% | **78.4%** | +9.7 pt [+6.4, +13.3], McNemar p = 8e-8 |
+| CORD test (95 receipts) | 43.2% | **55.8%** | +12.6 pt [+6.3, +20.0], p = 5e-4 |
+
+At confidence ≥ 0.9, auto-accepted totals were correct 98.3% (SROIE) and 100% (CORD) of the time.
+
+Training and evaluation are in `scripts/train_total_model.py`; data, selection, calibration and limitations are in [docs/MODEL_CARD.md](docs/MODEL_CARD.md). The API needs no ML library: the model is a 391 KB JSON file scored in pure Python.
+
 ## Datasets and evaluation
 
 ```bash
@@ -123,9 +140,9 @@ Latest run (rule-based extractor, **no LLM**, Tesseract 5.4, 12-thread Windows l
 |---|---|
 | Synthetic, 730 docs in 8 formats | 0 processing failures. Core-field document accuracy: digital PDF / XLSX / XLS / CSV 100%, PNG 91.7%, scanned PDF 87.5%, JPG 76.7%. Line-item F1 98.8% |
 | Problematic docs | 18/18 expected findings detected; 0 false alarms on 120 clean invoices; 3/3 tampered ledger totals caught |
-| SROIE test (100 real receipts) | Total 71% (was 49%), date 81% (was 75%), supplier 55% exact (was 36%); OCR CER 0.28 |
-| CORD test (100 real receipts) | Total 45% (was 41%), subtotal 57%; line items strict F1 35.3% (was 0%) |
-| 1,000-page PDF via API | Completed in 12.6 s, peak RSS 335 MB, extraction correct |
+| SROIE test (100 real receipts) | Total 84% with the trained model (49% originally, 71% with the receipt rules), date 81%, supplier 55% exact; OCR CER 0.28 |
+| CORD test (100 real receipts) | Total 53% with the trained model (41% originally, 45% with the rules), subtotal 57%; line items strict F1 35.3% (was 0%) |
+| 1,000-page PDF via API | Completed in 12.5 s, peak RSS 327 MB, extraction correct |
 
 Before/after comparison: [reports/ui_ml_improvement_report.md](reports/ui_ml_improvement_report.md) and `reports/before_after_metrics.json`. Error analysis with real examples: [reports/error_analysis.md](reports/error_analysis.md). Photo-receipt accuracy is still limited mainly by OCR.
 <!-- EVAL-SUMMARY:END -->
@@ -137,6 +154,7 @@ All settings are environment variables, documented in [.env.example](.env.exampl
 | Variable | Default | Notes |
 |---|---|---|
 | `EXTRACTION_MODE` | `auto` | `deterministic` (never calls an LLM), `llm`, or `hybrid` (rules kept, LLM disagreements marked CONFLICTED) |
+| `TOTAL_MODEL_ENABLED` | `true` | trained receipt-total ranker ([model card](docs/MODEL_CARD.md)); `false` = rules only |
 | `LLM_PROVIDER` | `heuristic` | `openai` / `openai_compatible` need `OPENAI_API_KEY`. `heuristic` is rule-based, not an LLM |
 | `QUEUE_MODE` | `local` | `celery` in production |
 | `STORAGE_BACKEND` | `local` | `s3` in production (Supabase Storage, R2, S3, MinIO) |

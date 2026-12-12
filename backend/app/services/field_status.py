@@ -36,6 +36,9 @@ STATUS_FIELDS = ("invoice_number", "invoice_date", "supplier_name", "customer_na
 # same cut-off as the validation engine's LOW_CONFIDENCE rule; precision of AUTO_ACCEPTED at this
 # threshold is measured per dataset by scripts/evaluate.py rather than assumed
 CONFIDENCE_THRESHOLD = 0.5
+# a total chosen by the trained ranker carries a calibrated P(correct): it alone may auto-accept the
+# field only at 0.9 (fixed before the test evaluation; precision there in reports/total_model_evaluation.json)
+MODEL_CONFIDENCE_THRESHOLD = 0.9
 _ARITHMETIC_FIELDS = ("subtotal", "tax", "discount", "shipping", "total")
 
 # validation rules whose failure casts doubt on more than the field they are reported on
@@ -82,7 +85,8 @@ def compute_field_status(view: InvoiceView, issues: list[Issue], quality: dict[s
             reasons.append("ambiguous")
         conf = view.field_confidence.get(f)
         corroborated = arithmetic_ok and f in _ARITHMETIC_FIELDS and f not in doubted
-        if (conf is None or conf < CONFIDENCE_THRESHOLD) and not corroborated:
+        threshold = MODEL_CONFIDENCE_THRESHOLD if (view.field_evidence.get(f) or {}).get("model") else CONFIDENCE_THRESHOLD
+        if (conf is None or conf < threshold) and not corroborated:
             reasons.append(f"low_extractor_confidence({conf})")
         page = (view.field_evidence.get(f) or {}).get("page")
         if page is not None and page in low_pages:

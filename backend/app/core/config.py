@@ -99,6 +99,9 @@ class Settings(BaseSettings):
     # llm: LLM only (falls back to rules only if LLM_FALLBACK_TO_HEURISTIC)
     # hybrid: run both; agreeing fields are corroborated, disagreeing fields are marked CONFLICTED
     extraction_mode: Literal["auto", "deterministic", "llm", "hybrid"] = "auto"
+    # trained receipt-total ranker (app/ml/total_ranker.py); falls back to the receipt rules when disabled or missing
+    total_model_enabled: bool = True
+    total_model_path: str | None = None
     openai_api_key: str | None = None
     openai_base_url: str = "https://api.openai.com/v1"
     openai_model: str = "gpt-4.1-mini"

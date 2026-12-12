@@ -155,7 +155,8 @@ def prepare(name: str, split: str, limit: int, manifest: dict[str, Any]) -> int:
     gt_dir = GROUND_TRUTH / name / split
     img_dir.mkdir(parents=True, exist_ok=True)
     gt_dir.mkdir(parents=True, exist_ok=True)
-    df = pd.read_parquet(files[0])
+    # Some splits are sharded across several parquet files (CORD train has 4); read them all, in file order.
+    df = pd.concat([pd.read_parquet(f) for f in sorted(files)], ignore_index=True)
     print(f"  {name}/{split}: {len(df)} rows, columns={list(df.columns)}")
     count = 0
     for i, row in df.head(limit).iterrows():

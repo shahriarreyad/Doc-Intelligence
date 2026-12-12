@@ -206,3 +206,31 @@ Older rows without these keys keep working: the UI hides the status summary and 
   - the page is beyond the first 50;
   - the document is a spreadsheet (it shows the parsed sheet instead).
 - **Optimistic development numbers.** The development-split figures were used for tuning. Only the test-split figures should be quoted as estimates.
+
+## Addendum: trained receipt-total model
+
+After this pass, a learned model replaced the hand-set scoring for receipt totals. Full details are in [docs/MODEL_CARD.md](../docs/MODEL_CARD.md); raw numbers are in `reports/total_model_evaluation.json`.
+
+- **Model:** gradient-boosted trees over 57 candidate features, with isotonic-calibrated confidence. It is exported to JSON and scored in pure Python, so the API has no new dependency.
+- **Training data:** SROIE train (626) and CORD train (800).
+- **Selection:** 5-fold GroupKFold cross-validation, plus CORD validation as a development check.
+
+**Held-out test results** (document-level exact total; evaluated after training and selection were frozen):
+
+| Test set | Receipt rules | Trained model | Difference (95% CI) | McNemar p |
+|---|---|---|---|---|
+| SROIE test, 361 | 68.7% | **78.4%** | +9.7 pt [+6.4, +13.3] | 7.9e-08 |
+| SROIE test, the 261 never inspected | 67.8% | **76.3%** | +8.4 pt [+4.2, +12.6] | 1.1e-04 |
+| CORD test, 95 labelled | 43.2% | **55.8%** | +12.6 pt [+6.3, +20.0] | 4.9e-04 |
+
+**Pipeline evaluation** (`scripts/evaluate.py`, same 100-sample test sets as the tables above):
+- SROIE total: 71% → **84%**.
+- CORD total: 45% → **53%**.
+- Auto-accepted SROIE totals: precision rose from 86.2% to **97.5%**, while coverage fell from 58% to 40%. A model total needs a calibrated confidence of ≥ 0.9 to auto-accept.
+- **Unchanged:**
+  - synthetic set: 730 documents, 0 failures, core accuracy 92.7%, line-item F1 98.8%;
+  - issue detection: 18/18 found, 0 false alarms;
+  - FATURA2;
+  - every other field;
+  - the 1,000-page PDF: COMPLETED in 12.5 s, extraction correct.
+- **CORD mean latency:** 2.79 s → 2.96 s. Model inference takes about 9 ms for a 30-line receipt (measured), so most of the rise likely comes from OCR-time variance (the maximum was one 26.9 s sample).

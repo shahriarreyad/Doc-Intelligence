@@ -1,0 +1,297 @@
+{
+ "model_version": "tr-20261212",
+ "evaluated_at": "2026-12-12T15:39:55+00:00",
+ "note": "held-out test splits; evaluated once after training and selection were frozen",
+ "metric": "document-level exact match of the total (|diff| <= 0.005) over labelled documents",
+ "auto_accept_threshold": 0.9,
+ "datasets": {
+  "sroie/test": {
+   "labelled_documents": 361,
+   "oracle_truth_among_candidates": 0.8366,
+   "rules_accuracy": 0.687,
+   "rules_ci95": [
+    0.6374,
+    0.7326
+   ],
+   "model_accuracy": 0.7839,
+   "model_ci95": [
+    0.7386,
+    0.8233
+   ],
+   "difference": 0.097,
+   "difference_bootstrap_ci95": [
+    0.0637,
+    0.133
+   ],
+   "discordant": {
+    "model_right_rules_wrong": 40,
+    "rules_right_model_wrong": 5
+   },
+   "mcnemar_exact_p": 7.88e-08,
+   "calibration_ece_calibrated_score": 0.0731,
+   "calibration_ece_served": 0.1107,
+   "served_note": "served confidence = calibrated score, capped at 0.45 when ambiguous and at 0.95 overall",
+   "auto_accept": {
+    "threshold": 0.9,
+    "coverage": 0.4792,
+    "precision": 0.9827
+   },
+   "first_100": {
+    "rules_accuracy": 0.71,
+    "model_accuracy": 0.84
+   },
+   "disagreement_examples": [
+    {
+     "id": "sroie-test-00001",
+     "truth": "170.00",
+     "rules": "70.00",
+     "model": "170.00",
+     "model_confidence": 0.45,
+     "winner": "model"
+    },
+    {
+     "id": "sroie-test-00009",
+     "truth": "278.80",
+     "rules": null,
+     "model": "278.80",
+     "model_confidence": 0.196,
+     "winner": "model"
+    },
+    {
+     "id": "sroie-test-00011",
+     "truth": "1.00",
+     "rules": null,
+     "model": "1.00",
+     "model_confidence": 0.169,
+     "winner": "model"
+    },
+    {
+     "id": "sroie-test-00012",
+     "truth": "278.80",
+     "rules": null,
+     "model": "278.80",
+     "model_confidence": 0.196,
+     "winner": "model"
+    },
+    {
+     "id": "sroie-test-00018",
+     "truth": "4.20",
+     "rules": "0.24",
+     "model": "4.20",
+     "model_confidence": 0.841,
+     "winner": "model"
+    },
+    {
+     "id": "sroie-test-00019",
+     "truth": "31.90",
+     "rules": "30.68",
+     "model": "31.90",
+     "model_confidence": 0.45,
+     "winner": "model"
+    },
+    {
+     "id": "sroie-test-00035",
+     "truth": "10.40",
+     "rules": "40.40",
+     "model": "10.40",
+     "model_confidence": 0.196,
+     "winner": "model"
+    },
+    {
+     "id": "sroie-test-00038",
+     "truth": "1.70",
+     "rules": "301.70",
+     "model": "1.70",
+     "model_confidence": 0.423,
+     "winner": "model"
+    },
+    {
+     "id": "sroie-test-00045",
+     "truth": "5.00",
+     "rules": "4.72",
+     "model": "5.00",
+     "model_confidence": 0.95,
+     "winner": "model"
+    },
+    {
+     "id": "sroie-test-00067",
+     "truth": "89.04",
+     "rules": "84.00",
+     "model": "89.04",
+     "model_confidence": 0.841,
+     "winner": "model"
+    },
+    {
+     "id": "sroie-test-00073",
+     "truth": "22.26",
+     "rules": "21.00",
+     "model": "22.26",
+     "model_confidence": 0.871,
+     "winner": "model"
+    },
+    {
+     "id": "sroie-test-00088",
+     "truth": "18.70",
+     "rules": "17.64",
+     "model": "18.70",
+     "model_confidence": 0.841,
+     "winner": "model"
+    }
+   ],
+   "never_inspected_subset": {
+    "labelled_documents": 261,
+    "rules_accuracy": 0.6782,
+    "model_accuracy": 0.7625,
+    "difference": 0.0843,
+    "difference_bootstrap_ci95": [
+     0.0421,
+     0.1264
+    ],
+    "discordant": {
+     "model_right_rules_wrong": 27,
+     "rules_right_model_wrong": 5
+    },
+    "mcnemar_exact_p": 0.000113,
+    "auto_accept": {
+     "threshold": 0.9,
+     "coverage": 0.4636,
+     "precision": 0.9835
+    }
+   }
+  },
+  "cord/test": {
+   "labelled_documents": 95,
+   "oracle_truth_among_candidates": 0.5789,
+   "rules_accuracy": 0.4316,
+   "rules_ci95": [
+    0.3366,
+    0.5319
+   ],
+   "model_accuracy": 0.5579,
+   "model_ci95": [
+    0.4577,
+    0.6536
+   ],
+   "difference": 0.1263,
+   "difference_bootstrap_ci95": [
+    0.0632,
+    0.2
+   ],
+   "discordant": {
+    "model_right_rules_wrong": 12,
+    "rules_right_model_wrong": 0
+   },
+   "mcnemar_exact_p": 0.000488,
+   "calibration_ece_calibrated_score": 0.0542,
+   "calibration_ece_served": 0.0613,
+   "served_note": "served confidence = calibrated score, capped at 0.45 when ambiguous and at 0.95 overall",
+   "auto_accept": {
+    "threshold": 0.9,
+    "coverage": 0.3474,
+    "precision": 1.0
+   },
+   "first_100": {
+    "rules_accuracy": 0.4316,
+    "model_accuracy": 0.5579
+   },
+   "disagreement_examples": [
+    {
+     "id": "cord-test-00002",
+     "truth": "28000",
+     "rules": "0",
+     "model": "28000",
+     "model_confidence": 0.931,
+     "winner": "model"
+    },
+    {
+     "id": "cord-test-00010",
+     "truth": "17000",
+     "rules": "17060",
+     "model": "17000",
+     "model_confidence": 0.95,
+     "winner": "model"
+    },
+    {
+     "id": "cord-test-00011",
+     "truth": "230000",
+     "rules": "730000",
+     "model": "230000",
+     "model_confidence": 0.931,
+     "winner": "model"
+    },
+    {
+     "id": "cord-test-00018",
+     "truth": "156000",
+     "rules": null,
+     "model": "156000",
+     "model_confidence": 0.841,
+     "winner": "model"
+    },
+    {
+     "id": "cord-test-00038",
+     "truth": "664329",
+     "rules": null,
+     "model": "664329",
+     "model_confidence": 0.812,
+     "winner": "model"
+    },
+    {
+     "id": "cord-test-00041",
+     "truth": "365000.00",
+     "rules": null,
+     "model": "365000.00",
+     "model_confidence": 0.662,
+     "winner": "model"
+    },
+    {
+     "id": "cord-test-00070",
+     "truth": "1565938",
+     "rules": null,
+     "model": "1565938",
+     "model_confidence": 0.643,
+     "winner": "model"
+    },
+    {
+     "id": "cord-test-00071",
+     "truth": "198000",
+     "rules": null,
+     "model": "198000",
+     "model_confidence": 0.169,
+     "winner": "model"
+    },
+    {
+     "id": "cord-test-00079",
+     "truth": "22.000",
+     "rules": null,
+     "model": "22.000",
+     "model_confidence": 0.871,
+     "winner": "model"
+    },
+    {
+     "id": "cord-test-00086",
+     "truth": "22000",
+     "rules": "49000",
+     "model": "22000",
+     "model_confidence": 0.871,
+     "winner": "model"
+    },
+    {
+     "id": "cord-test-00097",
+     "truth": "55.000",
+     "rules": "95.000",
+     "model": "55.000",
+     "model_confidence": 0.662,
+     "winner": "model"
+    },
+    {
+     "id": "cord-test-00098",
+     "truth": "250690",
+     "rules": null,
+     "model": "250690",
+     "model_confidence": 0.169,
+     "winner": "model"
+    }
+   ]
+  }
+ }
+}

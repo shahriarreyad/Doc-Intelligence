@@ -136,6 +136,10 @@ class ReceiptExtractor:
     version = RECEIPT_VERSION
 
     def extract(self, pages: list[tuple[int, str]], today: date | None = None) -> RawExtraction:
+        return self.extract_with_model(pages, today)[0]
+
+    def extract_with_model(self, pages: list[tuple[int, str]], today: date | None = None) -> tuple[RawExtraction, str | None]:
+        """Extraction plus the version of the trained total model, when it chose the total (None = rules only)."""
         lines: list[tuple[int, str]] = []
         for page_no, text in pages:
             for raw in (text or "").splitlines():
@@ -152,10 +156,43 @@ class ReceiptExtractor:
         disc = self._labelled(lines, DISCOUNT_LABEL, at_start=True)
         out.discount = disc
         out.total = self._total(lines, subtotal, tax, warnings)
+        model_version = None
+        learned = self._model_total(lines, out.total, warnings)
+        if learned is not None:
+            out.total, model_version = learned
         out.line_items = self._line_items(lines)
         out.invoice_number = self._receipt_number(lines)
         out.warnings = warnings
-        return out
+        return out, model_version
+
+    # ------------------------------------------------------------------ learned total
+    @staticmethod
+    def _model_total(lines: list[tuple[int, str]], rules_total: RawField, warnings: list[str]) -> tuple[RawField, str] | None:
+        """Total chosen by the trained ranker (app/ml/total_ranker.py), or None to keep the rules' choice.
+
+        The ranker only chooses among amounts printed on the receipt, so its value is always grounded.
+        Its confidence is a calibrated estimate of P(correct), not a raw model score.
+        """
+        from app.core.config import get_settings
+        from app.ml.total_ranker import load_ranker
+
+        s = get_settings()
+        if not s.total_model_enabled:
+            return None
+        ranker = load_ranker(s.total_model_path)
+        if ranker is None:
+            return None
+        chosen = ranker.choose(lines)
+        if chosen is None:
+            return None
+        best, conf, close = chosen
+        conf = round(max(0.05, min(conf, 0.95)), 2)
+        if close:
+            warnings.append(f"total ambiguous: model chose {best.token}, alternatives {', '.join(c.token for c in close)}")
+        rv = to_decimal(rules_total.value)
+        if rv is not None and abs(rv - best.value) > Decimal("0.005"):
+            warnings.append(f"total: model chose {best.token} (confidence {conf:.2f}); rules chose {rules_total.value}")
+        return RawField(value=best.token, evidence=best.line[:200], page=best.page, confidence=conf), ranker.version
 
     # ------------------------------------------------------------------ total
     def _total(self, lines: list[tuple[int, str]], subtotal: RawField, tax: RawField, warnings: list[str]) -> RawField:

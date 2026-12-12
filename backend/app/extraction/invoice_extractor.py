@@ -209,7 +209,10 @@ class InvoiceExtractor:
     def _rules(self, pages: list[tuple[int, str]], doc_class: str) -> tuple[RawExtraction, str, str]:
         """Deterministic extraction chosen by document class: receipts get the receipt rules."""
         if doc_class == "receipt":
-            return self.receipt.extract(pages), "receipt-rules", RECEIPT_VERSION
+            raw, model_version = self.receipt.extract_with_model(pages)
+            if model_version:
+                return raw, "receipt-rules+total-model", f"{RECEIPT_VERSION}+{model_version}"
+            return raw, "receipt-rules", RECEIPT_VERSION
         return self.heuristic.extract(pages), "heuristic-rules", HEURISTIC_VERSION
 
     def _finish_rules(self, raw: RawExtraction, source: str) -> NormalizedInvoice:
@@ -276,6 +279,9 @@ class InvoiceExtractor:
         pages_used = selected or all_pages
         raw, method, rules_version = self._rules(pages_used, cls.label)
         inv = self._finish_rules(raw, source)
+        if method.endswith("+total-model") and inv.total is not None and "total" in inv.field_evidence:
+            # the total was chosen by the trained ranker; its confidence is a calibrated probability
+            inv.field_evidence["total"]["model"] = rules_version.split("+", 1)[1]
 
         if llm_inv is not None and llm_result is not None:  # hybrid
             merge_hybrid(inv, llm_inv)

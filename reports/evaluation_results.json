@@ -1,6 +1,6 @@
 {
   "environment": {
-    "timestamp": "2026-12-12T13:46:54+00:00",
+    "timestamp": "2026-12-12T15:39:26+00:00",
     "hardware": {
       "platform": "Windows-11-10.0.26300-SP0",
       "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
@@ -196,13 +196,13 @@
         },
         "latency": {
           "n": 120,
-          "mean_s": 0.027,
-          "p50_s": 0.023,
-          "p95_s": 0.04,
-          "max_s": 0.232
+          "mean_s": 0.03,
+          "p50_s": 0.028,
+          "p95_s": 0.041,
+          "max_s": 0.117
         },
         "pages": 120,
-        "pages_per_minute": 2212.6,
+        "pages_per_minute": 1993.8,
         "mean_ocr_confidence": null
       },
       "scanned_pdf": {
@@ -364,13 +364,13 @@
         },
         "latency": {
           "n": 120,
-          "mean_s": 1.598,
-          "p50_s": 1.694,
-          "p95_s": 2.525,
-          "max_s": 2.838
+          "mean_s": 1.537,
+          "p50_s": 1.73,
+          "p95_s": 2.074,
+          "max_s": 2.784
         },
         "pages": 120,
-        "pages_per_minute": 37.6,
+        "pages_per_minute": 39.0,
         "mean_ocr_confidence": 90.86
       },
       "jpg": {
@@ -532,13 +532,13 @@
         },
         "latency": {
           "n": 120,
-          "mean_s": 1.491,
-          "p50_s": 1.478,
-          "p95_s": 1.58,
-          "max_s": 2.406
+          "mean_s": 1.671,
+          "p50_s": 1.594,
+          "p95_s": 2.035,
+          "max_s": 2.625
         },
         "pages": 120,
-        "pages_per_minute": 40.2,
+        "pages_per_minute": 35.9,
         "mean_ocr_confidence": 92.23
       },
       "png": {
@@ -700,13 +700,13 @@
         },
         "latency": {
           "n": 120,
-          "mean_s": 1.493,
-          "p50_s": 1.464,
-          "p95_s": 1.723,
-          "max_s": 1.998
+          "mean_s": 1.626,
+          "p50_s": 1.54,
+          "p95_s": 2.078,
+          "max_s": 2.409
         },
         "pages": 120,
-        "pages_per_minute": 40.2,
+        "pages_per_minute": 36.9,
         "mean_ocr_confidence": 93.42
       },
       "xlsx": {
@@ -866,13 +866,13 @@
         },
         "latency": {
           "n": 60,
-          "mean_s": 0.012,
+          "mean_s": 0.013,
           "p50_s": 0.007,
-          "p95_s": 0.008,
-          "max_s": 0.32
+          "p95_s": 0.009,
+          "max_s": 0.356
         },
         "pages": 120,
-        "pages_per_minute": 9979.9,
+        "pages_per_minute": 9232.8,
         "mean_ocr_confidence": null
       },
       "xlsx_multisheet": {
@@ -1033,12 +1033,12 @@
         "latency": {
           "n": 60,
           "mean_s": 0.008,
-          "p50_s": 0.007,
+          "p50_s": 0.008,
           "p95_s": 0.01,
-          "max_s": 0.013
+          "max_s": 0.012
         },
         "pages": 180,
-        "pages_per_minute": 23144.1,
+        "pages_per_minute": 22653.7,
         "mean_ocr_confidence": null
       },
       "xls": {
@@ -1204,7 +1204,7 @@
           "max_s": 0.018
         },
         "pages": 10,
-        "pages_per_minute": 19248.1,
+        "pages_per_minute": 17759.9,
         "mean_ocr_confidence": null
       },
       "csv": {
@@ -1367,11 +1367,11 @@
           "n": 120,
           "mean_s": 0.001,
           "p50_s": 0.001,
-          "p95_s": 0.001,
-          "max_s": 0.002
+          "p95_s": 0.002,
+          "max_s": 0.003
         },
         "pages": 120,
-        "pages_per_minute": 57768.6,
+        "pages_per_minute": 51952.8,
         "mean_ocr_confidence": null
       }
     },
@@ -1884,10 +1884,10 @@
       "failures": [],
       "latency": {
         "n": 100,
-        "mean_s": 2.013,
-        "p50_s": 1.805,
-        "p95_s": 3.718,
-        "max_s": 4.758
+        "mean_s": 1.902,
+        "p50_s": 1.726,
+        "p95_s": 3.174,
+        "max_s": 4.737
       },
       "ocr_word_bag": {
         "precision": 0.7833,
@@ -1925,13 +1925,13 @@
         },
         "total": {
           "n": 100,
-          "accuracy": 0.71,
-          "precision": 0.7634,
-          "recall": 0.71,
-          "f1": 0.7358,
-          "tp": 71,
-          "fp": 22,
-          "fn": 29,
+          "accuracy": 0.84,
+          "precision": 0.84,
+          "recall": 0.84,
+          "f1": 0.84,
+          "tp": 84,
+          "fp": 16,
+          "fn": 16,
           "tn": 0,
           "hallucinated": 0
         }
@@ -1956,9 +1956,9 @@
         },
         "total": {
           "labelled": 100,
-          "auto_accepted": 58,
-          "coverage": 0.58,
-          "precision": 0.8621
+          "auto_accepted": 40,
+          "coverage": 0.4,
+          "precision": 0.975
         }
       },
       "examples": [
@@ -1989,7 +1989,7 @@
           "predicted": {
             "supplier_name": "Ojc MARKETING SDN BHD",
             "invoice_date": "2019-01-02",
-            "total": "70.00",
+            "total": "170.00",
             "subtotal": null,
             "tax": null
           }
@@ -2050,10 +2050,10 @@
       "failures": [],
       "latency": {
         "n": 100,
-        "mean_s": 2.785,
-        "p50_s": 1.953,
-        "p95_s": 5.897,
-        "max_s": 24.1
+        "mean_s": 2.961,
+        "p50_s": 2.098,
+        "p95_s": 5.805,
+        "max_s": 26.928
       },
       "ocr_word_bag": {
         "precision": null,
@@ -2063,15 +2063,15 @@
       "fields": {
         "total": {
           "n": 100,
-          "accuracy": 0.45,
-          "precision": 0.6508,
-          "recall": 0.4316,
-          "f1": 0.519,
-          "tp": 41,
-          "fp": 22,
-          "fn": 54,
-          "tn": 4,
-          "hallucinated": 1
+          "accuracy": 0.53,
+          "precision": 0.641,
+          "recall": 0.5263,
+          "f1": 0.578,
+          "tp": 50,
+          "fp": 28,
+          "fn": 45,
+          "tn": 3,
+          "hallucinated": 2
         },
         "subtotal": {
           "n": 100,
@@ -2122,14 +2122,14 @@
       "auto_accept": {
         "total": {
           "labelled": 95,
-          "auto_accepted": 7,
-          "coverage": 0.0737,
+          "auto_accepted": 8,
+          "coverage": 0.0842,
           "precision": 1.0
         },
         "subtotal": {
           "labelled": 65,
-          "auto_accepted": 3,
-          "coverage": 0.0462,
+          "auto_accepted": 4,
+          "coverage": 0.0615,
           "precision": 1.0
         },
         "tax": {
@@ -2150,7 +2150,7 @@
           "predicted": {
             "supplier_name": "eHeranco THI |",
             "invoice_date": null,
-            "total": "2.00",
+            "total": "60000",
             "subtotal": "0.000",
             "tax": "15.455"
           }
@@ -2165,7 +2165,7 @@
           "predicted": {
             "supplier_name": "TOTAL 891000",
             "invoice_date": null,
-            "total": "891000",
+            "total": "81000",
             "subtotal": null,
             "tax": null
           }
@@ -2223,10 +2223,10 @@
       "failures": [],
       "latency": {
         "n": 100,
-        "mean_s": 1.177,
-        "p50_s": 1.17,
-        "p95_s": 1.252,
-        "max_s": 1.345
+        "mean_s": 1.503,
+        "p50_s": 1.525,
+        "p95_s": 1.754,
+        "max_s": 1.961
       },
       "ocr_word_bag": {
         "precision": 0.6526,
@@ -2250,12 +2250,12 @@
     "job_status": "COMPLETED",
     "job_attempts": 1,
     "error": null,
-    "wall_time_s": 12.61,
-    "processing_ms_recorded": 12448,
-    "pages_per_minute": 4756.6,
-    "peak_rss_mb": 334.9,
-    "rss_increase_mb": 121.7,
-    "job_peak_memory_mb": 282.4,
+    "wall_time_s": 12.48,
+    "processing_ms_recorded": 12336,
+    "pages_per_minute": 4806.5,
+    "peak_rss_mb": 327.0,
+    "rss_increase_mb": 123.2,
+    "job_peak_memory_mb": 278.9,
     "extraction": {
       "method": "heuristic-rules",
       "invoice_number": "INV872246",
@@ -2267,5 +2267,5 @@
     "pages_sent_to_extractor_limit": 6,
     "note": "Digital (text-layer) PDF. Pages are streamed in batches with checkpoints; only the most relevant pages (at most llm_max_pages_for_extraction) are passed to the extractor. OCR throughput for scanned pages is reported separately (synthetic scanned_pdf)."
   },
-  "wall_time_s": 1174.5
+  "wall_time_s": 1242.8
 }

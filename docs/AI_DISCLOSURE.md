@@ -16,6 +16,7 @@ What this means for a reviewer:
 |---|---|---|
 | OCR | No (classical) | Tesseract 5 (LSTM engine). PaddleOCR is optional |
 | Field extraction | **Optional** | With `LLM_PROVIDER=openai` / `openai_compatible`, an LLM extracts fields as strict JSON. By default (`heuristic`) deterministic rules extract them, and no AI is involved |
+| Receipt total selection | **Yes: a trained model, run locally** | A gradient-boosted tree ranker (`app/ml/total_ranker.py`) trained on SROIE and CORD chooses the total among the amounts printed on a receipt. No data leaves the server. It cannot invent a value, its confidence is calibrated, and it auto-accepts only at ≥ 0.9. See [MODEL_CARD.md](MODEL_CARD.md) |
 | Arithmetic and validation | **Never** | All financial checks use Python `Decimal` in the validation engine |
 | Cross-document verification | Never | Deterministic comparison rules |
 | Search embeddings | Optional | `EMBEDDING_PROVIDER=openai` uses OpenAI embeddings. The default `hashing` is a local, non-AI, lexical vector, and the API says so |
