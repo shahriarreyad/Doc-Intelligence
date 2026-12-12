@@ -117,6 +117,17 @@ python scripts/evaluate.py                                                 # wri
 Sources, licenses and revisions are listed in [docs/DATASET_SOURCES.md](docs/DATASET_SOURCES.md). Results are in [docs/EVALUATION_REPORT.md](docs/EVALUATION_REPORT.md), with raw numbers in `reports/evaluation_results.json`. Synthetic and public results are reported separately. The pipeline never reads ground truth; only the scorer does, after extraction.
 
 <!-- EVAL-SUMMARY:START -->
+Latest run (rule-based extractor, **no LLM**, Tesseract 5.4, 12-thread Windows laptop; full details in the report):
+
+| Set | Result |
+|---|---|
+| Synthetic, 730 docs in 8 formats | 0 processing failures. Core-field document accuracy: digital PDF / XLSX / XLS / CSV 100%, PNG 91.7%, scanned PDF 87.5%, JPG 76.7%. Line-item F1 98.9% |
+| Problematic docs | 18/18 expected findings detected; 0 false alarms on 120 clean invoices; 3/3 tampered ledger totals caught |
+| SROIE (100 real receipts) | Total 49%, date 75%, supplier 36% exact; OCR CER 0.32 |
+| CORD (100 real receipts) | Total 41%, subtotal 55%; line items 0% (receipt layouts not handled by the rules) |
+| 1,000-page PDF via API | Completed in 11.9 s, peak RSS 411 MB, extraction correct |
+
+The public-dataset numbers show the limits of the rule-based baseline on real receipts; that is what the LLM provider is for.
 <!-- EVAL-SUMMARY:END -->
 
 ## Configuration

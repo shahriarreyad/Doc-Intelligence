@@ -111,7 +111,7 @@ class Settings(BaseSettings):
 
     # --- validation --------------------------------------------------------
     money_tolerance: str = "0.02"
-    money_relative_tolerance: str = "0.001"
+    money_relative_tolerance: str = "0"  # absolute tolerance only by default; financial gaps must not hide in a percentage
     near_duplicate_threshold: float = 92.0
 
     @field_validator("database_url")

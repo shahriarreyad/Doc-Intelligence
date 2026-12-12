@@ -212,3 +212,13 @@ def test_summary_fields_anchor_to_total_not_annex_rows():
             "Annex\nTX-0001 Courier delivery ref 12345 77.10\nTX-0002 Courier delivery ref 22345 12.40\n")
     inv = InvoiceExtractor().extract(_doc(text)).invoices[0]
     assert str(inv.shipping) == "5.00" and str(inv.total) == "105.00"
+
+
+def test_item_description_word_is_not_shipping_and_qty_price_not_merged():
+    text = ("ACME SYNTHETIC LTD\nInvoice No: INV-2\nDescription Qty Price Total\n"
+            "Catering - lunch for 20 1 196.97 196.97\nCourier delivery 20 23.82 476.40\n"
+            "Subtotal 673.37\nTotal 673.37\n")
+    inv = InvoiceExtractor().extract(_doc(text)).invoices[0]
+    assert inv.shipping is None
+    first = inv.line_items[0]
+    assert str(first.quantity) == "1" and str(first.unit_price) == "196.97"

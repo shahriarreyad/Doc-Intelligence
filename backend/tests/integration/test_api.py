@@ -140,6 +140,7 @@ def test_scenario5_duplicate_detection(client, admin_headers):
     assert {"DUPLICATE_FILE", "DUPLICATE_INVOICE"} <= rules
     assert any(c["relationship_type"] == "duplicate" for c in res["comparisons"])
     assert res["document"]["status"] == "NEEDS_REVIEW"
+    assert res["invoices"][0]["validation_status"] == "NEEDS_REVIEW"  # cross-document finding escalates the record
 
 
 def test_content_duplicate_with_different_layout(client, admin_headers):

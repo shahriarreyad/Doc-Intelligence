@@ -252,6 +252,14 @@ def latency_summary(values: list[float]) -> dict[str, Any]:
     return {"n": len(v), "mean_s": rnd(statistics.fmean(v), 3), "p50_s": rnd(pct(0.5), 3), "p95_s": rnd(pct(0.95), 3), "max_s": rnd(v[-1], 3)}
 
 
+def _rel(path: Path) -> str:
+    """Repository-relative path, so reports never contain local user directories."""
+    try:
+        return str(Path(path).resolve().relative_to(ROOT)).replace("\\", "/")
+    except ValueError:
+        return Path(path).name
+
+
 def log(msg: str) -> None:
     print(f"[{datetime.now().strftime('%H:%M:%S')}] {msg}", flush=True)
 
@@ -771,8 +779,10 @@ def write_markdown(results: dict[str, Any]) -> str:
     pub = results.get("public")
     if pub:
         L += ["## 3. Public datasets (real scanned receipts / invoices)", "",
-              "Samples from the test splits prepared by `scripts/download_datasets.py` (CC-BY-4.0). These are real-world style documents "
-              "the rules were **not** tuned on, so they show the realistic performance of the non-LLM baseline.", ""]
+              "Samples from the test splits prepared by `scripts/download_datasets.py` (CC-BY-4.0). These are real scanned receipts and "
+              "invoices with layouts unlike the synthetic corpus, so they are the realistic reference for the non-LLM baseline. "
+              "A few generic rules (legal-suffix letterhead, prose totals, address lines) were added after inspecting a handful of these "
+              "samples, so the figures are slightly optimistic (see docs/AI_DISCLOSURE.md).", ""]
         for ds, r in pub.items():
             if r.get("status") == "not_available":
                 L += [f"### {ds.upper()}", "", f"Not evaluated: {r['note']}", ""]
@@ -782,7 +792,10 @@ def write_markdown(results: dict[str, Any]) -> str:
                 L.append(f"OCR CER mean {r['ocr_cer_mean']:.3f} (median {r['ocr_cer_median']:.3f}), WER mean {r['ocr_wer_mean']:.3f} "
                          f"(median {r['ocr_wer_median']:.3f}) against the dataset's line transcriptions (reading order differences inflate WER).")
             wb = r["ocr_word_bag"]
-            L.append(f"OCR word-bag precision {pct(wb['precision'])}, recall {pct(wb['recall'])}, F1 {pct(wb['f1'])} (order-independent).")
+            if wb["precision"] is None:
+                L.append("OCR quality not measured: this dataset's labels contain no full-text transcription.")
+            else:
+                L.append(f"OCR word-bag precision {pct(wb['precision'])}, recall {pct(wb['recall'])}, F1 {pct(wb['f1'])} (order-independent).")
             if r.get("fields"):
                 L += ["", "| Field | Accuracy | Precision | Recall | F1 |", "|---|---|---|---|---|"]
                 for fname, s in r["fields"].items():
@@ -809,7 +822,9 @@ def write_markdown(results: dict[str, Any]) -> str:
                   f"- Peak process RSS {lg['peak_rss_mb']} MB (increase {lg['rss_increase_mb']} MB); job peak memory {lg['job_peak_memory_mb']} MB",
                   f"- Job attempts {lg['job_attempts']}; extraction method {ex['method']}; invoice number correct: {ex['invoice_number_correct']}; "
                   f"total correct: {ex['total_correct']}; validation {ex['validation_status']}",
-                  f"- {lg['note']}", ""]
+                  f"- {lg['note']}",
+                  "- Scanned pages are OCR-bound: at the scanned-PDF rate measured above (about 40-45 pages/min on one worker process), "
+                  "a 1,000-page scan would take roughly 25 minutes. That is an extrapolation, not a measured run.", ""]
         else:
             L += [f"The large-document test did **not** complete: status {lg.get('status')}, error: {lg.get('error')}", ""]
     L += ["## Limitations", "",
@@ -829,13 +844,22 @@ def main() -> None:
     ap.add_argument("--skip-large", action="store_true")
     ap.add_argument("--only", choices=["synthetic", "issues", "public", "large"], action="append")
     ap.add_argument("--out", type=Path, default=REPORTS)
+    ap.add_argument("--render-only", action="store_true", help="rebuild the markdown from an existing evaluation_results.json")
     args = ap.parse_args()
+    if args.render_only:
+        results = json.loads((args.out / "evaluation_results.json").read_text(encoding="utf-8"))
+        md = write_markdown(results)
+        (args.out / "evaluation_report.md").write_text(md, encoding="utf-8")
+        if args.out == REPORTS:
+            (ROOT / "docs" / "EVALUATION_REPORT.md").write_text(md, encoding="utf-8")
+        log("re-rendered evaluation_report.md")
+        return
     only = set(args.only or ["synthetic", "issues", "public", "large"])
     if args.skip_large:
         only.discard("large")
 
     t0 = time.perf_counter()
-    results: dict[str, Any] = {"environment": environment_info(), "parameters": vars(args) | {"out": str(args.out), "only": sorted(only)}}
+    results: dict[str, Any] = {"environment": environment_info(), "parameters": vars(args) | {"out": _rel(args.out), "only": sorted(only)}}
     runs: dict[str, RunResult] = {}
     try:
         if "synthetic" in only or "issues" in only:

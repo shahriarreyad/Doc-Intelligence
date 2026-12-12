@@ -111,6 +111,12 @@ def _add_issue(session: Session, inv: Invoice, rule: str, status: str, severity:
     session.add(ValidationError(invoice_id=inv.id, document_id=inv.document_id, rule_id=rule, severity=severity,
                                 status=status, field="document", expected=expected, actual=actual,
                                 difference=difference, evidence=evidence, explanation=explanation))
+    # a cross-document finding can only make the record's status worse, never better
+    if _SEVERITY_ORDER.get(status, 0) > _SEVERITY_ORDER.get(inv.validation_status or "PASS", 0):
+        inv.validation_status = status
+
+
+_SEVERITY_ORDER = {"PASS": 0, "NOT_COMPARABLE": 0, "WARNING": 1, "NEEDS_REVIEW": 2, "FAIL": 3}
 
 
 def detect_file_duplicate(session: Session, doc: Document) -> Document | None:

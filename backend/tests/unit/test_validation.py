@@ -100,3 +100,15 @@ def test_ungrounded_values_force_review_until_human_verified():
     assert r.status == "NEEDS_REVIEW" and "UNGROUNDED_VALUE" in rules(r)
     r2 = ValidationEngine().validate(view(ungrounded_fields=["total"], human_verified_fields=["total"]), today=date(2025, 1, 1))
     assert "UNGROUNDED_VALUE" not in rules(r2)
+
+
+def test_default_tolerance_does_not_hide_ten_unit_gap_on_large_total():
+    """A 10.00 difference on ~13k (0.077%) is a real discrepancy, not rounding."""
+    from decimal import Decimal
+
+    from app.validation.engine import InvoiceView, ValidationEngine
+
+    inv = InvoiceView(invoice_number="X", invoice_date=None, supplier_name="S", currency="EUR",
+                      subtotal=Decimal("10807.50"), tax=Decimal("2161.50"), total=Decimal("12979.00"))
+    rules = {i.rule_id for i in ValidationEngine().validate(inv).issues}
+    assert "TOTAL_MISMATCH" in rules

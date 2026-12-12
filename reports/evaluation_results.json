@@ -1,0 +1,2209 @@
+{
+  "environment": {
+    "timestamp": "2026-12-12T06:51:59+00:00",
+    "hardware": {
+      "platform": "Windows-11-10.0.26300-SP0",
+      "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+      "cpu_count": 12,
+      "ram_gb": 15.7,
+      "python": "3.12.10"
+    },
+    "config": {
+      "llm_provider": "heuristic",
+      "llm_model": null,
+      "is_real_llm": false,
+      "extraction_version": "1.3.0",
+      "prompt_version": "invoice-extract-v1.3",
+      "ocr_primary": "tesseract",
+      "tesseract_version": "5.4.0.20240606",
+      "paddle_available": false,
+      "ocr_dpi": 200,
+      "money_tolerance": "0.02",
+      "embedding_provider": "hashing"
+    }
+  },
+  "parameters": {
+    "limit": 0,
+    "public_limit": 100,
+    "large_pages": 1000,
+    "skip_large": false,
+    "only": [
+      "issues",
+      "large",
+      "public",
+      "synthetic"
+    ],
+    "out": "reports"
+  },
+  "synthetic": {
+    "per_kind": {
+      "digital_pdf": {
+        "documents": 120,
+        "processed": 120,
+        "failed": 0,
+        "failures": [],
+        "document_core_accuracy": 1.0,
+        "fields": {
+          "invoice_number": {
+            "n": 120,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 120,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "invoice_date": {
+            "n": 120,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 120,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "supplier_name": {
+            "n": 120,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 120,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "customer_name": {
+            "n": 120,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 120,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "currency": {
+            "n": 120,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 120,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "subtotal": {
+            "n": 120,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 120,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "discount": {
+            "n": 120,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 33,
+            "fp": 0,
+            "fn": 0,
+            "tn": 87,
+            "hallucinated": 0
+          },
+          "shipping": {
+            "n": 120,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 41,
+            "fp": 0,
+            "fn": 0,
+            "tn": 79,
+            "hallucinated": 0
+          },
+          "tax_rate": {
+            "n": 120,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 120,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "tax": {
+            "n": 120,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 120,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "total": {
+            "n": 120,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 120,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          }
+        },
+        "line_items": {
+          "matched": 493,
+          "predicted": 493,
+          "truth": 493,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "count_exact_rate": 1.0
+        },
+        "validation_status": {
+          "PASS": 105,
+          "NEEDS_REVIEW": 15
+        },
+        "extraction_methods": {
+          "heuristic-rules": 120
+        },
+        "latency": {
+          "n": 120,
+          "mean_s": 0.02,
+          "p50_s": 0.019,
+          "p95_s": 0.023,
+          "max_s": 0.096
+        },
+        "pages": 120,
+        "pages_per_minute": 2999.3,
+        "mean_ocr_confidence": null
+      },
+      "scanned_pdf": {
+        "documents": 120,
+        "processed": 120,
+        "failed": 0,
+        "failures": [],
+        "document_core_accuracy": 0.875,
+        "fields": {
+          "invoice_number": {
+            "n": 120,
+            "accuracy": 0.925,
+            "precision": 0.9487,
+            "recall": 0.925,
+            "f1": 0.9367,
+            "tp": 111,
+            "fp": 6,
+            "fn": 9,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "invoice_date": {
+            "n": 120,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 120,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "supplier_name": {
+            "n": 120,
+            "accuracy": 0.95,
+            "precision": 0.95,
+            "recall": 0.95,
+            "f1": 0.95,
+            "tp": 114,
+            "fp": 6,
+            "fn": 6,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "customer_name": {
+            "n": 120,
+            "accuracy": 0.9583,
+            "precision": 0.9664,
+            "recall": 0.9583,
+            "f1": 0.9623,
+            "tp": 115,
+            "fp": 4,
+            "fn": 5,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "currency": {
+            "n": 120,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 120,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "subtotal": {
+            "n": 120,
+            "accuracy": 0.975,
+            "precision": 0.975,
+            "recall": 0.975,
+            "f1": 0.975,
+            "tp": 117,
+            "fp": 3,
+            "fn": 3,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "discount": {
+            "n": 120,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 33,
+            "fp": 0,
+            "fn": 0,
+            "tn": 87,
+            "hallucinated": 0
+          },
+          "shipping": {
+            "n": 120,
+            "accuracy": 0.9833,
+            "precision": 0.9512,
+            "recall": 0.9512,
+            "f1": 0.9512,
+            "tp": 39,
+            "fp": 2,
+            "fn": 2,
+            "tn": 79,
+            "hallucinated": 0
+          },
+          "tax_rate": {
+            "n": 120,
+            "accuracy": 0.9917,
+            "precision": 1.0,
+            "recall": 0.9917,
+            "f1": 0.9958,
+            "tp": 119,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "tax": {
+            "n": 120,
+            "accuracy": 0.9833,
+            "precision": 0.9916,
+            "recall": 0.9833,
+            "f1": 0.9874,
+            "tp": 118,
+            "fp": 1,
+            "fn": 2,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "total": {
+            "n": 120,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 120,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          }
+        },
+        "line_items": {
+          "matched": 451,
+          "predicted": 453,
+          "truth": 493,
+          "precision": 0.9956,
+          "recall": 0.9148,
+          "f1": 0.9535,
+          "count_exact_rate": 0.825
+        },
+        "validation_status": {
+          "NEEDS_REVIEW": 9,
+          "PASS": 86,
+          "FAIL": 25
+        },
+        "extraction_methods": {
+          "heuristic-rules": 120
+        },
+        "latency": {
+          "n": 120,
+          "mean_s": 1.347,
+          "p50_s": 1.526,
+          "p95_s": 1.769,
+          "max_s": 1.864
+        },
+        "pages": 120,
+        "pages_per_minute": 44.6,
+        "mean_ocr_confidence": 90.86
+      },
+      "jpg": {
+        "documents": 120,
+        "processed": 120,
+        "failed": 0,
+        "failures": [],
+        "document_core_accuracy": 0.7667,
+        "fields": {
+          "invoice_number": {
+            "n": 120,
+            "accuracy": 0.8167,
+            "precision": 0.8673,
+            "recall": 0.8167,
+            "f1": 0.8412,
+            "tp": 98,
+            "fp": 15,
+            "fn": 22,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "invoice_date": {
+            "n": 120,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 120,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "supplier_name": {
+            "n": 120,
+            "accuracy": 0.9583,
+            "precision": 0.9583,
+            "recall": 0.9583,
+            "f1": 0.9583,
+            "tp": 115,
+            "fp": 5,
+            "fn": 5,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "customer_name": {
+            "n": 120,
+            "accuracy": 0.95,
+            "precision": 0.9661,
+            "recall": 0.95,
+            "f1": 0.958,
+            "tp": 114,
+            "fp": 4,
+            "fn": 6,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "currency": {
+            "n": 120,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 120,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "subtotal": {
+            "n": 120,
+            "accuracy": 0.975,
+            "precision": 0.9915,
+            "recall": 0.975,
+            "f1": 0.9832,
+            "tp": 117,
+            "fp": 1,
+            "fn": 3,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "discount": {
+            "n": 120,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 33,
+            "fp": 0,
+            "fn": 0,
+            "tn": 87,
+            "hallucinated": 0
+          },
+          "shipping": {
+            "n": 120,
+            "accuracy": 0.9917,
+            "precision": 0.9756,
+            "recall": 0.9756,
+            "f1": 0.9756,
+            "tp": 40,
+            "fp": 1,
+            "fn": 1,
+            "tn": 79,
+            "hallucinated": 0
+          },
+          "tax_rate": {
+            "n": 120,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 120,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "tax": {
+            "n": 120,
+            "accuracy": 0.9917,
+            "precision": 0.9917,
+            "recall": 0.9917,
+            "f1": 0.9917,
+            "tp": 119,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "total": {
+            "n": 120,
+            "accuracy": 0.9833,
+            "precision": 1.0,
+            "recall": 0.9833,
+            "f1": 0.9916,
+            "tp": 118,
+            "fp": 0,
+            "fn": 2,
+            "tn": 0,
+            "hallucinated": 0
+          }
+        },
+        "line_items": {
+          "matched": 480,
+          "predicted": 485,
+          "truth": 493,
+          "precision": 0.9897,
+          "recall": 0.9736,
+          "f1": 0.9816,
+          "count_exact_rate": 0.9417
+        },
+        "validation_status": {
+          "PASS": 77,
+          "FAIL": 20,
+          "NEEDS_REVIEW": 23
+        },
+        "extraction_methods": {
+          "heuristic-rules": 120
+        },
+        "latency": {
+          "n": 120,
+          "mean_s": 1.509,
+          "p50_s": 1.499,
+          "p95_s": 1.653,
+          "max_s": 1.757
+        },
+        "pages": 120,
+        "pages_per_minute": 39.8,
+        "mean_ocr_confidence": 92.23
+      },
+      "png": {
+        "documents": 120,
+        "processed": 120,
+        "failed": 0,
+        "failures": [],
+        "document_core_accuracy": 0.9167,
+        "fields": {
+          "invoice_number": {
+            "n": 120,
+            "accuracy": 0.9333,
+            "precision": 0.9412,
+            "recall": 0.9333,
+            "f1": 0.9372,
+            "tp": 112,
+            "fp": 7,
+            "fn": 8,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "invoice_date": {
+            "n": 120,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 120,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "supplier_name": {
+            "n": 120,
+            "accuracy": 0.9833,
+            "precision": 0.9833,
+            "recall": 0.9833,
+            "f1": 0.9833,
+            "tp": 118,
+            "fp": 2,
+            "fn": 2,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "customer_name": {
+            "n": 120,
+            "accuracy": 0.9417,
+            "precision": 0.9417,
+            "recall": 0.9417,
+            "f1": 0.9417,
+            "tp": 113,
+            "fp": 7,
+            "fn": 7,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "currency": {
+            "n": 120,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 120,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "subtotal": {
+            "n": 120,
+            "accuracy": 0.9917,
+            "precision": 0.9917,
+            "recall": 0.9917,
+            "f1": 0.9917,
+            "tp": 119,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "discount": {
+            "n": 120,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 33,
+            "fp": 0,
+            "fn": 0,
+            "tn": 87,
+            "hallucinated": 0
+          },
+          "shipping": {
+            "n": 120,
+            "accuracy": 0.9833,
+            "precision": 0.9512,
+            "recall": 0.9512,
+            "f1": 0.9512,
+            "tp": 39,
+            "fp": 2,
+            "fn": 2,
+            "tn": 79,
+            "hallucinated": 0
+          },
+          "tax_rate": {
+            "n": 120,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 120,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "tax": {
+            "n": 120,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 120,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "total": {
+            "n": 120,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 120,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          }
+        },
+        "line_items": {
+          "matched": 490,
+          "predicted": 493,
+          "truth": 493,
+          "precision": 0.9939,
+          "recall": 0.9939,
+          "f1": 0.9939,
+          "count_exact_rate": 1.0
+        },
+        "validation_status": {
+          "PASS": 91,
+          "NEEDS_REVIEW": 23,
+          "FAIL": 6
+        },
+        "extraction_methods": {
+          "heuristic-rules": 120
+        },
+        "latency": {
+          "n": 120,
+          "mean_s": 1.428,
+          "p50_s": 1.425,
+          "p95_s": 1.501,
+          "max_s": 1.728
+        },
+        "pages": 120,
+        "pages_per_minute": 42.0,
+        "mean_ocr_confidence": 93.42
+      },
+      "xlsx": {
+        "documents": 60,
+        "processed": 60,
+        "failed": 0,
+        "failures": [],
+        "document_core_accuracy": 1.0,
+        "fields": {
+          "invoice_number": {
+            "n": 60,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 60,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "invoice_date": {
+            "n": 60,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 60,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "supplier_name": {
+            "n": 60,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 60,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "customer_name": {
+            "n": 60,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 60,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "currency": {
+            "n": 60,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 60,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "subtotal": {
+            "n": 60,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 60,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "discount": {
+            "n": 60,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "tn": 48,
+            "hallucinated": 0
+          },
+          "shipping": {
+            "n": 60,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0,
+            "tn": 40,
+            "hallucinated": 0
+          },
+          "tax_rate": {
+            "n": 60,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 60,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "tax": {
+            "n": 60,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 60,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "total": {
+            "n": 60,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 60,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          }
+        },
+        "line_items": {
+          "matched": 245,
+          "predicted": 245,
+          "truth": 245,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "count_exact_rate": 1.0
+        },
+        "validation_status": {
+          "PASS": 60
+        },
+        "extraction_methods": {
+          "spreadsheet-rules": 60
+        },
+        "latency": {
+          "n": 60,
+          "mean_s": 0.01,
+          "p50_s": 0.006,
+          "p95_s": 0.007,
+          "max_s": 0.186
+        },
+        "pages": 120,
+        "pages_per_minute": 12106.5,
+        "mean_ocr_confidence": null
+      },
+      "xlsx_multisheet": {
+        "documents": 60,
+        "processed": 60,
+        "failed": 0,
+        "failures": [],
+        "document_core_accuracy": 1.0,
+        "fields": {
+          "invoice_number": {
+            "n": 60,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 60,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "invoice_date": {
+            "n": 60,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 60,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "supplier_name": {
+            "n": 60,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 60,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "customer_name": {
+            "n": 60,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 60,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "currency": {
+            "n": 60,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 60,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "subtotal": {
+            "n": 60,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 60,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "discount": {
+            "n": 60,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 21,
+            "fp": 0,
+            "fn": 0,
+            "tn": 39,
+            "hallucinated": 0
+          },
+          "shipping": {
+            "n": 60,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 21,
+            "fp": 0,
+            "fn": 0,
+            "tn": 39,
+            "hallucinated": 0
+          },
+          "tax_rate": {
+            "n": 60,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 60,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "tax": {
+            "n": 60,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 60,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "total": {
+            "n": 60,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 60,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          }
+        },
+        "line_items": {
+          "matched": 248,
+          "predicted": 248,
+          "truth": 248,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "count_exact_rate": 1.0
+        },
+        "validation_status": {
+          "PASS": 60
+        },
+        "extraction_methods": {
+          "spreadsheet-rules": 60
+        },
+        "latency": {
+          "n": 60,
+          "mean_s": 0.007,
+          "p50_s": 0.007,
+          "p95_s": 0.008,
+          "max_s": 0.008
+        },
+        "pages": 180,
+        "pages_per_minute": 26793.0,
+        "mean_ocr_confidence": null
+      },
+      "xls": {
+        "documents": 10,
+        "processed": 10,
+        "failed": 0,
+        "failures": [],
+        "document_core_accuracy": 1.0,
+        "fields": {
+          "invoice_number": {
+            "n": 10,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "invoice_date": {
+            "n": 10,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "supplier_name": {
+            "n": 10,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "customer_name": {
+            "n": 10,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "currency": {
+            "n": 10,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "subtotal": {
+            "n": 10,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "discount": {
+            "n": 10,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "tn": 4,
+            "hallucinated": 0
+          },
+          "shipping": {
+            "n": 10,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "tn": 5,
+            "hallucinated": 0
+          },
+          "tax_rate": {
+            "n": 10,
+            "accuracy": 0.0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "tp": 0,
+            "fp": 0,
+            "fn": 10,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "tax": {
+            "n": 10,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "total": {
+            "n": 10,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          }
+        },
+        "line_items": {
+          "matched": 44,
+          "predicted": 44,
+          "truth": 44,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "count_exact_rate": 1.0
+        },
+        "validation_status": {
+          "PASS": 10
+        },
+        "extraction_methods": {
+          "spreadsheet-rules": 10
+        },
+        "latency": {
+          "n": 10,
+          "mean_s": 0.002,
+          "p50_s": 0.001,
+          "p95_s": 0.013,
+          "max_s": 0.013
+        },
+        "pages": 10,
+        "pages_per_minute": 27104.1,
+        "mean_ocr_confidence": null
+      },
+      "csv": {
+        "documents": 120,
+        "processed": 120,
+        "failed": 0,
+        "failures": [],
+        "document_core_accuracy": 1.0,
+        "fields": {
+          "invoice_number": {
+            "n": 120,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 120,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "invoice_date": {
+            "n": 120,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 120,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "supplier_name": {
+            "n": 120,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 120,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "customer_name": {
+            "n": 120,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 120,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "currency": {
+            "n": 120,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 120,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "subtotal": {
+            "n": 120,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 120,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "discount": {
+            "n": 120,
+            "accuracy": 0.725,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "tp": 0,
+            "fp": 0,
+            "fn": 33,
+            "tn": 87,
+            "hallucinated": 0
+          },
+          "shipping": {
+            "n": 120,
+            "accuracy": 0.6583,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "tp": 0,
+            "fp": 0,
+            "fn": 41,
+            "tn": 79,
+            "hallucinated": 0
+          },
+          "tax_rate": {
+            "n": 120,
+            "accuracy": 0.0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "tp": 0,
+            "fp": 0,
+            "fn": 120,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "tax": {
+            "n": 120,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 120,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          },
+          "total": {
+            "n": 120,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 120,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "hallucinated": 0
+          }
+        },
+        "line_items": {
+          "matched": 493,
+          "predicted": 493,
+          "truth": 493,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "count_exact_rate": 1.0
+        },
+        "validation_status": {
+          "FAIL": 65,
+          "PASS": 55
+        },
+        "extraction_methods": {
+          "spreadsheet-rules": 120
+        },
+        "latency": {
+          "n": 120,
+          "mean_s": 0.001,
+          "p50_s": 0.001,
+          "p95_s": 0.001,
+          "max_s": 0.002
+        },
+        "pages": 120,
+        "pages_per_minute": 75494.2,
+        "mean_ocr_confidence": null
+      }
+    },
+    "overall": {
+      "documents": 730,
+      "failed": 0,
+      "document_core_accuracy": 0.9274,
+      "fields": {
+        "invoice_number": {
+          "n": 730,
+          "accuracy": 0.9466,
+          "precision": 0.9611,
+          "recall": 0.9466,
+          "f1": 0.9538,
+          "tp": 691,
+          "fp": 28,
+          "fn": 39,
+          "tn": 0,
+          "hallucinated": 0
+        },
+        "invoice_date": {
+          "n": 730,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 730,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "hallucinated": 0
+        },
+        "supplier_name": {
+          "n": 730,
+          "accuracy": 0.9822,
+          "precision": 0.9822,
+          "recall": 0.9822,
+          "f1": 0.9822,
+          "tp": 717,
+          "fp": 13,
+          "fn": 13,
+          "tn": 0,
+          "hallucinated": 0
+        },
+        "customer_name": {
+          "n": 730,
+          "accuracy": 0.9753,
+          "precision": 0.9794,
+          "recall": 0.9753,
+          "f1": 0.9774,
+          "tp": 712,
+          "fp": 15,
+          "fn": 18,
+          "tn": 0,
+          "hallucinated": 0
+        },
+        "currency": {
+          "n": 730,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 730,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "hallucinated": 0
+        },
+        "subtotal": {
+          "n": 730,
+          "accuracy": 0.9904,
+          "precision": 0.9931,
+          "recall": 0.9904,
+          "f1": 0.9918,
+          "tp": 723,
+          "fp": 5,
+          "fn": 7,
+          "tn": 0,
+          "hallucinated": 0
+        },
+        "discount": {
+          "n": 730,
+          "accuracy": 0.9548,
+          "precision": 1.0,
+          "recall": 0.8382,
+          "f1": 0.912,
+          "tp": 171,
+          "fp": 0,
+          "fn": 33,
+          "tn": 526,
+          "hallucinated": 0
+        },
+        "shipping": {
+          "n": 730,
+          "accuracy": 0.937,
+          "precision": 0.9762,
+          "recall": 0.8167,
+          "f1": 0.8894,
+          "tp": 205,
+          "fp": 5,
+          "fn": 46,
+          "tn": 479,
+          "hallucinated": 0
+        },
+        "tax_rate": {
+          "n": 730,
+          "accuracy": 0.8205,
+          "precision": 1.0,
+          "recall": 0.8205,
+          "f1": 0.9014,
+          "tp": 599,
+          "fp": 0,
+          "fn": 131,
+          "tn": 0,
+          "hallucinated": 0
+        },
+        "tax": {
+          "n": 730,
+          "accuracy": 0.9959,
+          "precision": 0.9973,
+          "recall": 0.9959,
+          "f1": 0.9966,
+          "tp": 727,
+          "fp": 2,
+          "fn": 3,
+          "tn": 0,
+          "hallucinated": 0
+        },
+        "total": {
+          "n": 730,
+          "accuracy": 0.9973,
+          "precision": 1.0,
+          "recall": 0.9973,
+          "f1": 0.9986,
+          "tp": 728,
+          "fp": 0,
+          "fn": 2,
+          "tn": 0,
+          "hallucinated": 0
+        }
+      },
+      "line_items": {
+        "precision": 0.9966,
+        "recall": 0.9807,
+        "f1": 0.9886
+      }
+    }
+  },
+  "synthetic_issues": {
+    "cases": [
+      {
+        "path": "data/synthetic/problematic/syn-0001-exact-duplicate.pdf",
+        "expected": [
+          "DUPLICATE_FILE",
+          "DUPLICATE_INVOICE"
+        ],
+        "detected_rules": [],
+        "validation_status": "PASS",
+        "error": null,
+        "per_document_detected": true,
+        "comparison_with_original": {
+          "status": "MATCH",
+          "relationship": "duplicate",
+          "mismatched": [],
+          "anchored": true,
+          "comparison_type": "pdf_pdf"
+        },
+        "cross_document_detected": true
+      },
+      {
+        "path": "data/synthetic/problematic/syn-0002-relayout-duplicate.pdf",
+        "expected": [
+          "DUPLICATE_INVOICE"
+        ],
+        "detected_rules": [],
+        "validation_status": "PASS",
+        "error": null,
+        "per_document_detected": true,
+        "comparison_with_original": {
+          "status": "MATCH",
+          "relationship": "duplicate",
+          "mismatched": [],
+          "anchored": true,
+          "comparison_type": "pdf_pdf"
+        },
+        "cross_document_detected": true
+      },
+      {
+        "path": "data/synthetic/problematic/syn-0003-modified-total.pdf",
+        "expected": [
+          "TOTAL_MISMATCH",
+          "CONFLICTING_INVOICE"
+        ],
+        "detected_rules": [
+          "TOTAL_MISMATCH"
+        ],
+        "validation_status": "FAIL",
+        "error": null,
+        "per_document_detected": true,
+        "comparison_with_original": {
+          "status": "MISMATCH",
+          "relationship": "conflict",
+          "mismatched": [
+            "total"
+          ],
+          "anchored": true,
+          "comparison_type": "pdf_pdf"
+        },
+        "cross_document_detected": true
+      },
+      {
+        "path": "data/synthetic/problematic/syn-0004-incorrect-tax.pdf",
+        "expected": [
+          "TAX_MISMATCH",
+          "TOTAL_MISMATCH"
+        ],
+        "detected_rules": [
+          "TAX_MISMATCH",
+          "TOTAL_MISMATCH"
+        ],
+        "validation_status": "FAIL",
+        "error": null,
+        "per_document_detected": true
+      },
+      {
+        "path": "data/synthetic/problematic/syn-0005-missing-number.pdf",
+        "expected": [
+          "MISSING_INVOICE_NUMBER"
+        ],
+        "detected_rules": [
+          "MISSING_INVOICE_NUMBER"
+        ],
+        "validation_status": "NEEDS_REVIEW",
+        "error": null,
+        "per_document_detected": true
+      },
+      {
+        "path": "data/synthetic/problematic/syn-0006-missing-date.pdf",
+        "expected": [
+          "MISSING_INVOICE_DATE"
+        ],
+        "detected_rules": [
+          "MISSING_INVOICE_DATE"
+        ],
+        "validation_status": "NEEDS_REVIEW",
+        "error": null,
+        "per_document_detected": true
+      },
+      {
+        "path": "data/synthetic/problematic/syn-0007-missing-supplier.pdf",
+        "expected": [
+          "MISSING_SUPPLIER_NAME"
+        ],
+        "detected_rules": [
+          "MISSING_SUPPLIER_NAME"
+        ],
+        "validation_status": "NEEDS_REVIEW",
+        "error": null,
+        "per_document_detected": true
+      },
+      {
+        "path": "data/synthetic/problematic/syn-0008-bad-line-amount.pdf",
+        "expected": [
+          "LINE_AMOUNT_MISMATCH",
+          "SUBTOTAL_MISMATCH"
+        ],
+        "detected_rules": [
+          "LINE_AMOUNT_MISMATCH",
+          "SUBTOTAL_MISMATCH"
+        ],
+        "validation_status": "FAIL",
+        "error": null,
+        "per_document_detected": true
+      },
+      {
+        "path": "data/synthetic/problematic/not-an-invoice-memo.pdf",
+        "expected": [
+          "MISSING_TOTAL",
+          "MISSING_INVOICE_NUMBER"
+        ],
+        "detected_rules": [
+          "LOW_CONFIDENCE",
+          "MISSING_INVOICE_DATE",
+          "MISSING_INVOICE_NUMBER",
+          "MISSING_TOTAL"
+        ],
+        "validation_status": "NEEDS_REVIEW",
+        "error": null,
+        "per_document_detected": true
+      },
+      {
+        "path": "data/synthetic/problematic/corrupted-truncated.pdf",
+        "expected": [
+          "PROCESSING_FAILED"
+        ],
+        "detected_rules": [
+          "PROCESSING_FAILED"
+        ],
+        "validation_status": null,
+        "error": "ProcessingError: Corrupted or unreadable PDF: Failed to open stream",
+        "per_document_detected": true
+      },
+      {
+        "path": "data/synthetic/problematic/corrupted-random-bytes.pdf",
+        "expected": [
+          "PROCESSING_FAILED"
+        ],
+        "detected_rules": [
+          "PROCESSING_FAILED"
+        ],
+        "validation_status": null,
+        "error": "ProcessingError: Corrupted or unreadable PDF: Failed to open stream",
+        "per_document_detected": true
+      },
+      {
+        "path": "data/synthetic/problematic/corrupted-truncated.png",
+        "expected": [
+          "PROCESSING_FAILED"
+        ],
+        "detected_rules": [
+          "PROCESSING_FAILED"
+        ],
+        "validation_status": null,
+        "error": "ProcessingError: Corrupted or unreadable image: Truncated File Read",
+        "per_document_detected": true
+      },
+      {
+        "path": "data/synthetic/problematic/syn-0012-excel-wrong-total.xlsx",
+        "expected": [
+          "RECONCILIATION_MISMATCH"
+        ],
+        "detected_rules": [
+          "TOTAL_MISMATCH"
+        ],
+        "validation_status": "FAIL",
+        "error": null,
+        "per_document_detected": true,
+        "comparison_with_original": {
+          "status": "MISMATCH",
+          "relationship": "discrepancy",
+          "mismatched": [
+            "total"
+          ],
+          "anchored": true,
+          "comparison_type": "pdf_excel"
+        },
+        "cross_document_detected": true
+      }
+    ],
+    "per_rule": {
+      "CONFLICTING_INVOICE": {
+        "tp": 1,
+        "fn": 0,
+        "fp_on_clean": 0,
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "DUPLICATE_FILE": {
+        "tp": 1,
+        "fn": 0,
+        "fp_on_clean": 0,
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "DUPLICATE_INVOICE": {
+        "tp": 2,
+        "fn": 0,
+        "fp_on_clean": 0,
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "LINE_AMOUNT_MISMATCH": {
+        "tp": 1,
+        "fn": 0,
+        "fp_on_clean": 0,
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "MISSING_INVOICE_DATE": {
+        "tp": 1,
+        "fn": 0,
+        "fp_on_clean": 0,
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "MISSING_INVOICE_NUMBER": {
+        "tp": 2,
+        "fn": 0,
+        "fp_on_clean": 0,
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "MISSING_SUPPLIER_NAME": {
+        "tp": 1,
+        "fn": 0,
+        "fp_on_clean": 0,
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "MISSING_TOTAL": {
+        "tp": 1,
+        "fn": 0,
+        "fp_on_clean": 0,
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "PROCESSING_FAILED": {
+        "tp": 3,
+        "fn": 0,
+        "fp_on_clean": 0,
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "RECONCILIATION_MISMATCH": {
+        "tp": 1,
+        "fn": 0,
+        "fp_on_clean": 0,
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "SUBTOTAL_MISMATCH": {
+        "tp": 1,
+        "fn": 0,
+        "fp_on_clean": 0,
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "TAX_MISMATCH": {
+        "tp": 1,
+        "fn": 0,
+        "fp_on_clean": 0,
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "TOTAL_MISMATCH": {
+        "tp": 2,
+        "fn": 0,
+        "fp_on_clean": 0,
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    "overall": {
+      "expected_findings": 18,
+      "detected": 18,
+      "recall": 1.0,
+      "false_alarms_on_clean": 0,
+      "clean_documents_checked": 120,
+      "clean_documents_flagged": 0,
+      "clean_flagged_examples": []
+    },
+    "ledger_reconciliation": {
+      "records": 120,
+      "compared": 120,
+      "unmatched_records": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 117,
+      "recall": 1.0,
+      "precision": 1.0,
+      "details": [
+        {
+          "invoice": "syn-0013",
+          "tampered": true,
+          "flagged": true,
+          "mismatched": [
+            "total"
+          ]
+        },
+        {
+          "invoice": "syn-0014",
+          "tampered": true,
+          "flagged": true,
+          "mismatched": [
+            "total"
+          ]
+        },
+        {
+          "invoice": "syn-0015",
+          "tampered": true,
+          "flagged": true,
+          "mismatched": [
+            "total"
+          ]
+        }
+      ]
+    },
+    "cross_format_consistency": {
+      "xlsx": {
+        "pairs": 120,
+        "reconciled": 120,
+        "rate": 1.0
+      },
+      "csv": {
+        "pairs": 120,
+        "reconciled": 120,
+        "rate": 1.0
+      }
+    },
+    "unrelated_pairs": {
+      "pairs": 120,
+      "false_matches": 0
+    }
+  },
+  "public": {
+    "sroie": {
+      "samples": 100,
+      "failed": 0,
+      "failures": [],
+      "latency": {
+        "n": 100,
+        "mean_s": 1.612,
+        "p50_s": 1.52,
+        "p95_s": 2.325,
+        "max_s": 3.13
+      },
+      "ocr_word_bag": {
+        "precision": 0.7559,
+        "recall": 0.7998,
+        "f1": 0.7772
+      },
+      "ocr_cer_mean": 0.319,
+      "ocr_cer_median": 0.2753,
+      "ocr_wer_mean": 0.6072,
+      "ocr_wer_median": 0.5568,
+      "fields": {
+        "supplier_name": {
+          "n": 100,
+          "accuracy": 0.36,
+          "precision": 0.36,
+          "recall": 0.36,
+          "f1": 0.36,
+          "tp": 36,
+          "fp": 64,
+          "fn": 64,
+          "tn": 0,
+          "hallucinated": 0
+        },
+        "invoice_date": {
+          "n": 100,
+          "accuracy": 0.75,
+          "precision": 0.9036,
+          "recall": 0.75,
+          "f1": 0.8197,
+          "tp": 75,
+          "fp": 8,
+          "fn": 25,
+          "tn": 0,
+          "hallucinated": 0
+        },
+        "total": {
+          "n": 100,
+          "accuracy": 0.49,
+          "precision": 0.5833,
+          "recall": 0.49,
+          "f1": 0.5326,
+          "tp": 49,
+          "fp": 35,
+          "fn": 51,
+          "tn": 0,
+          "hallucinated": 0
+        }
+      },
+      "supplier_fuzzy90_rate": 0.42,
+      "examples": [
+        {
+          "id": "sroie-test-00000",
+          "truth": {
+            "supplier_name": "OJC MARKETING SDN BHD",
+            "invoice_date": "15/01/2019",
+            "address": "NO 2 & 4, JALAN BAYU 4, BANDAR SERI ALAM, B1750 MASAI, JOHOR",
+            "total": "193.00"
+          },
+          "predicted": {
+            "supplier_name": "OJC MARKETING SDN BHD",
+            "invoice_date": null,
+            "total": "193.00",
+            "subtotal": null,
+            "tax": "193.00"
+          }
+        },
+        {
+          "id": "sroie-test-00001",
+          "truth": {
+            "supplier_name": "OJC MARKETING SDN BHD",
+            "invoice_date": "02/01/2019",
+            "address": "NO 2 & 4, JALAN BAYU 4, BANDAR SERI ALAM, 81750 MASAI, JOHOR",
+            "total": "170.00"
+          },
+          "predicted": {
+            "supplier_name": "Ojc MARKETING SDN BHD",
+            "invoice_date": "2019-01-02",
+            "total": "70.00",
+            "subtotal": null,
+            "tax": null
+          }
+        },
+        {
+          "id": "sroie-test-00002",
+          "truth": {
+            "supplier_name": "PERNIAGAAN ZHENG HUI",
+            "invoice_date": "09/02/2018",
+            "address": "NO.59 JALAN PERMAS 9/5 BANDAR BARU PERMAS JAYA 81750 JOHOR BAHRU",
+            "total": "436.20"
+          },
+          "predicted": {
+            "supplier_name": "GOGIANT ENGINEERING (Mf) SDN BHD \u2014 _",
+            "invoice_date": "2078-02-09",
+            "total": "436.20",
+            "subtotal": "411.50",
+            "tax": "24.69"
+          }
+        },
+        {
+          "id": "sroie-test-00003",
+          "truth": {
+            "supplier_name": "PETRON BKT LANJAN SB",
+            "invoice_date": "01/02/2018",
+            "address": "KM 458.4 BKT LANJAN UTARA, L/RAYA UTARA SELATAN,SG BULOH 47000 SUNGAI BUL",
+            "total": "4.90"
+          },
+          "predicted": {
+            "supplier_name": "PETRON BKT LANJAN SB F",
+            "invoice_date": "2018-02-01",
+            "total": "4.90",
+            "subtotal": null,
+            "tax": null
+          }
+        },
+        {
+          "id": "sroie-test-00004",
+          "truth": {
+            "supplier_name": "GERBANG ALAF RESTAURANTS SDN BHD",
+            "invoice_date": "18/01/2018",
+            "address": "LEVEL 6, BANGUNAN TH, DAMANSARA UPTOWN3 NO.3, JALAN SS21/39,47400 PETALING JAYA SELANGOR",
+            "total": "38.90"
+          },
+          "predicted": {
+            "supplier_name": "Gerbang Alaf Restaurants Sdn Bhd",
+            "invoice_date": "2018-01-18",
+            "total": "2.20",
+            "subtotal": null,
+            "tax": "2.20"
+          }
+        }
+      ]
+    },
+    "cord": {
+      "samples": 100,
+      "failed": 0,
+      "failures": [],
+      "latency": {
+        "n": 100,
+        "mean_s": 2.053,
+        "p50_s": 1.446,
+        "p95_s": 4.288,
+        "max_s": 22.289
+      },
+      "ocr_word_bag": {
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "fields": {
+        "total": {
+          "n": 100,
+          "accuracy": 0.41,
+          "precision": 0.5714,
+          "recall": 0.3789,
+          "f1": 0.4557,
+          "tp": 36,
+          "fp": 27,
+          "fn": 59,
+          "tn": 5,
+          "hallucinated": 0
+        },
+        "subtotal": {
+          "n": 100,
+          "accuracy": 0.55,
+          "precision": 0.6061,
+          "recall": 0.3077,
+          "f1": 0.4082,
+          "tp": 20,
+          "fp": 13,
+          "fn": 45,
+          "tn": 35,
+          "hallucinated": 0
+        },
+        "tax": {
+          "n": 100,
+          "accuracy": 0.62,
+          "precision": 0.5,
+          "recall": 0.1163,
+          "f1": 0.1887,
+          "tp": 5,
+          "fp": 5,
+          "fn": 38,
+          "tn": 57,
+          "hallucinated": 0
+        }
+      },
+      "line_item_amounts": {
+        "matched": 0,
+        "predicted": 0,
+        "truth": 251,
+        "precision": null,
+        "recall": 0.0
+      },
+      "examples": [
+        {
+          "id": "cord-test-00000",
+          "truth": {
+            "total": "60.000",
+            "subtotal": "60.000",
+            "tax": "5.455"
+          },
+          "predicted": {
+            "supplier_name": "901016 -TICKET CP",
+            "invoice_date": null,
+            "total": "60000",
+            "subtotal": "0.000",
+            "tax": "15.455"
+          }
+        },
+        {
+          "id": "cord-test-00001",
+          "truth": {
+            "total": "91000",
+            "subtotal": null,
+            "tax": null
+          },
+          "predicted": {
+            "supplier_name": "woe",
+            "invoice_date": null,
+            "total": null,
+            "subtotal": null,
+            "tax": null
+          }
+        },
+        {
+          "id": "cord-test-00002",
+          "truth": {
+            "total": "28,000",
+            "subtotal": "28,000",
+            "tax": null
+          },
+          "predicted": {
+            "supplier_name": "ro *",
+            "invoice_date": null,
+            "total": "0",
+            "subtotal": null,
+            "tax": null
+          }
+        },
+        {
+          "id": "cord-test-00003",
+          "truth": {
+            "total": "11,000",
+            "subtotal": "11,000",
+            "tax": null
+          },
+          "predicted": {
+            "supplier_name": "Qehery & Gove",
+            "invoice_date": null,
+            "total": "11000",
+            "subtotal": "11000",
+            "tax": null
+          }
+        },
+        {
+          "id": "cord-test-00004",
+          "truth": {
+            "total": "174,600",
+            "subtotal": "194,000",
+            "tax": null
+          },
+          "predicted": {
+            "supplier_name": "L =",
+            "invoice_date": null,
+            "total": null,
+            "subtotal": null,
+            "tax": null
+          }
+        }
+      ]
+    },
+    "fatura2": {
+      "samples": 100,
+      "failed": 0,
+      "failures": [],
+      "latency": {
+        "n": 100,
+        "mean_s": 1.189,
+        "p50_s": 1.19,
+        "p95_s": 1.254,
+        "max_s": 1.293
+      },
+      "ocr_word_bag": {
+        "precision": 0.6526,
+        "recall": 0.9458,
+        "f1": 0.7723
+      },
+      "examples": []
+    }
+  },
+  "large_document": {
+    "file": "data/synthetic/large/large-1000-pages.pdf",
+    "pages_in_file": 1000,
+    "file_size_mb": 2.08,
+    "upload_status": 202,
+    "status": "COMPLETED",
+    "page_count_recorded": 1000,
+    "pages_processed": 1000,
+    "job_status": "COMPLETED",
+    "job_attempts": 1,
+    "error": null,
+    "wall_time_s": 11.89,
+    "processing_ms_recorded": 11666,
+    "pages_per_minute": 5046.3,
+    "peak_rss_mb": 411.2,
+    "rss_increase_mb": 140.0,
+    "job_peak_memory_mb": 406.5,
+    "extraction": {
+      "method": "heuristic-rules",
+      "invoice_number": "INV872246",
+      "total": "185.79",
+      "invoice_number_correct": true,
+      "total_correct": true,
+      "validation_status": "PASS"
+    },
+    "pages_sent_to_extractor_limit": 6,
+    "note": "Digital (text-layer) PDF. Pages are streamed in batches with checkpoints; only the most relevant pages (at most llm_max_pages_for_extraction) are passed to the extractor. OCR throughput for scanned pages is reported separately (synthetic scanned_pdf)."
+  },
+  "wall_time_s": 1017.7
+}

@@ -234,7 +234,11 @@ class HeuristicExtractor:
                         continue
                     # labels sit at the start of a line ("Total due: 10.00"); a label inside running prose
                     # ("... report a total of 1,000,000") is not a financial field
-                    if len(re.findall(r"[A-Za-z]{2,}", line[: m.start()])) > 2:
+                    words_before = len(re.findall(r"[A-Za-z]{2,}", line[: m.start()]))
+                    if words_before > 2:
+                        continue
+                    if key in ("discount", "shipping") and (words_before > 0 or len(_amounts(line)) >= 3):
+                        # generic words ("delivery", "less") also appear in item descriptions
                         continue
                     if key == "tax" and TAX_EXCLUDE.search(line):
                         continue
@@ -290,22 +294,32 @@ class HeuristicExtractor:
                 header_idx = idx
                 break
         start = header_idx + 1 if header_idx is not None else 0
-        row = re.compile(
-            r"^(?:\d{1,3}[.)]?\s+)?(?P<desc>.*?[A-Za-z].*?)\s+(?P<qty>\d+(?:[.,]\d{1,3})?)\s*(?:x|@|pcs|units?|hrs?)?\s+"
-            r"(?P<price>[$€£]?\s?[\d,.' ]*\d[.,]\d{2})\s+(?:(?P<tax>\d{1,2}(?:\.\d+)?%)\s+)?(?P<amt>[$€£]?\s?-?[\d,.' ]*\d[.,]\d{2})\s*$",
-            re.I,
-        )
+        def row_re(num: str) -> re.Pattern[str]:
+            return re.compile(
+                r"^(?:\d{1,3}[.)]?\s+)?(?P<desc>.*?[A-Za-z].*?)\s+(?P<qty>\d+(?:[.,]\d{1,3})?)\s*(?:x|@|pcs|units?|hrs?)?\s+"
+                rf"(?P<price>[$€£]?\s?{num})\s+(?:(?P<tax>\d{{1,2}}(?:\.\d+)?%)\s+)?(?P<amt>[$€£]?\s?-?{num})\s*$",
+                re.I,
+            )
+
+        # "1 196.97" can be a space-grouped thousand or a quantity followed by a price. Try the reading
+        # without space grouping first and keep whichever reading is arithmetically consistent.
+        strict = row_re(r"\d[\d,.']*[.,]\d{2}")
+        loose = row_re(r"[\d,.' ]*\d[.,]\d{2}")
+
+        def consistent(m: re.Match[str]) -> bool:
+            q, pr, a = to_decimal(m.group("qty")), to_decimal(m.group("price")), to_decimal(m.group("amt"))
+            return q is not None and pr is not None and a is not None and abs(q * pr - a) <= Decimal("0.05")
+
         for page, line in lines[start:]:
             if any(p.search(line) for key in ("subtotal", "total") for p, _ in MONEY_LABELS[key]) and header_idx is not None:
                 break
-            m = row.match(line)
-            if not m:
+            matches = [m for m in (strict.match(line), loose.match(line)) if m]
+            if not matches:
                 continue
-            qty, price, amt = to_decimal(m.group("qty")), to_decimal(m.group("price")), to_decimal(m.group("amt"))
-            if header_idx is None:
+            m = next((x for x in matches if consistent(x)), matches[0])
+            if header_idx is None and not consistent(m):
                 # without a table header only accept rows whose arithmetic is self-consistent
-                if qty is None or price is None or amt is None or abs(qty * price - amt) > Decimal("0.05"):
-                    continue
+                continue
             items.append(
                 RawLineItem(
                     description=m.group("desc").strip(" -|"),
