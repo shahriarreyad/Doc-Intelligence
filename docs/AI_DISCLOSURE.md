@@ -7,7 +7,7 @@ The code, tests, scripts and documentation in this repository were written with 
 What this means for a reviewer:
 
 - Every result in `docs/EVALUATION_REPORT.md` comes from running `scripts/evaluate.py` on this machine. The figures were not written by hand or estimated.
-- Things that were **not** done are stated as such. In particular, the application was **not deployed to Render** (see `docs/RENDER_DEPLOYMENT.md`), and no real LLM API was called during evaluation, because no API key was available.
+- Things that were **not** done are stated as such. In particular, the application is deployed on Render's free plan (see `docs/RENDER_DEPLOYMENT.md`), and no real LLM API was called during evaluation, because no API key was available.
 - The heuristic extractor was adjusted during development. Most changes came from synthetic documents. Some generic rules were also added after inspecting a small number of public-dataset results: preferring a letterhead line with a legal-entity suffix (Ltd, GmbH, Sdn Bhd) as the supplier name, ignoring "total" inside running prose, and skipping address lines. This tuning is a form of leakage, so the public-dataset figures are slightly optimistic for the rule-based baseline.
 
 ## How AI is used at runtime

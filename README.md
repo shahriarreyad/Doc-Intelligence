@@ -1,5 +1,7 @@
 # DocuMind AI
 
+**Live demo:** https://documind-frontend-lxyj.onrender.com (Render free plan: the first request after 15 idle minutes takes about a minute to wake the service).
+
 DocuMind AI reads invoices, receipts and spreadsheets. It extracts their financial data, checks it, and cross-checks related documents. You upload PDFs (digital or scanned), images, Excel or CSV files. Each file is OCR'd when needed, and its fields and line items are extracted into structured data. Deterministic `Decimal` rules check the arithmetic. Duplicates, conflicts and PDF-vs-spreadsheet discrepancies are detected. A reviewer corrects and approves records in a split-screen inspector, and every change is audited.
 
 ![stack](https://img.shields.io/badge/FastAPI-Celery-blue) ![stack](https://img.shields.io/badge/PostgreSQL-pgvector-336791) ![stack](https://img.shields.io/badge/Next.js-15-black)

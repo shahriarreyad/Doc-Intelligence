@@ -2,7 +2,7 @@
 
 > **Free demo:** `render.yaml` uses only free plans (no card): API + frontend web services and a free PostgreSQL. Processing runs inside the API. The paid production setup is `render.production.yaml`. Free instances have 0.1 CPU, so OCR of a scanned receipt takes minutes; digital PDFs, Excel and CSV are fast.
 
-> **Status:** deployment to Render has been **prepared but not performed**. The Blueprint (`render.yaml`), the Dockerfiles and the configuration were written and the images were built locally, but nothing was deployed to a Render account as part of this work. Follow the steps below and use the verification checklist before calling a deployment successful.
+> **Status:** deployed on Render's free plan (Singapore) from `render.yaml` settings on 2026-12-13: frontend https://documind-frontend-lxyj.onrender.com, API https://documind-api-o8us.onrender.com. Verified after deploy: `/healthz` ok, `/readyz` database and storage ok, CORS from the frontend allowed, login works, a digital PDF invoice processed in 12 s (correct number and total), and a scanned receipt processed in 56 s with the trained total model (correct total).
 
 ## What gets created
 
