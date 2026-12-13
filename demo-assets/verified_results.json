@@ -1,0 +1,1247 @@
+{
+ "api": "http://localhost:8001",
+ "run_at": "2026-12-13 21:04:59",
+ "documents": {
+  "sample_invoice_digital.pdf": {
+   "upload": {
+    "accepted": true,
+    "duplicate_of": null,
+    "error": null
+   },
+   "seconds": 2.0,
+   "status": "COMPLETED",
+   "document_class": "invoice",
+   "records": [
+    {
+     "document_type": null,
+     "invoice_number": "HOS-2025-04817",
+     "invoice_date": "2025-03-14",
+     "supplier_name": "Harborline Office Supplies Ltd",
+     "customer_name": "Crescent Valley Logistics Inc",
+     "currency": "USD",
+     "subtotal": "2054.90",
+     "tax": "164.39",
+     "total": "2219.29",
+     "extraction_method": "heuristic-rules",
+     "validation_status": "PASS",
+     "review_status": "UNREVIEWED",
+     "line_items": 34,
+     "issues": [],
+     "field_status": {
+      "tax": "AUTO_ACCEPTED",
+      "total": "AUTO_ACCEPTED",
+      "currency": "AUTO_ACCEPTED",
+      "subtotal": "AUTO_ACCEPTED",
+      "invoice_date": "AUTO_ACCEPTED",
+      "customer_name": "AUTO_ACCEPTED",
+      "supplier_name": "AUTO_ACCEPTED",
+      "invoice_number": "AUTO_ACCEPTED"
+     },
+     "id": "73415c91-bf96-42e4-b3ba-0fa9ebf49bfc"
+    }
+   ],
+   "page_count": 2,
+   "comparisons": []
+  },
+  "sample_invoice_scanned.pdf": {
+   "upload": {
+    "accepted": true,
+    "duplicate_of": null,
+    "error": null
+   },
+   "seconds": 2.0,
+   "status": "COMPLETED",
+   "document_class": "invoice",
+   "records": [
+    {
+     "document_type": null,
+     "invoice_number": "SPE-7731",
+     "invoice_date": "2025-02-27",
+     "supplier_name": "Summit Peak Engineering Pte Ltd",
+     "customer_name": "Northgate Retail Group",
+     "currency": "USD",
+     "subtotal": "1825.20",
+     "tax": "146.02",
+     "total": "1971.22",
+     "extraction_method": "heuristic-rules",
+     "validation_status": "PASS",
+     "review_status": "UNREVIEWED",
+     "line_items": 5,
+     "issues": [],
+     "field_status": {
+      "tax": "AUTO_ACCEPTED",
+      "total": "AUTO_ACCEPTED",
+      "currency": "AUTO_ACCEPTED",
+      "subtotal": "AUTO_ACCEPTED",
+      "invoice_date": "AUTO_ACCEPTED",
+      "customer_name": "AUTO_ACCEPTED",
+      "supplier_name": "AUTO_ACCEPTED",
+      "invoice_number": "AUTO_ACCEPTED"
+     },
+     "id": "e9c7219e-2b2f-488d-ae6b-6da723556a12"
+    }
+   ],
+   "page_count": 1,
+   "comparisons": []
+  },
+  "sample_receipt.jpg": {
+   "upload": {
+    "accepted": true,
+    "duplicate_of": null,
+    "error": null
+   },
+   "seconds": 2.0,
+   "status": "NEEDS_REVIEW",
+   "document_class": "receipt",
+   "records": [
+    {
+     "document_type": null,
+     "invoice_number": "GL-208815",
+     "invoice_date": "2025-03-08",
+     "supplier_name": "GREENLEAF MINI MART SDN BHD",
+     "customer_name": null,
+     "currency": null,
+     "subtotal": "30.98",
+     "tax": "1.85",
+     "total": "32.75",
+     "extraction_method": "receipt-rules+total-model",
+     "validation_status": "FAIL",
+     "review_status": "UNREVIEWED",
+     "line_items": 0,
+     "issues": [
+      [
+       "DATE_AMBIGUOUS",
+       "NEEDS_REVIEW",
+       "invoice_date",
+       null,
+       null
+      ],
+      [
+       "MISSING_CURRENCY",
+       "WARNING",
+       "currency",
+       null,
+       null
+      ],
+      [
+       "TOTAL_MISMATCH",
+       "FAIL",
+       "total",
+       "32.83",
+       "32.75"
+      ]
+     ],
+     "field_status": {
+      "tax": "NEEDS_REVIEW",
+      "total": "NEEDS_REVIEW",
+      "discount": "MISSING",
+      "shipping": "MISSING",
+      "subtotal": "NEEDS_REVIEW",
+      "invoice_date": "NEEDS_REVIEW",
+      "supplier_name": "AUTO_ACCEPTED",
+      "invoice_number": "AUTO_ACCEPTED"
+     },
+     "id": "6c2088db-72a8-4a81-a268-1048366f2f24"
+    }
+   ],
+   "page_count": 1,
+   "comparisons": []
+  },
+  "sample_receipt.png": {
+   "upload": {
+    "accepted": true,
+    "duplicate_of": null,
+    "error": null
+   },
+   "seconds": 2.0,
+   "status": "COMPLETED",
+   "document_class": "receipt",
+   "records": [
+    {
+     "document_type": null,
+     "invoice_number": "KC-55021",
+     "invoice_date": "2025-02-19",
+     "supplier_name": "KOPI CORNER CAFE",
+     "customer_name": null,
+     "currency": null,
+     "subtotal": "35.60",
+     "tax": "2.14",
+     "total": "37.74",
+     "extraction_method": "receipt-rules+total-model",
+     "validation_status": "WARNING",
+     "review_status": "UNREVIEWED",
+     "line_items": 0,
+     "issues": [
+      [
+       "MISSING_CURRENCY",
+       "WARNING",
+       "currency",
+       null,
+       null
+      ]
+     ],
+     "field_status": {
+      "tax": "AUTO_ACCEPTED",
+      "total": "AUTO_ACCEPTED",
+      "subtotal": "AUTO_ACCEPTED",
+      "invoice_date": "AUTO_ACCEPTED",
+      "supplier_name": "AUTO_ACCEPTED",
+      "invoice_number": "AUTO_ACCEPTED"
+     },
+     "id": "bd5064fe-903a-4d43-a6f5-73acea97c70d"
+    }
+   ],
+   "page_count": 1,
+   "comparisons": []
+  },
+  "sample_receipt.tiff": {
+   "upload": {
+    "accepted": true,
+    "duplicate_of": null,
+    "error": null
+   },
+   "seconds": 2.0,
+   "status": "COMPLETED",
+   "document_class": "receipt",
+   "records": [
+    {
+     "document_type": null,
+     "invoice_number": "BH-90342",
+     "invoice_date": "2025-01-30",
+     "supplier_name": "BRIGHTSTAR HARDWARE SDN BHD",
+     "customer_name": null,
+     "currency": null,
+     "subtotal": "43.10",
+     "tax": "2.59",
+     "total": "45.69",
+     "extraction_method": "receipt-rules+total-model",
+     "validation_status": "WARNING",
+     "review_status": "UNREVIEWED",
+     "line_items": 0,
+     "issues": [
+      [
+       "MISSING_CURRENCY",
+       "WARNING",
+       "currency",
+       null,
+       null
+      ]
+     ],
+     "field_status": {
+      "tax": "AUTO_ACCEPTED",
+      "total": "AUTO_ACCEPTED",
+      "subtotal": "AUTO_ACCEPTED",
+      "invoice_date": "AUTO_ACCEPTED",
+      "supplier_name": "AUTO_ACCEPTED",
+      "invoice_number": "AUTO_ACCEPTED"
+     },
+     "id": "1d30f651-17bb-4a8f-9971-6e105a797d32"
+    }
+   ],
+   "page_count": 1,
+   "comparisons": []
+  },
+  "sample_invoice_inconsistent.pdf": {
+   "upload": {
+    "accepted": true,
+    "duplicate_of": null,
+    "error": null
+   },
+   "seconds": 2.0,
+   "status": "NEEDS_REVIEW",
+   "document_class": "invoice",
+   "records": [
+    {
+     "document_type": null,
+     "invoice_number": "BMC-1092",
+     "invoice_date": "2025-03-03",
+     "supplier_name": "Blue Meadow Catering Co.",
+     "customer_name": "Riverside Medical Centre",
+     "currency": "USD",
+     "subtotal": "877.00",
+     "tax": "70.16",
+     "total": "1000.00",
+     "extraction_method": "heuristic-rules",
+     "validation_status": "FAIL",
+     "review_status": "UNREVIEWED",
+     "line_items": 4,
+     "issues": [
+      [
+       "TOTAL_MISMATCH",
+       "FAIL",
+       "total",
+       "947.16",
+       "1000.00"
+      ]
+     ],
+     "field_status": {
+      "tax": "NEEDS_REVIEW",
+      "total": "NEEDS_REVIEW",
+      "currency": "AUTO_ACCEPTED",
+      "discount": "MISSING",
+      "shipping": "MISSING",
+      "subtotal": "NEEDS_REVIEW",
+      "invoice_date": "AUTO_ACCEPTED",
+      "customer_name": "AUTO_ACCEPTED",
+      "supplier_name": "AUTO_ACCEPTED",
+      "invoice_number": "AUTO_ACCEPTED"
+     },
+     "id": "68cea359-502f-451f-9de1-aec2be9dd6a4"
+    }
+   ],
+   "page_count": 1,
+   "comparisons": []
+  },
+  "sample_invoice_ledger.xlsx": {
+   "upload": {
+    "accepted": true,
+    "duplicate_of": null,
+    "error": null
+   },
+   "seconds": 2.0,
+   "status": "NEEDS_REVIEW",
+   "document_class": "ledger",
+   "records": [
+    {
+     "document_type": null,
+     "invoice_number": "HOS-2025-04817",
+     "invoice_date": "2025-03-14",
+     "supplier_name": "Harborline Office Supplies Ltd",
+     "customer_name": "Crescent Valley Logistics Inc",
+     "currency": "USD",
+     "subtotal": "2054.90",
+     "tax": "164.39",
+     "total": "2219.29",
+     "extraction_method": "spreadsheet-rules",
+     "validation_status": "PASS",
+     "review_status": "UNREVIEWED",
+     "line_items": 0,
+     "issues": [],
+     "field_status": {
+      "tax": "AUTO_ACCEPTED",
+      "total": "AUTO_ACCEPTED",
+      "currency": "AUTO_ACCEPTED",
+      "subtotal": "AUTO_ACCEPTED",
+      "invoice_date": "AUTO_ACCEPTED",
+      "customer_name": "AUTO_ACCEPTED",
+      "supplier_name": "AUTO_ACCEPTED",
+      "invoice_number": "AUTO_ACCEPTED"
+     },
+     "id": "25e8118f-b080-472e-b205-b2b1904bceb9"
+    },
+    {
+     "document_type": null,
+     "invoice_number": "SPE-7731",
+     "invoice_date": "2025-02-27",
+     "supplier_name": "Summit Peak Engineering Pte Ltd",
+     "customer_name": "Northgate Retail Group",
+     "currency": "USD",
+     "subtotal": "1825.20",
+     "tax": "146.02",
+     "total": "2021.22",
+     "extraction_method": "spreadsheet-rules",
+     "validation_status": "FAIL",
+     "review_status": "UNREVIEWED",
+     "line_items": 0,
+     "issues": [
+      [
+       "RECONCILIATION_MISMATCH",
+       "FAIL",
+       "document",
+       "1971.22",
+       "2021.22"
+      ],
+      [
+       "TOTAL_MISMATCH",
+       "FAIL",
+       "total",
+       "1971.22",
+       "2021.22"
+      ]
+     ],
+     "field_status": {
+      "tax": "NEEDS_REVIEW",
+      "total": "NEEDS_REVIEW",
+      "currency": "AUTO_ACCEPTED",
+      "discount": "MISSING",
+      "shipping": "MISSING",
+      "subtotal": "NEEDS_REVIEW",
+      "invoice_date": "AUTO_ACCEPTED",
+      "customer_name": "AUTO_ACCEPTED",
+      "supplier_name": "AUTO_ACCEPTED",
+      "invoice_number": "AUTO_ACCEPTED"
+     },
+     "id": "6dd490c4-67ac-4a4b-a6ec-1029203626f8"
+    },
+    {
+     "document_type": null,
+     "invoice_number": "ACM-3301",
+     "invoice_date": "2025-03-02",
+     "supplier_name": "Acorn Cleaning Services",
+     "customer_name": "Crescent Valley Logistics Inc",
+     "currency": "USD",
+     "subtotal": "320.00",
+     "tax": "25.60",
+     "total": "345.60",
+     "extraction_method": "spreadsheet-rules",
+     "validation_status": "PASS",
+     "review_status": "UNREVIEWED",
+     "line_items": 0,
+     "issues": [],
+     "field_status": {
+      "tax": "AUTO_ACCEPTED",
+      "total": "AUTO_ACCEPTED",
+      "currency": "AUTO_ACCEPTED",
+      "subtotal": "AUTO_ACCEPTED",
+      "invoice_date": "AUTO_ACCEPTED",
+      "customer_name": "AUTO_ACCEPTED",
+      "supplier_name": "AUTO_ACCEPTED",
+      "invoice_number": "AUTO_ACCEPTED"
+     },
+     "id": "bcea5043-a5ea-4176-a219-929b61360cef"
+    },
+    {
+     "document_type": null,
+     "invoice_number": "TLX-0457",
+     "invoice_date": "2025-03-09",
+     "supplier_name": "Tidelux Printing House",
+     "customer_name": "Northgate Retail Group",
+     "currency": "USD",
+     "subtotal": "1180.00",
+     "tax": "94.40",
+     "total": "1274.40",
+     "extraction_method": "spreadsheet-rules",
+     "validation_status": "PASS",
+     "review_status": "UNREVIEWED",
+     "line_items": 0,
+     "issues": [],
+     "field_status": {
+      "tax": "AUTO_ACCEPTED",
+      "total": "AUTO_ACCEPTED",
+      "currency": "AUTO_ACCEPTED",
+      "subtotal": "AUTO_ACCEPTED",
+      "invoice_date": "AUTO_ACCEPTED",
+      "customer_name": "AUTO_ACCEPTED",
+      "supplier_name": "AUTO_ACCEPTED",
+      "invoice_number": "AUTO_ACCEPTED"
+     },
+     "id": "717def70-7f34-46b8-9060-ab47e1efe6a1"
+    },
+    {
+     "document_type": null,
+     "invoice_number": "WFP-2210",
+     "invoice_date": "2025-03-11",
+     "supplier_name": "Westfield Packaging Co",
+     "customer_name": "Riverside Medical Centre",
+     "currency": "USD",
+     "subtotal": "512.50",
+     "tax": "41.00",
+     "total": "553.50",
+     "extraction_method": "spreadsheet-rules",
+     "validation_status": "PASS",
+     "review_status": "UNREVIEWED",
+     "line_items": 0,
+     "issues": [],
+     "field_status": {
+      "tax": "AUTO_ACCEPTED",
+      "total": "AUTO_ACCEPTED",
+      "currency": "AUTO_ACCEPTED",
+      "subtotal": "AUTO_ACCEPTED",
+      "invoice_date": "AUTO_ACCEPTED",
+      "customer_name": "AUTO_ACCEPTED",
+      "supplier_name": "AUTO_ACCEPTED",
+      "invoice_number": "AUTO_ACCEPTED"
+     },
+     "id": "b7d12fa8-1b12-415d-9eb1-50f79f053c21"
+    }
+   ],
+   "page_count": 1,
+   "comparisons": [
+    {
+     "type": "pdf_excel",
+     "status": "MISMATCH",
+     "triggered_by": "auto",
+     "other": "sample_invoice_scanned.pdf"
+    },
+    {
+     "type": "pdf_excel",
+     "status": "MATCH",
+     "triggered_by": "auto",
+     "other": "sample_invoice_digital.pdf"
+    }
+   ]
+  },
+  "sample_financial_data.csv": {
+   "upload": {
+    "accepted": true,
+    "duplicate_of": null,
+    "error": null
+   },
+   "seconds": 2.0,
+   "status": "COMPLETED",
+   "document_class": "ledger",
+   "records": [
+    {
+     "document_type": null,
+     "invoice_number": "ORC-5512",
+     "invoice_date": "2025-04-02",
+     "supplier_name": "Orchid Courier Services",
+     "customer_name": "Crescent Valley Logistics Inc",
+     "currency": "USD",
+     "subtotal": "240.00",
+     "tax": "19.20",
+     "total": "259.20",
+     "extraction_method": "spreadsheet-rules",
+     "validation_status": "PASS",
+     "review_status": "UNREVIEWED",
+     "line_items": 0,
+     "issues": [],
+     "field_status": {
+      "tax": "AUTO_ACCEPTED",
+      "total": "AUTO_ACCEPTED",
+      "currency": "AUTO_ACCEPTED",
+      "subtotal": "AUTO_ACCEPTED",
+      "invoice_date": "AUTO_ACCEPTED",
+      "customer_name": "AUTO_ACCEPTED",
+      "supplier_name": "AUTO_ACCEPTED",
+      "invoice_number": "AUTO_ACCEPTED"
+     },
+     "id": "7f3a5c0b-21ba-4a22-940a-96cdcf287758"
+    },
+    {
+     "document_type": null,
+     "invoice_number": "PLM-0871",
+     "invoice_date": "2025-04-04",
+     "supplier_name": "Palmetto IT Solutions",
+     "customer_name": "Northgate Retail Group",
+     "currency": "USD",
+     "subtotal": "1650.00",
+     "tax": "132.00",
+     "total": "1782.00",
+     "extraction_method": "spreadsheet-rules",
+     "validation_status": "PASS",
+     "review_status": "UNREVIEWED",
+     "line_items": 0,
+     "issues": [],
+     "field_status": {
+      "tax": "AUTO_ACCEPTED",
+      "total": "AUTO_ACCEPTED",
+      "currency": "AUTO_ACCEPTED",
+      "subtotal": "AUTO_ACCEPTED",
+      "invoice_date": "AUTO_ACCEPTED",
+      "customer_name": "AUTO_ACCEPTED",
+      "supplier_name": "AUTO_ACCEPTED",
+      "invoice_number": "AUTO_ACCEPTED"
+     },
+     "id": "06c72f26-269b-4517-9afc-3c8c341e3f51"
+    },
+    {
+     "document_type": null,
+     "invoice_number": "GRV-3340",
+     "invoice_date": "2025-04-07",
+     "supplier_name": "Greystone Facilities Ltd",
+     "customer_name": "Riverside Medical Centre",
+     "currency": "USD",
+     "subtotal": "875.40",
+     "tax": "70.03",
+     "total": "945.43",
+     "extraction_method": "spreadsheet-rules",
+     "validation_status": "PASS",
+     "review_status": "UNREVIEWED",
+     "line_items": 0,
+     "issues": [],
+     "field_status": {
+      "tax": "AUTO_ACCEPTED",
+      "total": "AUTO_ACCEPTED",
+      "currency": "AUTO_ACCEPTED",
+      "subtotal": "AUTO_ACCEPTED",
+      "invoice_date": "AUTO_ACCEPTED",
+      "customer_name": "AUTO_ACCEPTED",
+      "supplier_name": "AUTO_ACCEPTED",
+      "invoice_number": "AUTO_ACCEPTED"
+     },
+     "id": "3b8cedfd-0ae7-4df5-bc88-7097f02f6ad9"
+    },
+    {
+     "document_type": null,
+     "invoice_number": "SNW-1208",
+     "invoice_date": "2025-04-10",
+     "supplier_name": "Snowfield Water Co",
+     "customer_name": "Crescent Valley Logistics Inc",
+     "currency": "USD",
+     "subtotal": "96.50",
+     "tax": "7.72",
+     "total": "104.22",
+     "extraction_method": "spreadsheet-rules",
+     "validation_status": "PASS",
+     "review_status": "UNREVIEWED",
+     "line_items": 0,
+     "issues": [],
+     "field_status": {
+      "tax": "AUTO_ACCEPTED",
+      "total": "AUTO_ACCEPTED",
+      "currency": "AUTO_ACCEPTED",
+      "subtotal": "AUTO_ACCEPTED",
+      "invoice_date": "AUTO_ACCEPTED",
+      "customer_name": "AUTO_ACCEPTED",
+      "supplier_name": "AUTO_ACCEPTED",
+      "invoice_number": "AUTO_ACCEPTED"
+     },
+     "id": "0c3e862f-d490-42c9-be01-a2ddd9a4bf05"
+    },
+    {
+     "document_type": null,
+     "invoice_number": "KTR-6604",
+     "invoice_date": "2025-04-15",
+     "supplier_name": "Kestrel Travel Agency",
+     "customer_name": "Northgate Retail Group",
+     "currency": "USD",
+     "subtotal": "2310.00",
+     "tax": "184.80",
+     "total": "2494.80",
+     "extraction_method": "spreadsheet-rules",
+     "validation_status": "PASS",
+     "review_status": "UNREVIEWED",
+     "line_items": 0,
+     "issues": [],
+     "field_status": {
+      "tax": "AUTO_ACCEPTED",
+      "total": "AUTO_ACCEPTED",
+      "currency": "AUTO_ACCEPTED",
+      "subtotal": "AUTO_ACCEPTED",
+      "invoice_date": "AUTO_ACCEPTED",
+      "customer_name": "AUTO_ACCEPTED",
+      "supplier_name": "AUTO_ACCEPTED",
+      "invoice_number": "AUTO_ACCEPTED"
+     },
+     "id": "eca8cbc8-a9b8-41af-8363-628b98874df4"
+    },
+    {
+     "document_type": null,
+     "invoice_number": "MPL-2291",
+     "invoice_date": "2025-04-18",
+     "supplier_name": "Maple Leaf Stationers",
+     "customer_name": "Riverside Medical Centre",
+     "currency": "USD",
+     "subtotal": "128.75",
+     "tax": "10.30",
+     "total": "139.05",
+     "extraction_method": "spreadsheet-rules",
+     "validation_status": "PASS",
+     "review_status": "UNREVIEWED",
+     "line_items": 0,
+     "issues": [],
+     "field_status": {
+      "tax": "AUTO_ACCEPTED",
+      "total": "AUTO_ACCEPTED",
+      "currency": "AUTO_ACCEPTED",
+      "subtotal": "AUTO_ACCEPTED",
+      "invoice_date": "AUTO_ACCEPTED",
+      "customer_name": "AUTO_ACCEPTED",
+      "supplier_name": "AUTO_ACCEPTED",
+      "invoice_number": "AUTO_ACCEPTED"
+     },
+     "id": "7275c86f-6d66-46a4-bc72-7dc0e12a485b"
+    }
+   ],
+   "page_count": 1,
+   "comparisons": []
+  },
+  "sample_invoice_duplicate.pdf": {
+   "upload": {
+    "accepted": true,
+    "duplicate_of": null,
+    "error": null
+   },
+   "seconds": 2.0,
+   "status": "NEEDS_REVIEW",
+   "document_class": "invoice",
+   "records": [
+    {
+     "document_type": null,
+     "invoice_number": "HOS-2025-04817",
+     "invoice_date": "2025-03-14",
+     "supplier_name": "Harborline Office Supplies Ltd",
+     "customer_name": "Crescent Valley Logistics Inc",
+     "currency": "USD",
+     "subtotal": "2054.90",
+     "tax": "164.39",
+     "total": "2219.29",
+     "extraction_method": "heuristic-rules",
+     "validation_status": "NEEDS_REVIEW",
+     "review_status": "UNREVIEWED",
+     "line_items": 34,
+     "issues": [
+      [
+       "DUPLICATE_INVOICE",
+       "NEEDS_REVIEW",
+       "document",
+       null,
+       "798aaa84-d261-47b4-8a0e-a2c7b4a32713"
+      ]
+     ],
+     "field_status": {
+      "tax": "AUTO_ACCEPTED",
+      "total": "AUTO_ACCEPTED",
+      "currency": "AUTO_ACCEPTED",
+      "subtotal": "AUTO_ACCEPTED",
+      "invoice_date": "AUTO_ACCEPTED",
+      "customer_name": "AUTO_ACCEPTED",
+      "supplier_name": "AUTO_ACCEPTED",
+      "invoice_number": "AUTO_ACCEPTED"
+     },
+     "id": "5347993c-39a1-4f10-90fb-ca4b65414532"
+    }
+   ],
+   "page_count": 2,
+   "comparisons": [
+    {
+     "type": "pdf_excel",
+     "status": "MATCH",
+     "triggered_by": "auto",
+     "other": "sample_invoice_ledger.xlsx"
+    },
+    {
+     "type": "pdf_pdf",
+     "status": "MATCH",
+     "triggered_by": "auto",
+     "other": "sample_invoice_digital.pdf"
+    }
+   ]
+  },
+  "sample_invoice_ledger.xls": {
+   "upload": {
+    "accepted": true,
+    "duplicate_of": null,
+    "error": null
+   },
+   "seconds": 2.0,
+   "status": "NEEDS_REVIEW",
+   "document_class": "ledger",
+   "records": [
+    {
+     "document_type": null,
+     "invoice_number": "HOS-2025-04817",
+     "invoice_date": "2025-03-14",
+     "supplier_name": "Harborline Office Supplies Ltd",
+     "customer_name": "Crescent Valley Logistics Inc",
+     "currency": "USD",
+     "subtotal": "2054.90",
+     "tax": "164.39",
+     "total": "2219.29",
+     "extraction_method": "spreadsheet-rules",
+     "validation_status": "NEEDS_REVIEW",
+     "review_status": "UNREVIEWED",
+     "line_items": 0,
+     "issues": [
+      [
+       "DUPLICATE_INVOICE",
+       "NEEDS_REVIEW",
+       "document",
+       null,
+       "019cc354-e4b7-419e-b91f-ef9e450ffe43"
+      ]
+     ],
+     "field_status": {
+      "tax": "AUTO_ACCEPTED",
+      "total": "AUTO_ACCEPTED",
+      "currency": "AUTO_ACCEPTED",
+      "subtotal": "AUTO_ACCEPTED",
+      "invoice_date": "AUTO_ACCEPTED",
+      "customer_name": "AUTO_ACCEPTED",
+      "supplier_name": "AUTO_ACCEPTED",
+      "invoice_number": "AUTO_ACCEPTED"
+     },
+     "id": "3951ab09-40a2-4f3c-ab75-3fc0479254b5"
+    },
+    {
+     "document_type": null,
+     "invoice_number": "SPE-7731",
+     "invoice_date": "2025-02-27",
+     "supplier_name": "Summit Peak Engineering Pte Ltd",
+     "customer_name": "Northgate Retail Group",
+     "currency": "USD",
+     "subtotal": "1825.20",
+     "tax": "146.02",
+     "total": "2021.22",
+     "extraction_method": "spreadsheet-rules",
+     "validation_status": "FAIL",
+     "review_status": "UNREVIEWED",
+     "line_items": 0,
+     "issues": [
+      [
+       "DUPLICATE_INVOICE",
+       "NEEDS_REVIEW",
+       "document",
+       null,
+       "019cc354-e4b7-419e-b91f-ef9e450ffe43"
+      ],
+      [
+       "RECONCILIATION_MISMATCH",
+       "FAIL",
+       "document",
+       "1971.22",
+       "2021.22"
+      ],
+      [
+       "TOTAL_MISMATCH",
+       "FAIL",
+       "total",
+       "1971.22",
+       "2021.22"
+      ]
+     ],
+     "field_status": {
+      "tax": "NEEDS_REVIEW",
+      "total": "NEEDS_REVIEW",
+      "currency": "AUTO_ACCEPTED",
+      "discount": "MISSING",
+      "shipping": "MISSING",
+      "subtotal": "NEEDS_REVIEW",
+      "invoice_date": "AUTO_ACCEPTED",
+      "customer_name": "AUTO_ACCEPTED",
+      "supplier_name": "AUTO_ACCEPTED",
+      "invoice_number": "AUTO_ACCEPTED"
+     },
+     "id": "be9d86c1-fe77-4b19-89cf-27dd4094069d"
+    },
+    {
+     "document_type": null,
+     "invoice_number": "ACM-3301",
+     "invoice_date": "2025-03-02",
+     "supplier_name": "Acorn Cleaning Services",
+     "customer_name": "Crescent Valley Logistics Inc",
+     "currency": "USD",
+     "subtotal": "320.00",
+     "tax": "25.60",
+     "total": "345.60",
+     "extraction_method": "spreadsheet-rules",
+     "validation_status": "NEEDS_REVIEW",
+     "review_status": "UNREVIEWED",
+     "line_items": 0,
+     "issues": [
+      [
+       "DUPLICATE_INVOICE",
+       "NEEDS_REVIEW",
+       "document",
+       null,
+       "019cc354-e4b7-419e-b91f-ef9e450ffe43"
+      ]
+     ],
+     "field_status": {
+      "tax": "AUTO_ACCEPTED",
+      "total": "AUTO_ACCEPTED",
+      "currency": "AUTO_ACCEPTED",
+      "subtotal": "AUTO_ACCEPTED",
+      "invoice_date": "AUTO_ACCEPTED",
+      "customer_name": "AUTO_ACCEPTED",
+      "supplier_name": "AUTO_ACCEPTED",
+      "invoice_number": "AUTO_ACCEPTED"
+     },
+     "id": "b6512761-88d3-4bd8-ac33-43f929850478"
+    },
+    {
+     "document_type": null,
+     "invoice_number": "TLX-0457",
+     "invoice_date": "2025-03-09",
+     "supplier_name": "Tidelux Printing House",
+     "customer_name": "Northgate Retail Group",
+     "currency": "USD",
+     "subtotal": "1180.00",
+     "tax": "94.40",
+     "total": "1274.40",
+     "extraction_method": "spreadsheet-rules",
+     "validation_status": "NEEDS_REVIEW",
+     "review_status": "UNREVIEWED",
+     "line_items": 0,
+     "issues": [
+      [
+       "DUPLICATE_INVOICE",
+       "NEEDS_REVIEW",
+       "document",
+       null,
+       "019cc354-e4b7-419e-b91f-ef9e450ffe43"
+      ]
+     ],
+     "field_status": {
+      "tax": "AUTO_ACCEPTED",
+      "total": "AUTO_ACCEPTED",
+      "currency": "AUTO_ACCEPTED",
+      "subtotal": "AUTO_ACCEPTED",
+      "invoice_date": "AUTO_ACCEPTED",
+      "customer_name": "AUTO_ACCEPTED",
+      "supplier_name": "AUTO_ACCEPTED",
+      "invoice_number": "AUTO_ACCEPTED"
+     },
+     "id": "cb3c0ede-e51f-4122-b460-7a8abf00d794"
+    },
+    {
+     "document_type": null,
+     "invoice_number": "WFP-2210",
+     "invoice_date": "2025-03-11",
+     "supplier_name": "Westfield Packaging Co",
+     "customer_name": "Riverside Medical Centre",
+     "currency": "USD",
+     "subtotal": "512.50",
+     "tax": "41.00",
+     "total": "553.50",
+     "extraction_method": "spreadsheet-rules",
+     "validation_status": "NEEDS_REVIEW",
+     "review_status": "UNREVIEWED",
+     "line_items": 0,
+     "issues": [
+      [
+       "DUPLICATE_INVOICE",
+       "NEEDS_REVIEW",
+       "document",
+       null,
+       "019cc354-e4b7-419e-b91f-ef9e450ffe43"
+      ]
+     ],
+     "field_status": {
+      "tax": "AUTO_ACCEPTED",
+      "total": "AUTO_ACCEPTED",
+      "currency": "AUTO_ACCEPTED",
+      "subtotal": "AUTO_ACCEPTED",
+      "invoice_date": "AUTO_ACCEPTED",
+      "customer_name": "AUTO_ACCEPTED",
+      "supplier_name": "AUTO_ACCEPTED",
+      "invoice_number": "AUTO_ACCEPTED"
+     },
+     "id": "e678841e-5803-4182-883f-50fed5d20c31"
+    }
+   ],
+   "page_count": 1,
+   "comparisons": [
+    {
+     "type": "excel_excel",
+     "status": "MATCH",
+     "triggered_by": "auto",
+     "other": "sample_invoice_ledger.xlsx"
+    },
+    {
+     "type": "excel_excel",
+     "status": "MATCH",
+     "triggered_by": "auto",
+     "other": "sample_invoice_ledger.xlsx"
+    },
+    {
+     "type": "excel_excel",
+     "status": "MATCH",
+     "triggered_by": "auto",
+     "other": "sample_invoice_ledger.xlsx"
+    },
+    {
+     "type": "excel_excel",
+     "status": "MATCH",
+     "triggered_by": "auto",
+     "other": "sample_invoice_ledger.xlsx"
+    },
+    {
+     "type": "pdf_excel",
+     "status": "MISMATCH",
+     "triggered_by": "auto",
+     "other": "sample_invoice_scanned.pdf"
+    },
+    {
+     "type": "pdf_excel",
+     "status": "MATCH",
+     "triggered_by": "auto",
+     "other": "sample_invoice_duplicate.pdf"
+    },
+    {
+     "type": "excel_excel",
+     "status": "MATCH",
+     "triggered_by": "auto",
+     "other": "sample_invoice_ledger.xlsx"
+    },
+    {
+     "type": "pdf_excel",
+     "status": "MATCH",
+     "triggered_by": "auto",
+     "other": "sample_invoice_digital.pdf"
+    }
+   ]
+  }
+ },
+ "steps": {
+  "digital_vs_ledger_xlsx": {
+   "type": "pdf_excel",
+   "status": "MATCH",
+   "relationship": "reconciled",
+   "strategy": "invoice_number",
+   "mismatches": [
+    {
+     "field": "line_items.count",
+     "source_value": "34",
+     "target_value": "0",
+     "status": "NOT_COMPARABLE"
+    }
+   ]
+  },
+  "scanned_vs_ledger_xlsx": {
+   "type": "pdf_excel",
+   "status": "MISMATCH",
+   "relationship": "discrepancy",
+   "strategy": "invoice_number",
+   "mismatches": [
+    {
+     "field": "total",
+     "source_value": "1971.22",
+     "target_value": "2021.22",
+     "status": "MISMATCH"
+    },
+    {
+     "field": "line_items.count",
+     "source_value": "5",
+     "target_value": "0",
+     "status": "NOT_COMPARABLE"
+    }
+   ]
+  },
+  "digital_vs_duplicate_pdf": {
+   "type": "pdf_pdf",
+   "status": "MATCH",
+   "relationship": "duplicate",
+   "strategy": "invoice_number",
+   "mismatches": []
+  },
+  "correction_and_approval": {
+   "before": {
+    "total": "1000.00",
+    "validation_status": "FAIL",
+    "review_status": "UNREVIEWED",
+    "issues": [
+     [
+      "TOTAL_MISMATCH",
+      "FAIL",
+      "total",
+      "947.16",
+      "1000.00"
+     ]
+    ]
+   },
+   "after_correction": {
+    "total": "947.16",
+    "validation_status": "PASS",
+    "review_status": "UNREVIEWED",
+    "issues": []
+   },
+   "after_approval": {
+    "status": "COMPLETED",
+    "review_status": "APPROVED"
+   }
+  },
+  "search_keyword_invoice_number": {
+   "query": {
+    "q": "HOS-2025-04817"
+   },
+   "total": 12,
+   "top": [
+    "sample_invoice_ledger.xls",
+    "sample_invoice_ledger.xls",
+    "sample_invoice_ledger.xls"
+   ]
+  },
+  "search_keyword_supplier": {
+   "query": {
+    "q": "Summit Peak"
+   },
+   "total": 11,
+   "top": [
+    "sample_invoice_ledger.xls",
+    "sample_invoice_ledger.xls",
+    "sample_invoice_ledger.xls"
+   ]
+  },
+  "search_semantic_catering": {
+   "query": {
+    "q": "catering lunch for hospital staff",
+    "mode": "semantic"
+   },
+   "total": 10,
+   "top": [
+    "sample_invoice_inconsistent.pdf",
+    "sample_financial_data.csv",
+    "sample_invoice_duplicate.pdf"
+   ]
+  },
+  "search_filter_min_total": {
+   "query": {
+    "min_total": "1500"
+   },
+   "total": 9,
+   "top": [
+    "sample_invoice_ledger.xls",
+    "sample_invoice_ledger.xls",
+    "sample_invoice_duplicate.pdf"
+   ]
+  },
+  "dashboard": {
+   "totals": {
+    "documents": 10,
+    "completed": 6,
+    "needs_review": 4,
+    "failed": 0,
+    "processing": 0,
+    "pages": 12,
+    "validation_issues": 15,
+    "retried_jobs": 0
+   },
+   "success_rate": 1.0,
+   "processing_time_ms": {
+    "avg": 612.3,
+    "p50": 223.0,
+    "p95": 1406.8,
+    "samples": 10
+   },
+   "by_status": {
+    "COMPLETED": 6,
+    "NEEDS_REVIEW": 4
+   },
+   "by_file_type": {
+    "csv": 1,
+    "image": 3,
+    "pdf": 4,
+    "xls": 1,
+    "xlsx": 1
+   },
+   "by_class": {
+    "invoice": 4,
+    "ledger": 3,
+    "receipt": 3
+   },
+   "validation_status": {
+    "FAIL": 3,
+    "NEEDS_REVIEW": 5,
+    "PASS": 13,
+    "WARNING": 2
+   },
+   "top_issues": [
+    {
+     "rule_id": "DUPLICATE_INVOICE",
+     "count": 6
+    },
+    {
+     "rule_id": "MISSING_CURRENCY",
+     "count": 3
+    },
+    {
+     "rule_id": "TOTAL_MISMATCH",
+     "count": 3
+    },
+    {
+     "rule_id": "RECONCILIATION_MISMATCH",
+     "count": 2
+    },
+    {
+     "rule_id": "DATE_AMBIGUOUS",
+     "count": 1
+    }
+   ],
+   "comparisons": {
+    "MISMATCH": 3,
+    "MATCH": 12
+   },
+   "extraction_methods": {
+    "heuristic-rules": 4,
+    "receipt-rules+total-model": 3,
+    "spreadsheet-rules": 16
+   },
+   "daily": [
+    {
+     "date": "2026-11-30",
+     "uploaded": 0,
+     "completed": 0,
+     "failed": 0
+    },
+    {
+     "date": "2026-12-01",
+     "uploaded": 0,
+     "completed": 0,
+     "failed": 0
+    },
+    {
+     "date": "2026-12-02",
+     "uploaded": 0,
+     "completed": 0,
+     "failed": 0
+    },
+    {
+     "date": "2026-12-03",
+     "uploaded": 0,
+     "completed": 0,
+     "failed": 0
+    },
+    {
+     "date": "2026-12-04",
+     "uploaded": 0,
+     "completed": 0,
+     "failed": 0
+    },
+    {
+     "date": "2026-12-05",
+     "uploaded": 0,
+     "completed": 0,
+     "failed": 0
+    },
+    {
+     "date": "2026-12-06",
+     "uploaded": 0,
+     "completed": 0,
+     "failed": 0
+    },
+    {
+     "date": "2026-12-07",
+     "uploaded": 0,
+     "completed": 0,
+     "failed": 0
+    },
+    {
+     "date": "2026-12-08",
+     "uploaded": 0,
+     "completed": 0,
+     "failed": 0
+    },
+    {
+     "date": "2026-12-09",
+     "uploaded": 0,
+     "completed": 0,
+     "failed": 0
+    },
+    {
+     "date": "2026-12-10",
+     "uploaded": 0,
+     "completed": 0,
+     "failed": 0
+    },
+    {
+     "date": "2026-12-11",
+     "uploaded": 0,
+     "completed": 0,
+     "failed": 0
+    },
+    {
+     "date": "2026-12-12",
+     "uploaded": 0,
+     "completed": 0,
+     "failed": 0
+    },
+    {
+     "date": "2026-12-13",
+     "uploaded": 10,
+     "completed": 10,
+     "failed": 0
+    }
+   ],
+   "config": {
+    "llm_provider": "heuristic",
+    "llm_model": null,
+    "embedding_provider": "hashing",
+    "ocr_engine": "tesseract",
+    "queue_mode": "celery",
+    "storage_backend": "local"
+   }
+  }
+ }
+}

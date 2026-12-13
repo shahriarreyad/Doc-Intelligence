@@ -6,7 +6,7 @@ DocuMind AI reads invoices, receipts and spreadsheets. It extracts their financi
 
 ![stack](https://img.shields.io/badge/FastAPI-Celery-blue) ![stack](https://img.shields.io/badge/PostgreSQL-pgvector-336791) ![stack](https://img.shields.io/badge/Next.js-15-black)
 
-> **Honesty notes.** Without an API key, extraction uses a deterministic rule-based extractor. It is labelled `heuristic-rules` on every record and is never presented as an LLM. LLM extraction (OpenAI or any OpenAI-compatible endpoint) is implemented and unit-tested with a mocked transport, but it was **not** run against a real API for the evaluation. The project is **prepared** for Render but was **not deployed** as part of this work. All evaluation numbers come from `scripts/evaluate.py` runs on the machine described in the report.
+> **Honesty notes.** Without an API key, extraction uses a deterministic rule-based extractor. It is labelled `heuristic-rules` on every record and is never presented as an LLM. LLM extraction (OpenAI or any OpenAI-compatible endpoint) is implemented and unit-tested with a mocked transport, but it was **not** run against a real API for the evaluation. The project is deployed on Render's free plan (frontend https://documind-frontend-lxyj.onrender.com, API https://documind-api-o8us.onrender.com); see [docs/RENDER_DEPLOYMENT.md](docs/RENDER_DEPLOYMENT.md). "Semantic" search uses local hashing embeddings (lexical similarity) unless an embedding API is configured. All evaluation numbers come from `scripts/evaluate.py` runs on the machine described in the report.
 
 ## Contents
 
@@ -192,13 +192,24 @@ docker-compose.yml   local stack
 
 ## Documentation
 
-- [Architecture](docs/architecture.md)
-- [Database schema and ER diagram](docs/database-schema.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Database schema and ER diagram](docs/DATABASE_SCHEMA.md)
 - [API guide](docs/API_GUIDE.md)
 - [Dataset sources](docs/DATASET_SOURCES.md)
 - [Evaluation report](docs/EVALUATION_REPORT.md)
 - [Render deployment](docs/RENDER_DEPLOYMENT.md)
 - [AI disclosure](docs/AI_DISCLOSURE.md)
+- [Testing report](docs/TESTING_REPORT.md)
+- [Model card (receipt-total model)](docs/MODEL_CARD.md)
+- [Submission checklist](docs/SUBMISSION_CHECKLIST.md)
+
+### Demo
+
+- Sample files: [demo-assets/](demo-assets/) (synthetic, fictional): invoices (digital, scanned, duplicate, inconsistent PDFs), receipts (JPG, PNG, TIFF), spreadsheets (XLSX, XLS, CSV). Regenerate with `python scripts/make_demo_assets.py`.
+- [Sample data guide and expected outcomes](docs/SAMPLE_DATA_GUIDE.md)
+- [Feature inventory](docs/DEMO_FEATURE_INVENTORY.md)
+- [Demo recording guide (5–7 min script)](docs/DEMO_RECORDING_GUIDE.md) and [recording checklist](docs/DEMO_RECORDING_CHECKLIST.md)
+- Isolated demo environment: `sh scripts/reset_demo_db.sh`, then `python scripts/demo_dry_run.py --seed` (uses the `documind_demo` database; your normal data is untouched)
 
 ## Known limitations
 

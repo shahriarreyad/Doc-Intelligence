@@ -1,0 +1,19 @@
+# Demo override: the same stack, but the API and worker use a separate, empty database and file volume,
+# so recordings start clean and existing data in "documind" is never touched.
+#   docker compose exec db createdb -U documind documind_demo        # once
+#   docker compose -f docker-compose.yml -f docker-compose.demo.yml up -d api worker frontend
+# Back to the normal database:  docker compose up -d api worker
+services:
+  api:
+    environment:
+      DATABASE_URL: postgresql+psycopg://documind:documind@db:5432/documind_demo
+    volumes:
+      - demo_storage:/data/storage
+  worker:
+    environment:
+      DATABASE_URL: postgresql+psycopg://documind:documind@db:5432/documind_demo
+    volumes:
+      - demo_storage:/data/storage
+
+volumes:
+  demo_storage:

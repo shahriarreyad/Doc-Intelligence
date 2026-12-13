@@ -1,0 +1,898 @@
+{
+ "generator": "scripts/make_demo_assets.py",
+ "note": "all companies, people and amounts are fictional",
+ "invoices": {
+  "sample_invoice_digital.pdf": {
+   "id": "demo-digital",
+   "invoice_number": "HOS-2025-04817",
+   "invoice_date": "2025-03-14",
+   "supplier_name": "Harborline Office Supplies Ltd",
+   "supplier_address": "14 Quayside Road, Port Avalon 20410",
+   "customer_name": "Crescent Valley Logistics Inc",
+   "currency": "USD",
+   "tax_rate": "8",
+   "subtotal": "2054.90",
+   "discount": null,
+   "shipping": null,
+   "tax": "164.39",
+   "total": "2219.29",
+   "line_items": [
+    {
+     "description": "A4 copy paper, 80 gsm (box of 5 reams)",
+     "quantity": "5",
+     "unit_price": "38.50",
+     "amount": "192.50"
+    },
+    {
+     "description": "Ballpoint pens, blue (pack of 50)",
+     "quantity": "10",
+     "unit_price": "12.90",
+     "amount": "129.00"
+    },
+    {
+     "description": "Stapler, heavy duty",
+     "quantity": "2",
+     "unit_price": "24.75",
+     "amount": "49.50"
+    },
+    {
+     "description": "Staples 26/6 (box of 5000)",
+     "quantity": "20",
+     "unit_price": "3.20",
+     "amount": "64.00"
+    },
+    {
+     "description": "Lever arch file, black",
+     "quantity": "12",
+     "unit_price": "4.15",
+     "amount": "49.80"
+    },
+    {
+     "description": "Sticky notes 76x76 mm (12 pads)",
+     "quantity": "6",
+     "unit_price": "9.60",
+     "amount": "57.60"
+    },
+    {
+     "description": "Whiteboard markers (set of 8)",
+     "quantity": "4",
+     "unit_price": "11.40",
+     "amount": "45.60"
+    },
+    {
+     "description": "Desk organiser, mesh",
+     "quantity": "3",
+     "unit_price": "18.30",
+     "amount": "54.90"
+    },
+    {
+     "description": "Printer toner, black (high yield)",
+     "quantity": "2",
+     "unit_price": "89.00",
+     "amount": "178.00"
+    },
+    {
+     "description": "Laminating pouches A4 (100)",
+     "quantity": "5",
+     "unit_price": "15.75",
+     "amount": "78.75"
+    },
+    {
+     "description": "Document wallets (pack of 25)",
+     "quantity": "8",
+     "unit_price": "8.95",
+     "amount": "71.60"
+    },
+    {
+     "description": "Highlighters, assorted (pack of 6)",
+     "quantity": "6",
+     "unit_price": "5.80",
+     "amount": "34.80"
+    },
+    {
+     "description": "Paper shredder bags (pack of 20)",
+     "quantity": "3",
+     "unit_price": "14.20",
+     "amount": "42.60"
+    },
+    {
+     "description": "Envelopes C4, self-seal (250)",
+     "quantity": "4",
+     "unit_price": "21.60",
+     "amount": "86.40"
+    },
+    {
+     "description": "Correction tape (pack of 10)",
+     "quantity": "2",
+     "unit_price": "13.50",
+     "amount": "27.00"
+    },
+    {
+     "description": "USB flash drive 64 GB",
+     "quantity": "10",
+     "unit_price": "16.90",
+     "amount": "169.00"
+    },
+    {
+     "description": "Desk lamp, LED",
+     "quantity": "1",
+     "unit_price": "32.40",
+     "amount": "32.40"
+    },
+    {
+     "description": "Cable ties, nylon (pack of 100)",
+     "quantity": "6",
+     "unit_price": "4.60",
+     "amount": "27.60"
+    },
+    {
+     "description": "Packing tape, clear (6 rolls)",
+     "quantity": "4",
+     "unit_price": "10.80",
+     "amount": "43.20"
+    },
+    {
+     "description": "Archive storage boxes (pack of 10)",
+     "quantity": "2",
+     "unit_price": "27.30",
+     "amount": "54.60"
+    },
+    {
+     "description": "Clipboard, A4 foldover",
+     "quantity": "5",
+     "unit_price": "6.25",
+     "amount": "31.25"
+    },
+    {
+     "description": "Scissors, 21 cm",
+     "quantity": "3",
+     "unit_price": "3.95",
+     "amount": "11.85"
+    },
+    {
+     "description": "Hole punch, 2-hole",
+     "quantity": "2",
+     "unit_price": "9.10",
+     "amount": "18.20"
+    },
+    {
+     "description": "Bulldog clips 51 mm (pack of 10)",
+     "quantity": "10",
+     "unit_price": "4.40",
+     "amount": "44.00"
+    },
+    {
+     "description": "Notebook A5, ruled",
+     "quantity": "24",
+     "unit_price": "2.85",
+     "amount": "68.40"
+    },
+    {
+     "description": "Label printer tape 12 mm",
+     "quantity": "3",
+     "unit_price": "17.60",
+     "amount": "52.80"
+    },
+    {
+     "description": "Calculator, desktop 12-digit",
+     "quantity": "2",
+     "unit_price": "19.90",
+     "amount": "39.80"
+    },
+    {
+     "description": "Rubber bands, assorted (500 g)",
+     "quantity": "1",
+     "unit_price": "6.70",
+     "amount": "6.70"
+    },
+    {
+     "description": "Index dividers A4, 1-10",
+     "quantity": "12",
+     "unit_price": "3.30",
+     "amount": "39.60"
+    },
+    {
+     "description": "Monitor stand, adjustable",
+     "quantity": "1",
+     "unit_price": "45.00",
+     "amount": "45.00"
+    },
+    {
+     "description": "Mouse mat, gel wrist rest",
+     "quantity": "4",
+     "unit_price": "8.20",
+     "amount": "32.80"
+    },
+    {
+     "description": "Keyboard cleaning kit",
+     "quantity": "2",
+     "unit_price": "7.45",
+     "amount": "14.90"
+    },
+    {
+     "description": "Wireless mouse",
+     "quantity": "6",
+     "unit_price": "22.50",
+     "amount": "135.00"
+    },
+    {
+     "description": "Paper clips 33 mm (box of 1000)",
+     "quantity": "5",
+     "unit_price": "5.15",
+     "amount": "25.75"
+    }
+   ],
+   "layout": "classic",
+   "anomalies": [],
+   "files": {},
+   "notes": null
+  },
+  "sample_invoice_scanned.pdf": {
+   "id": "demo-scanned",
+   "invoice_number": "SPE-7731",
+   "invoice_date": "2025-02-27",
+   "supplier_name": "Summit Peak Engineering Pte Ltd",
+   "supplier_address": "88 Foundry Lane, Westbrook 40322",
+   "customer_name": "Northgate Retail Group",
+   "currency": "USD",
+   "tax_rate": "8",
+   "subtotal": "1825.20",
+   "discount": null,
+   "shipping": null,
+   "tax": "146.02",
+   "total": "1971.22",
+   "line_items": [
+    {
+     "description": "Site survey and measurements",
+     "quantity": "1",
+     "unit_price": "450.00",
+     "amount": "450.00"
+    },
+    {
+     "description": "Steel bracket fabrication",
+     "quantity": "12",
+     "unit_price": "36.50",
+     "amount": "438.00"
+    },
+    {
+     "description": "Installation labour (hours)",
+     "quantity": "16",
+     "unit_price": "42.00",
+     "amount": "672.00"
+    },
+    {
+     "description": "Anchor bolts M12 (box)",
+     "quantity": "3",
+     "unit_price": "28.40",
+     "amount": "85.20"
+    },
+    {
+     "description": "Safety inspection report",
+     "quantity": "1",
+     "unit_price": "180.00",
+     "amount": "180.00"
+    }
+   ],
+   "layout": "modern",
+   "anomalies": [],
+   "files": {},
+   "notes": null
+  },
+  "sample_invoice_duplicate.pdf": {
+   "id": "demo-duplicate",
+   "invoice_number": "HOS-2025-04817",
+   "invoice_date": "2025-03-14",
+   "supplier_name": "Harborline Office Supplies Ltd",
+   "supplier_address": "14 Quayside Road, Port Avalon 20410",
+   "customer_name": "Crescent Valley Logistics Inc",
+   "currency": "USD",
+   "tax_rate": "8",
+   "subtotal": "2054.90",
+   "discount": null,
+   "shipping": null,
+   "tax": "164.39",
+   "total": "2219.29",
+   "line_items": [
+    {
+     "description": "A4 copy paper, 80 gsm (box of 5 reams)",
+     "quantity": "5",
+     "unit_price": "38.50",
+     "amount": "192.50"
+    },
+    {
+     "description": "Ballpoint pens, blue (pack of 50)",
+     "quantity": "10",
+     "unit_price": "12.90",
+     "amount": "129.00"
+    },
+    {
+     "description": "Stapler, heavy duty",
+     "quantity": "2",
+     "unit_price": "24.75",
+     "amount": "49.50"
+    },
+    {
+     "description": "Staples 26/6 (box of 5000)",
+     "quantity": "20",
+     "unit_price": "3.20",
+     "amount": "64.00"
+    },
+    {
+     "description": "Lever arch file, black",
+     "quantity": "12",
+     "unit_price": "4.15",
+     "amount": "49.80"
+    },
+    {
+     "description": "Sticky notes 76x76 mm (12 pads)",
+     "quantity": "6",
+     "unit_price": "9.60",
+     "amount": "57.60"
+    },
+    {
+     "description": "Whiteboard markers (set of 8)",
+     "quantity": "4",
+     "unit_price": "11.40",
+     "amount": "45.60"
+    },
+    {
+     "description": "Desk organiser, mesh",
+     "quantity": "3",
+     "unit_price": "18.30",
+     "amount": "54.90"
+    },
+    {
+     "description": "Printer toner, black (high yield)",
+     "quantity": "2",
+     "unit_price": "89.00",
+     "amount": "178.00"
+    },
+    {
+     "description": "Laminating pouches A4 (100)",
+     "quantity": "5",
+     "unit_price": "15.75",
+     "amount": "78.75"
+    },
+    {
+     "description": "Document wallets (pack of 25)",
+     "quantity": "8",
+     "unit_price": "8.95",
+     "amount": "71.60"
+    },
+    {
+     "description": "Highlighters, assorted (pack of 6)",
+     "quantity": "6",
+     "unit_price": "5.80",
+     "amount": "34.80"
+    },
+    {
+     "description": "Paper shredder bags (pack of 20)",
+     "quantity": "3",
+     "unit_price": "14.20",
+     "amount": "42.60"
+    },
+    {
+     "description": "Envelopes C4, self-seal (250)",
+     "quantity": "4",
+     "unit_price": "21.60",
+     "amount": "86.40"
+    },
+    {
+     "description": "Correction tape (pack of 10)",
+     "quantity": "2",
+     "unit_price": "13.50",
+     "amount": "27.00"
+    },
+    {
+     "description": "USB flash drive 64 GB",
+     "quantity": "10",
+     "unit_price": "16.90",
+     "amount": "169.00"
+    },
+    {
+     "description": "Desk lamp, LED",
+     "quantity": "1",
+     "unit_price": "32.40",
+     "amount": "32.40"
+    },
+    {
+     "description": "Cable ties, nylon (pack of 100)",
+     "quantity": "6",
+     "unit_price": "4.60",
+     "amount": "27.60"
+    },
+    {
+     "description": "Packing tape, clear (6 rolls)",
+     "quantity": "4",
+     "unit_price": "10.80",
+     "amount": "43.20"
+    },
+    {
+     "description": "Archive storage boxes (pack of 10)",
+     "quantity": "2",
+     "unit_price": "27.30",
+     "amount": "54.60"
+    },
+    {
+     "description": "Clipboard, A4 foldover",
+     "quantity": "5",
+     "unit_price": "6.25",
+     "amount": "31.25"
+    },
+    {
+     "description": "Scissors, 21 cm",
+     "quantity": "3",
+     "unit_price": "3.95",
+     "amount": "11.85"
+    },
+    {
+     "description": "Hole punch, 2-hole",
+     "quantity": "2",
+     "unit_price": "9.10",
+     "amount": "18.20"
+    },
+    {
+     "description": "Bulldog clips 51 mm (pack of 10)",
+     "quantity": "10",
+     "unit_price": "4.40",
+     "amount": "44.00"
+    },
+    {
+     "description": "Notebook A5, ruled",
+     "quantity": "24",
+     "unit_price": "2.85",
+     "amount": "68.40"
+    },
+    {
+     "description": "Label printer tape 12 mm",
+     "quantity": "3",
+     "unit_price": "17.60",
+     "amount": "52.80"
+    },
+    {
+     "description": "Calculator, desktop 12-digit",
+     "quantity": "2",
+     "unit_price": "19.90",
+     "amount": "39.80"
+    },
+    {
+     "description": "Rubber bands, assorted (500 g)",
+     "quantity": "1",
+     "unit_price": "6.70",
+     "amount": "6.70"
+    },
+    {
+     "description": "Index dividers A4, 1-10",
+     "quantity": "12",
+     "unit_price": "3.30",
+     "amount": "39.60"
+    },
+    {
+     "description": "Monitor stand, adjustable",
+     "quantity": "1",
+     "unit_price": "45.00",
+     "amount": "45.00"
+    },
+    {
+     "description": "Mouse mat, gel wrist rest",
+     "quantity": "4",
+     "unit_price": "8.20",
+     "amount": "32.80"
+    },
+    {
+     "description": "Keyboard cleaning kit",
+     "quantity": "2",
+     "unit_price": "7.45",
+     "amount": "14.90"
+    },
+    {
+     "description": "Wireless mouse",
+     "quantity": "6",
+     "unit_price": "22.50",
+     "amount": "135.00"
+    },
+    {
+     "description": "Paper clips 33 mm (box of 1000)",
+     "quantity": "5",
+     "unit_price": "5.15",
+     "amount": "25.75"
+    }
+   ],
+   "layout": "classic",
+   "anomalies": [],
+   "files": {},
+   "notes": null,
+   "duplicate_of_file": "sample_invoice_digital.pdf"
+  },
+  "sample_invoice_inconsistent.pdf": {
+   "id": "demo-inconsistent",
+   "invoice_number": "BMC-1092",
+   "invoice_date": "2025-03-03",
+   "supplier_name": "Blue Meadow Catering Co.",
+   "supplier_address": "5 Orchard Street, Lakeview 30118",
+   "customer_name": "Riverside Medical Centre",
+   "currency": "USD",
+   "tax_rate": "8",
+   "subtotal": "877.00",
+   "discount": null,
+   "shipping": null,
+   "tax": "70.16",
+   "total": "1000.00",
+   "line_items": [
+    {
+     "description": "Staff lunch buffet (per person)",
+     "quantity": "40",
+     "unit_price": "14.50",
+     "amount": "580.00"
+    },
+    {
+     "description": "Fresh fruit platters",
+     "quantity": "6",
+     "unit_price": "22.00",
+     "amount": "132.00"
+    },
+    {
+     "description": "Coffee and tea service",
+     "quantity": "40",
+     "unit_price": "3.25",
+     "amount": "130.00"
+    },
+    {
+     "description": "Delivery and setup",
+     "quantity": "1",
+     "unit_price": "35.00",
+     "amount": "35.00"
+    }
+   ],
+   "layout": "compact",
+   "anomalies": [
+    "total_mismatch"
+   ],
+   "files": {},
+   "notes": null,
+   "correct_total": "947.16"
+  }
+ },
+ "receipts": {
+  "sample_receipt.jpg": {
+   "date": "2025-03-08",
+   "date_printed": "08/03/2025",
+   "time": "18:42",
+   "receipt_no": "GL-208815",
+   "cashier": "AISHA",
+   "items": [
+    [
+     "FRESH MILK 1L",
+     2,
+     "6.90"
+    ],
+    [
+     "WHOLEMEAL BREAD",
+     1,
+     "4.50"
+    ],
+    [
+     "FREE RANGE EGGS 10S",
+     1,
+     "8.20"
+    ],
+    [
+     "BANANAS 1KG",
+     1,
+     "4.40"
+    ]
+   ],
+   "subtotal": "30.90",
+   "tax_rate": "6",
+   "tax": "1.85",
+   "total": "32.75",
+   "payment": [
+    [
+     "CASH",
+     "50.00"
+    ],
+    [
+     "CHANGE",
+     "17.25"
+    ]
+   ],
+   "currency": "MYR",
+   "store": "GREENLEAF MINI MART SDN BHD"
+  },
+  "sample_receipt.png": {
+   "date": "2025-02-19",
+   "date_printed": "19/02/2025",
+   "time": "09:15",
+   "receipt_no": "KC-55021",
+   "cashier": "MARCUS",
+   "items": [
+    [
+     "FLAT WHITE",
+     2,
+     "9.50"
+    ],
+    [
+     "BUTTER CROISSANT",
+     2,
+     "6.80"
+    ],
+    [
+     "MINERAL WATER",
+     1,
+     "3.00"
+    ]
+   ],
+   "subtotal": "35.60",
+   "tax_rate": "6",
+   "tax": "2.14",
+   "total": "37.74",
+   "payment": [
+    [
+     "CARD (VISA ****4821)",
+     "37.74"
+    ]
+   ],
+   "currency": "MYR",
+   "store": "KOPI CORNER CAFE"
+  },
+  "sample_receipt.tiff": {
+   "date": "2025-01-30",
+   "date_printed": "30/01/2025",
+   "time": "14:07",
+   "receipt_no": "BH-90342",
+   "cashier": "RAVI",
+   "items": [
+    [
+     "LED BULB 9W (4 PACK)",
+     2,
+     "12.90"
+    ],
+    [
+     "MASKING TAPE 24MM",
+     3,
+     "3.60"
+    ],
+    [
+     "SANDPAPER ASSORTED",
+     1,
+     "6.50"
+    ]
+   ],
+   "subtotal": "43.10",
+   "tax_rate": "6",
+   "tax": "2.59",
+   "total": "45.69",
+   "payment": [
+    [
+     "CASH",
+     "50.00"
+    ],
+    [
+     "CHANGE",
+     "4.31"
+    ]
+   ],
+   "currency": "MYR",
+   "store": "BRIGHTSTAR HARDWARE SDN BHD"
+  }
+ },
+ "spreadsheets": {
+  "sample_invoice_ledger.xlsx": {
+   "headers": [
+    "Invoice Number",
+    "Invoice Date",
+    "Supplier",
+    "Customer",
+    "Currency",
+    "Subtotal",
+    "Tax",
+    "Total"
+   ],
+   "rows": [
+    [
+     "HOS-2025-04817",
+     "2025-03-14",
+     "Harborline Office Supplies Ltd",
+     "Crescent Valley Logistics Inc",
+     "USD",
+     "2054.90",
+     "164.39",
+     "2219.29"
+    ],
+    [
+     "SPE-7731",
+     "2025-02-27",
+     "Summit Peak Engineering Pte Ltd",
+     "Northgate Retail Group",
+     "USD",
+     "1825.20",
+     "146.02",
+     "2021.22"
+    ],
+    [
+     "ACM-3301",
+     "2025-03-02",
+     "Acorn Cleaning Services",
+     "Crescent Valley Logistics Inc",
+     "USD",
+     "320.00",
+     "25.60",
+     "345.60"
+    ],
+    [
+     "TLX-0457",
+     "2025-03-09",
+     "Tidelux Printing House",
+     "Northgate Retail Group",
+     "USD",
+     "1180.00",
+     "94.40",
+     "1274.40"
+    ],
+    [
+     "WFP-2210",
+     "2025-03-11",
+     "Westfield Packaging Co",
+     "Riverside Medical Centre",
+     "USD",
+     "512.50",
+     "41.00",
+     "553.50"
+    ]
+   ],
+   "matching_row": "HOS-2025-04817",
+   "mismatched_row": "SPE-7731",
+   "mismatch": {
+    "field": "total",
+    "ledger": "2021.22",
+    "invoice": "1971.22"
+   }
+  },
+  "sample_invoice_ledger.xls": {
+   "headers": [
+    "Invoice Number",
+    "Invoice Date",
+    "Supplier",
+    "Customer",
+    "Currency",
+    "Subtotal",
+    "Tax",
+    "Total"
+   ],
+   "rows": [
+    [
+     "HOS-2025-04817",
+     "2025-03-14",
+     "Harborline Office Supplies Ltd",
+     "Crescent Valley Logistics Inc",
+     "USD",
+     "2054.90",
+     "164.39",
+     "2219.29"
+    ],
+    [
+     "SPE-7731",
+     "2025-02-27",
+     "Summit Peak Engineering Pte Ltd",
+     "Northgate Retail Group",
+     "USD",
+     "1825.20",
+     "146.02",
+     "2021.22"
+    ],
+    [
+     "ACM-3301",
+     "2025-03-02",
+     "Acorn Cleaning Services",
+     "Crescent Valley Logistics Inc",
+     "USD",
+     "320.00",
+     "25.60",
+     "345.60"
+    ],
+    [
+     "TLX-0457",
+     "2025-03-09",
+     "Tidelux Printing House",
+     "Northgate Retail Group",
+     "USD",
+     "1180.00",
+     "94.40",
+     "1274.40"
+    ],
+    [
+     "WFP-2210",
+     "2025-03-11",
+     "Westfield Packaging Co",
+     "Riverside Medical Centre",
+     "USD",
+     "512.50",
+     "41.00",
+     "553.50"
+    ]
+   ],
+   "matching_row": "HOS-2025-04817",
+   "mismatched_row": "SPE-7731",
+   "mismatch": {
+    "field": "total",
+    "ledger": "2021.22",
+    "invoice": "1971.22"
+   },
+   "note": "same records as the .xlsx, in the legacy BIFF format"
+  },
+  "sample_financial_data.csv": {
+   "headers": [
+    "Invoice Number",
+    "Invoice Date",
+    "Supplier",
+    "Customer",
+    "Currency",
+    "Subtotal",
+    "Tax",
+    "Total"
+   ],
+   "rows": [
+    [
+     "ORC-5512",
+     "2025-04-02",
+     "Orchid Courier Services",
+     "Crescent Valley Logistics Inc",
+     "USD",
+     "240.00",
+     "19.20",
+     "259.20"
+    ],
+    [
+     "PLM-0871",
+     "2025-04-04",
+     "Palmetto IT Solutions",
+     "Northgate Retail Group",
+     "USD",
+     "1650.00",
+     "132.00",
+     "1782.00"
+    ],
+    [
+     "GRV-3340",
+     "2025-04-07",
+     "Greystone Facilities Ltd",
+     "Riverside Medical Centre",
+     "USD",
+     "875.40",
+     "70.03",
+     "945.43"
+    ],
+    [
+     "SNW-1208",
+     "2025-04-10",
+     "Snowfield Water Co",
+     "Crescent Valley Logistics Inc",
+     "USD",
+     "96.50",
+     "7.72",
+     "104.22"
+    ],
+    [
+     "KTR-6604",
+     "2025-04-15",
+     "Kestrel Travel Agency",
+     "Northgate Retail Group",
+     "USD",
+     "2310.00",
+     "184.80",
+     "2494.80"
+    ],
+    [
+     "MPL-2291",
+     "2025-04-18",
+     "Maple Leaf Stationers",
+     "Riverside Medical Centre",
+     "USD",
+     "128.75",
+     "10.30",
+     "139.05"
+    ]
+   ]
+  }
+ }
+}

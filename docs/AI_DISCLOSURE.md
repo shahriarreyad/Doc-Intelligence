@@ -34,3 +34,31 @@ Every extracted record stores `extraction_method` (`llm:openai`, `heuristic-rule
 - Document content is treated as untrusted. It is delimited, injection-style instructions are ignored, and the output is validated against a strict schema. Invalid output is rejected and never stored silently.
 - Large documents are never sent whole to an LLM. Only the selected relevant pages are sent, within a character budget.
 - Data sent to an LLM provider is the selected document text only. Do not enable an external LLM for documents your policy forbids sending to third parties.
+
+## Prompts given to the coding assistant
+
+The developer drove the work with written task prompts, roughly in this order:
+1. build the platform from the assessment specification (upload, OCR, extraction, validation, verification, review, search, dashboard);
+2. a UI and ML improvement pass (evidence highlighting, field status, receipt rules);
+3. train a receipt-total model on public data and report it honestly;
+4. push to GitHub and deploy on Render's free plan;
+5. prepare a demo recording kit;
+6. finalise the submission package.
+
+Every prompt carried the same constraints: do not fabricate metrics; do not claim untested features work; never hardcode or commit secrets; use only fictional sample data.
+
+The runtime prompt for LLM extraction is versioned in the backend: each record stores its prompt version.
+
+## Human involvement
+
+The developer (Rahat Shahriar Reyad):
+- set the requirements and priorities;
+- reviewed the outputs and asked for corrections;
+- supplied the Render API key and accounts outside the repository;
+- made the decisions about hosting, the scope of the demo and what to submit.
+
+## Limitations of the AI-assisted work
+
+- **Possible missed bugs.** The code was AI-written. Tests and manual checks cover the main flows, not every path.
+- **Rule tuning leaked into the evaluation.** Some extraction rules were tuned after inspecting public-dataset results, as noted above.
+- **No real LLM or embedding API was evaluated.** Both were tested only with a mock or local hashing embeddings.

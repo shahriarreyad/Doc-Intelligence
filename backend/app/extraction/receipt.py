@@ -64,7 +64,7 @@ SERVICE_LABEL = re.compile(r"\bservice\b(?!\s*tax)|\bsvc\b|\bsc\b\s", re.I)
 PAYMENT_LABEL = re.compile(r"\b(cash|tunai|visa|master(card)?|debit|credit|card|amex|e-?wallet|gopay|ovo|tendered|paid|payment|bayar)\b", re.I)
 CHANGE_LABEL = re.compile(r"\b(change|kembali(an)?|balance\s*returned)\b", re.I)
 NON_ITEM = re.compile(
-    r"total|sub\s*total|\btax\b|\bgst\b|\bvat\b|ppn|pb1|service|cash|change|kembali|tunai|card|visa|master|debit|credit|"
+    r"total|sub\s*total|\btax\b|\bgst\b|\bsst\b|\bvat\b|ppn|pb1|service|cash|change|kembali|tunai|card|visa|master|debit|credit|"
     r"round|disc|diskon|saving|tender|balance|payment|bayar|qty\s*:|items?\s*:|change|thank|terima|kasih|member|point",
     re.I,
 )

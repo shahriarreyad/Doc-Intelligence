@@ -146,3 +146,10 @@ def test_total_label_that_includes_currency_prefix():
     # "Total Rp" is one label; the amount after it must still be found (CORD development regression)
     assert Decimal(_receipt("RESTO\nNasi 39.000\nTotal Rp. 39.000 Cash Rp. 50.000\n").total.value.split()[-1].replace(".", "")) == Decimal("39000")
     assert _receipt("KOPI\nTotal Rp 39.600\n").total.value is not None
+
+
+def test_sst_line_is_not_a_line_item():
+    # Malaysian sales tax (SST) is a tax line, not a purchased item. With two-line item rows (description,
+    # then "qty x price amount") the SST row was the only "item" left, which raised a false SUBTOTAL_MISMATCH.
+    raw = _receipt("SHOP SDN BHD\nFRESH MILK 1L\n  2 x 6.90 13.80\nSUBTOTAL 13.80\nSST 6% 0.83\nTOTAL 14.63\n")
+    assert all("SST" not in (li.description or "") for li in raw.line_items)

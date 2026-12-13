@@ -1,0 +1,7 @@
+Invoice Number,Invoice Date,Supplier,Customer,Currency,Subtotal,Tax,Total
+ORC-5512,2025-04-02,Orchid Courier Services,Crescent Valley Logistics Inc,USD,240.00,19.20,259.20
+PLM-0871,2025-04-04,Palmetto IT Solutions,Northgate Retail Group,USD,1650.00,132.00,1782.00
+GRV-3340,2025-04-07,Greystone Facilities Ltd,Riverside Medical Centre,USD,875.40,70.03,945.43
+SNW-1208,2025-04-10,Snowfield Water Co,Crescent Valley Logistics Inc,USD,96.50,7.72,104.22
+KTR-6604,2025-04-15,Kestrel Travel Agency,Northgate Retail Group,USD,2310.00,184.80,2494.80
+MPL-2291,2025-04-18,Maple Leaf Stationers,Riverside Medical Centre,USD,128.75,10.30,139.05
