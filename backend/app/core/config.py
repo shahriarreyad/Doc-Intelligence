@@ -36,6 +36,10 @@ class Settings(BaseSettings):
     access_token_expire_minutes: int = 60 * 12
     bootstrap_admin_email: str | None = "admin@documind.local"
     bootstrap_admin_password: str | None = None  # admin is only created when set
+    # Public demo account (reviewer role). Created at startup when both are set; the login page
+    # shows these credentials via GET /auth/demo. Leave unset to disable.
+    demo_account_email: str | None = None
+    demo_account_password: str | None = None
     allow_registration: bool = True
     rate_limit_per_minute: int = 120
     upload_rate_limit_per_minute: int = 30

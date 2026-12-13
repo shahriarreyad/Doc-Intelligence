@@ -54,6 +54,8 @@ services:
       LOCAL_STORAGE_PATH: /data/storage
       SECRET_KEY: ${SECRET_KEY:-local-compose-dev-secret}
       BOOTSTRAP_ADMIN_PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD:-}
+      DEMO_ACCOUNT_EMAIL: ${DEMO_ACCOUNT_EMAIL:-}
+      DEMO_ACCOUNT_PASSWORD: ${DEMO_ACCOUNT_PASSWORD:-}
     ports:
       - "8001:8000"
     volumes:

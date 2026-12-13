@@ -55,6 +55,16 @@ def register(body: RegisterRequest, db: Session = Depends(get_db)) -> TokenRespo
     return _token(user)
 
 
+@router.get("/demo")
+def demo_account() -> dict:
+    """Public demo credentials (reviewer role), configured on the server; disabled when unset."""
+    s = get_settings()
+    if not (s.demo_account_email and s.demo_account_password):
+        return {"enabled": False}
+    return {"enabled": True, "email": s.demo_account_email.lower(), "password": s.demo_account_password,
+            "role": UserRole.REVIEWER.value}
+
+
 @router.post("/login", response_model=TokenResponse, dependencies=[Depends(auth_rate_limit)])
 def login(body: LoginRequest, db: Session = Depends(get_db)) -> TokenResponse:
     return _token(_authenticate(db, body.email, body.password))

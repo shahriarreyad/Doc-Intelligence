@@ -190,6 +190,18 @@ render.yaml          Render Blueprint (free demo); render.production.yaml = paid
 docker-compose.yml   local stack
 ```
 
+## Demo login
+
+Both the local app (http://localhost:3000) and the hosted app (https://documind-frontend-lxyj.onrender.com) have the same public demo account, with the **reviewer** role (no admin rights):
+
+| Email | Password |
+|---|---|
+| `demo@documind.local` | `DemoReviewer-2026` |
+
+On the login page, click **Login as Demo** in the "Try Demo Account" box, or use **Copy Credentials**.
+
+The account is created at API startup from the server settings `DEMO_ACCOUNT_EMAIL` and `DEMO_ACCOUNT_PASSWORD` (in `.env` locally; as environment variables on Render). An existing account is never modified. The login page reads the credentials from `GET /api/v1/auth/demo`, so nothing is hardcoded in the frontend. Leave both variables empty to disable the demo account.
+
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md)

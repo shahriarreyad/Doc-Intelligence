@@ -36,6 +36,19 @@ def bootstrap_admin() -> None:
             log.info("bootstrap admin account created")
 
 
+def bootstrap_demo_account() -> None:
+    """Create the public demo reviewer if configured. An existing account is never modified."""
+    s = get_settings()
+    if not (s.demo_account_email and s.demo_account_password):
+        return
+    with session_scope() as session:
+        exists = session.scalars(select(User).where(func.lower(User.email) == s.demo_account_email.lower())).first()
+        if exists is None:
+            session.add(User(email=s.demo_account_email.lower(), full_name="Demo Reviewer",
+                             hashed_password=hash_password(s.demo_account_password), role=UserRole.REVIEWER.value))
+            log.info("demo reviewer account created")
+
+
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     configure_logging()
@@ -44,6 +57,7 @@ async def lifespan(_: FastAPI):
         raise RuntimeError("SECRET_KEY must be set in production")
     try:
         bootstrap_admin()
+        bootstrap_demo_account()
     except Exception as exc:  # DB may not be migrated yet; readiness probe will report it
         log.warning("bootstrap admin skipped: %s", exc)
     yield
