@@ -1,5 +1,7 @@
 # Deploying to Render
 
+> **Free demo:** `render.yaml` uses only free plans (no card): API + frontend web services and a free PostgreSQL. Processing runs inside the API. The paid production setup is `render.production.yaml`. Free instances have 0.1 CPU, so OCR of a scanned receipt takes minutes; digital PDFs, Excel and CSV are fast.
+
 > **Status:** deployment to Render has been **prepared but not performed**. The Blueprint (`render.yaml`), the Dockerfiles and the configuration were written and the images were built locally, but nothing was deployed to a Render account as part of this work. Follow the steps below and use the verification checklist before calling a deployment successful.
 
 ## What gets created

@@ -184,7 +184,7 @@ scripts/             generate_invoices.py, download_datasets.py, evaluate.py
 data/                datasets (gitignored; see data/README.md)
 reports/             evaluation outputs
 docs/                architecture, schema, API, datasets, deployment, evaluation, AI disclosure
-render.yaml          Render Blueprint
+render.yaml          Render Blueprint (free demo); render.production.yaml = paid production
 docker-compose.yml   local stack
 ```
 

@@ -1,78 +1,52 @@
-# Render Blueprint for DocuMind AI.
-# See docs/RENDER_DEPLOYMENT.md for the full walkthrough, plan notes and verification steps.
+# Render Blueprint for DocuMind AI - FREE DEMO (no payment needed).
+# The production setup with a Celery worker, a Redis broker and S3 storage is render.production.yaml.
 #
-# Services: Next.js frontend (web), FastAPI API (web), Celery worker (background worker),
-# PostgreSQL with pgvector, and Render Key Value (Redis-compatible) as the Celery broker.
-# Uploaded documents go to S3-compatible object storage (Render disks are not shared
-# between the API and the worker, and the container filesystem is ephemeral).
+# Free-tier trade-offs, accepted for a demo:
+# - Processing runs inside the API process (QUEUE_MODE=local), so there is no worker or Redis.
+# - Uploaded files live on the API container's disk (STORAGE_BACKEND=local). They are lost when the
+#   service restarts or redeploys, while database records remain. Use S3 settings for persistent files.
+# - Free web services sleep after 15 minutes without traffic; the first request then takes about a minute.
+# - Free instances have 512 MB RAM and a fraction of a CPU, so OCR is slow; very large scans may not fit.
+# - A free Render PostgreSQL database expires after 30 days. To keep data, point DATABASE_URL at
+#   another PostgreSQL with pgvector (for example Neon or Supabase) instead.
 #
-# Values marked `sync: false` are secrets or account-specific: Render asks for them when
-# the Blueprint is first applied. Nothing secret is stored in this file.
-
-envVarGroups:
-  - name: documind-shared
-    envVars:
-      - key: ENVIRONMENT
-        value: production
-      - key: LOG_JSON
-        value: "true"
-      - key: QUEUE_MODE
-        value: celery
-      - key: STORAGE_BACKEND
-        value: s3
-      - key: LLM_PROVIDER
-        value: heuristic          # set to "openai" once OPENAI_API_KEY is provided
-      - key: EMBEDDING_PROVIDER
-        value: hashing            # set to "openai" for semantic search
-      - key: OPENAI_MODEL
-        value: gpt-4.1-mini
-      - key: OPENAI_API_KEY
-        sync: false
-      - key: S3_BUCKET
-        sync: false
-      - key: S3_ENDPOINT_URL
-        sync: false               # e.g. https://<project>.supabase.co/storage/v1/s3 or an R2 endpoint
-      - key: S3_REGION
-        sync: false
-      - key: S3_ACCESS_KEY_ID
-        sync: false
-      - key: S3_SECRET_ACCESS_KEY
-        sync: false
+# Values marked `sync: false` are asked for when the Blueprint is applied. Nothing secret is stored here.
 
 databases:
   - name: documind-db
     databaseName: documind
     user: documind
-    plan: basic-256mb
+    plan: free
     postgresMajorVersion: "16"
-    ipAllowList: []               # private network only
 
 services:
-  - type: keyvalue
-    name: documind-kv
-    plan: starter
-    maxmemoryPolicy: noeviction   # a broker must never evict queued tasks
-    ipAllowList: []
-
   - type: web
     name: documind-api
     runtime: docker
     rootDir: backend
     dockerfilePath: ./Dockerfile
     dockerContext: .
-    plan: starter
+    plan: free
     healthCheckPath: /healthz
     autoDeploy: true
     envVars:
-      - fromGroup: documind-shared
+      - key: ENVIRONMENT
+        value: production
+      - key: LOG_JSON
+        value: "true"
+      - key: QUEUE_MODE
+        value: local
+      - key: STORAGE_BACKEND
+        value: local
+      - key: LLM_PROVIDER
+        value: heuristic          # set to "openai" and add OPENAI_API_KEY to use an LLM
+      - key: EMBEDDING_PROVIDER
+        value: hashing
+      - key: TOTAL_MODEL_ENABLED
+        value: "true"
       - key: DATABASE_URL
         fromDatabase:
           name: documind-db
-          property: connectionString
-      - key: REDIS_URL
-        fromService:
-          type: keyvalue
-          name: documind-kv
           property: connectionString
       - key: SECRET_KEY
         generateValue: true
@@ -85,37 +59,16 @@ services:
       - key: ALLOW_REGISTRATION
         value: "false"
 
-  - type: worker
-    name: documind-worker
-    runtime: docker
-    rootDir: backend
-    dockerfilePath: ./Dockerfile
-    dockerContext: .
-    plan: standard                # OCR of large scans needs more than 512 MB RAM
-    dockerCommand: celery -A app.workers.celery_app worker --loglevel=INFO --concurrency=2
-    autoDeploy: true
-    envVars:
-      - fromGroup: documind-shared
-      - key: DATABASE_URL
-        fromDatabase:
-          name: documind-db
-          property: connectionString
-      - key: REDIS_URL
-        fromService:
-          type: keyvalue
-          name: documind-kv
-          property: connectionString
-
   - type: web
     name: documind-frontend
     runtime: docker
     rootDir: frontend
     dockerfilePath: ./Dockerfile
     dockerContext: .
-    plan: starter
+    plan: free
     healthCheckPath: /login
     autoDeploy: true
     envVars:
-      # Public URL of the API (not a secret). Render exposes env vars to the Docker build as build args.
+      # Public URL of the API (not a secret). It is baked into the build, so redeploy the frontend after changing it.
       - key: NEXT_PUBLIC_API_URL
         sync: false               # e.g. https://documind-api.onrender.com
