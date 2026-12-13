@@ -2,7 +2,7 @@
 
 ## How this project was built
 
-The code, tests, scripts and documentation in this repository were written with an AI coding assistant (Anthropic Claude, working as an agent in Claude Code). The assistant worked from a written specification. It wrote the code, ran the tests, generated the synthetic data, downloaded the public datasets and ran the evaluation on the local machine. Commits are marked with a `Co-Authored-By: Claude` trailer.
+The code, tests, scripts and documentation in this repository were written with an AI coding assistant (Anthropic Claude, working as an agent in Claude Code). The assistant worked from a written specification. It wrote the code, ran the tests, generated the synthetic data, downloaded the public datasets and ran the evaluation on the local machine.
 
 What this means for a reviewer:
 
