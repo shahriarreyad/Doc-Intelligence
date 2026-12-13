@@ -208,7 +208,8 @@ docker-compose.yml   local stack
 - Sample files: [demo-assets/](demo-assets/) (synthetic, fictional): invoices (digital, scanned, duplicate, inconsistent PDFs), receipts (JPG, PNG, TIFF), spreadsheets (XLSX, XLS, CSV). Regenerate with `python scripts/make_demo_assets.py`.
 - [Sample data guide and expected outcomes](docs/SAMPLE_DATA_GUIDE.md)
 - [Feature inventory](docs/DEMO_FEATURE_INVENTORY.md)
-- [Demo recording guide (5–7 min script)](docs/DEMO_RECORDING_GUIDE.md) and [recording checklist](docs/DEMO_RECORDING_CHECKLIST.md)
+- [Demo testing guide](docs/DEMO_TESTING_GUIDE.md)
+- [Demo recording guide (5-minute script)](docs/DEMO_RECORDING_GUIDE.md) and [recording checklist](docs/DEMO_RECORDING_CHECKLIST.md)
 - Isolated demo environment: `sh scripts/reset_demo_db.sh`, then `python scripts/demo_dry_run.py --seed` (uses the `documind_demo` database; your normal data is untouched)
 
 ## Known limitations

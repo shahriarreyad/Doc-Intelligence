@@ -10,7 +10,7 @@
 | 6 | Evaluation report: accuracy and performance | Done | [EVALUATION_REPORT.md](EVALUATION_REPORT.md), [MODEL_CARD.md](MODEL_CARD.md) |
 | 7 | AI usage disclosure | Done | [AI_DISCLOSURE.md](AI_DISCLOSURE.md) |
 | 8 | Sample data and expected outcomes | Done | [`demo-assets/`](../demo-assets), [SAMPLE_DATA_GUIDE.md](SAMPLE_DATA_GUIDE.md) |
-| 9 | Demo video (5–7 min) | **Script ready, video not recorded yet** | [DEMO_RECORDING_GUIDE.md](DEMO_RECORDING_GUIDE.md), [DEMO_RECORDING_CHECKLIST.md](DEMO_RECORDING_CHECKLIST.md) |
+| 9 | Demo video (5 min) | **Script ready, video not recorded yet** | [DEMO_RECORDING_GUIDE.md](DEMO_RECORDING_GUIDE.md), [DEMO_RECORDING_CHECKLIST.md](DEMO_RECORDING_CHECKLIST.md) |
 
 Extras:
 - Live deployment on the Render free plan, documented in [RENDER_DEPLOYMENT.md](RENDER_DEPLOYMENT.md)
